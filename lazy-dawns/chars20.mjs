@@ -52,3 +52,36 @@ export function drawMariRun(t, o = {}) {
     <path d="M${hx + 66},${hy + 12} q10,10 0,18" stroke="#d29a76" stroke-width="5" fill="none" stroke-linecap="round"/>
     <ellipse cx="${hx + 34}" cy="${hy + 44}" rx="${14 + talk * 4}" ry="${6 + talk * 18}" fill="#7a1020" stroke="${OUT}" stroke-width="5"/><ellipse cx="${hx - 12}" cy="${hy + 26}" rx="22" ry="11" fill="#ff8fa3" opacity="0.5"/>`;
   return `<g>${mkLeg(1)}${arm(1)}${hairTail}${torso}${mkLeg(0)}${head}${arm(0)}</g>`; }
+// ---- Mari de frente (mismo nivel que Lazy): torso/cabeza de drawMari2, brazos continuos con manos (armsC), piernas articuladas con zapatos pegados al tobillo ----
+export function drawMariFront(p) {
+  const m = MOODS[p.mood || 'worry'], t = p.t || 0, bob = p.bob ?? Math.sin(t * 2.2) * 2.8, blink = p.blink || 0, SK = '#f2c4a2', SKD = '#e0a584';
+  const spec = { sleeve: '#22d3ee', skin: SK, frac: 0.35, cuff: null, sh: 118, shy: 205, wU: 48, wF: 38 };
+  if (p.part === 'tool') return `<g transform="translate(0,${bob})">${armsC(p, spec, 'tool')}</g>`;
+  const ph = p.ph ?? 0, amp = p.amp ?? 0, S = Math.sin, RAD = Math.PI / 180, sw = S(ph * 2) * amp;
+  const leg = (sgn) => { const a1 = (sgn < 0 ? 1 : -1) * 36 * S(ph) * amp * RAD, up = S(ph + 1.9) * (sgn < 0 ? 1 : -1), a2 = (up > 0 ? -(sgn < 0 ? -1 : 1) * 58 * up * amp : 0) * RAD * (sgn < 0 ? -1 : 1);
+    const H = [sgn * 50, 448], K = [H[0] + S(a1) * 215, H[1] + Math.cos(a1) * 215], A = [K[0] + S(a1 + a2) * 215, K[1] + Math.cos(a1 + a2) * 215];
+    const d = `M${H[0].toFixed(1)},${H[1]} L${K[0].toFixed(1)},${K[1].toFixed(1)}`, d2 = `M${K[0].toFixed(1)},${K[1].toFixed(1)} L${A[0].toFixed(1)},${A[1].toFixed(1)}`;
+    return `<path d="${d}" stroke="${OUT}" stroke-width="96" stroke-linecap="round" fill="none"/><path d="${d2}" stroke="${OUT}" stroke-width="76" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#3b4cca" stroke-width="82" stroke-linecap="round" fill="none"/><path d="${d2}" stroke="#3b4cca" stroke-width="64" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.14" transform="translate(-14,0)"/>
+      <g transform="translate(${A[0].toFixed(1)},${(A[1] + 6).toFixed(1)}) rotate(${((a1 + a2) / RAD * 0.4).toFixed(1)})"><ellipse cx="0" cy="8" rx="62" ry="26" fill="#ff4d8d" ${O}/><path d="M-40,2 Q0,-14 40,2" stroke="#fff" stroke-width="6" fill="none" opacity="0.7"/></g>`; };
+  const tl = p.armL || { x: -170, y: 450 }, tr = p.armR || { x: 170, y: 450 };
+  const rope = (T) => `<path d="M${T.x},${T.y + 14} q${(-10 + 14 * S(ph * 2)).toFixed(1)},34 ${(6 + 18 * S(ph * 2 + 1)).toFixed(1)},${(66 + 10 * Math.cos(ph * 2)).toFixed(1)}" stroke="#a98655" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M${T.x},${T.y + 14} q${(-10 + 14 * S(ph * 2)).toFixed(1)},34 ${(6 + 18 * S(ph * 2 + 1)).toFixed(1)},${(66 + 10 * Math.cos(ph * 2)).toFixed(1)}" stroke="#5a4020" stroke-width="3" fill="none" stroke-dasharray="7 5"/>`;
+  const lockL = `<path d="M-104,-8 Q${(-128 - 18 * sw).toFixed(1)},70 ${(-118 - 30 * sw).toFixed(1)},176 Q${(-92 - 12 * sw).toFixed(1)},140 -86,40Z" fill="#6a2f98" ${O.replace('7', '5')}/>`, lockR = `<path d="M104,-8 Q${(128 - 18 * sw).toFixed(1)},70 ${(118 - 30 * sw).toFixed(1)},176 Q${(92 - 12 * sw).toFixed(1)},140 86,40Z" fill="#6a2f98" ${O.replace('7', '5')}/>`;
+  return `<g transform="translate(0,${bob}) rotate(${p.roll || 0} 0 440)">
+    ${leg(-1)}${leg(1)}
+    <path d="M-120,-20 Q-150,120 -130,250 L130,250 Q150,120 120,-20Z" fill="#5a2d82" ${O}/>
+    <path d="M-160,452 Q-150,170 -80,150 L80,150 Q150,170 160,452Z" fill="#22d3ee" ${O}/><path d="M-60,150 Q0,200 60,150" fill="${SK}" ${O}/>
+    <rect x="-24" y="96" width="48" height="60" fill="${SKD}" ${O}/>
+    ${lockL}${lockR}
+    <ellipse cx="0" cy="0" rx="106" ry="118" fill="${SK}" ${O}/><ellipse cx="-110" cy="10" rx="14" ry="24" fill="${SK}" ${O}/><ellipse cx="110" cy="10" rx="14" ry="24" fill="${SK}" ${O}/>
+    <path d="M-108,-10 Q-110,-120 0,-124 Q110,-120 108,-10 Q80,-78 0,-80 Q-80,-78 -108,-10Z" fill="#5a2d82" ${O}/><path d="M-90,-62 Q-40,-108 30,-104" stroke="#c18bff" stroke-width="6" fill="none" opacity="0.5" stroke-linecap="round"/>
+    <ellipse cx="-62" cy="34" rx="22" ry="12" fill="#ff8fa3" opacity="0.55"/><ellipse cx="62" cy="34" rx="22" ry="12" fill="#ff8fa3" opacity="0.55"/>
+    ${eyes(42, -6, blink, p.look || 0, m.big, m.b)}${mouthT(p.mood || 'worry', 56, p.mouthOpen || 0, '#d6336c', 0.9)}
+    ${armsC(p, spec, 'body')}${p.rope === false ? '' : rope(tl) + rope(tr)}
+  </g>`; }
+// ---- buho (falsa alarma) ----
+export function drawOwl(t) { const bl = (t % 2.6) < 0.16 ? 0.15 : 1, tilt = Math.sin(t * 1.4) * 8;
+  return `<g><path d="M-420,160 Q-100,120 140,170 T520,150" stroke="#1a1208" stroke-width="46" fill="none" stroke-linecap="round"/><path d="M-420,150 Q-100,112 140,160 T520,140" stroke="#3a2a18" stroke-width="10" fill="none" opacity="0.6" stroke-linecap="round"/>
+   <g transform="translate(0,0) rotate(${tilt.toFixed(1)} 0 120)"><path d="M-110,150 Q-130,-10 -70,-90 L-40,-150 L-10,-96 Q0,-102 10,-96 L40,-150 L70,-90 Q130,-10 110,150Z" fill="#4a3320" ${O}/>
+   <path d="M-60,150 Q-70,40 0,30 Q70,40 60,150Z" fill="#8a6a44" opacity="0.9"/>${[-24, 0, 24].map((x, i) => `<path d="M${x - 10},${70 + i * 8} q10,14 20,0" stroke="#4a3320" stroke-width="4" fill="none"/>`).join('')}
+   ${[-1, 1].map((s) => `<circle cx="${s * 48}" cy="-40" r="52" fill="#f2e2a8" ${O}/><circle cx="${s * 48}" cy="-40" r="52" fill="#ffd85a" opacity="0.55"/><ellipse cx="${s * 48}" cy="-40" rx="30" ry="${(30 * bl).toFixed(1)}" fill="#111"/><circle cx="${s * 48 - 8}" cy="-50" r="8" fill="#fff"/>`).join('')}
+   <path d="M-12,-14 L0,18 L12,-14Z" fill="#e8a030" ${O.replace('7', '4')}/></g></g>`; }

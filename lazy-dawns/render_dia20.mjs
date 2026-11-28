@@ -9,7 +9,7 @@ import { defs, hand } from './lazy_lib.mjs';
 import { drawLazy, LASHX, EYEX, BROWX, LIPX, NOSEDY, MOUTHX } from './rig.mjs';
 import { handsToTargets } from './chars.mjs';
 import { TOOLS } from './chars12.mjs';
-import { drawWill } from './chars17.mjs'; import { drawSusan } from './chars18.mjs'; import './chars19.mjs'; import { drawOfficer, drawMariRun } from './chars20.mjs'; import { mariCabina } from './mari_cabina20.mjs'; import { drawMari2 } from './chars15.mjs'; import { renderM } from './rig2d/m_character.mjs'; import { poseClip } from './rig2d/m_clips.mjs';
+import { drawWill } from './chars17.mjs'; import { drawSusan } from './chars18.mjs'; import './chars19.mjs'; import { drawOfficer, drawMariRun, drawMariFront, drawOwl } from './chars20.mjs'; import { mariCabina } from './mari_cabina20.mjs'; import { drawMari2 } from './chars15.mjs'; import { renderM } from './rig2d/m_character.mjs'; import { poseClip } from './rig2d/m_clips.mjs';
 import { LOOK, MK, JAW, FACEK, NECK, FIT } from './rig2d/character.mjs';
 import { applyFinalFace, resetFace, applyDay16Face, applyDay18Face } from './face_final.mjs';
 import { renderCharacter, defaultPose as defPose2, ik2, SK as SK2, ALLDEFS, NAILS } from './rig2d/character.mjs';
@@ -46,12 +46,14 @@ const DUR = DATA.total;
 const w = (id, word, n = 0) => { const r = L[id].words.filter((x) => nm(x[0]) === nm(word))[n]; if (!r) throw new Error('palabra no encontrada ' + id + ' ' + word); return r[1]; };
 const T = { SIGN: 1,
   slateA: L.i2.end + 0.2, hookA: L.l1.start, l2A: L.l2.start, vestA: w('l2', 'chaleco') - 0.45, legA: w('l2', 'leggings') - 0.45, teeA: w('l2', 'playera') - 0.45, dressA: L.l2.end - 0.45,
-  forestA: L.l3.start - 0.55, l3A: L.l3.start, l4A: L.l4.start, l5A: L.l5.start, l6A: L.l6.start, recA: L.l7.start - 0.1, pubA: w('l7', 'publicar') - 0.45, l8A: L.l8.start, mariA: L.l8.start - 0.7, runA: L.l9.start - 0.15,
-  l10A: L.l10.start, l11A: L.l11.start, pushA: w('l11', 'empujo') - 0.2, mudA: w('l11', 'lodo') - 0.05, l12A: L.l12.start, policeA: L.l13.start - 2.0, l13A: L.l13.start, l14A: L.l14.start,
+  l2bA: L.l2b.start, forestA: L.l2b.start - 0.35, l3A: L.l3.start, l3bA: L.l3b.start, l3cA: L.l3c.start, owlA: w('l3c', 'buho') - 0.5,
+  l4A: L.l4.start, l4bA: L.l4b.start, l5A: L.l5.start, l6A: L.l6.start, l6bA: L.l6b.start, recA: L.l6b.start - 0.25, l7A: L.l7.start, pubA: w('l7', 'publicar') - 0.45,
+  l8A: L.l8.start, mariA: L.l8.start - 0.7, runA: L.l9.start - 0.15, l9bA: L.l9b.start, l10A: L.l10.start, l11A: L.l11.start, pushA: w('l11', 'empujo') - 0.2, mudA: w('l11', 'lodo') - 0.05,
+  l12A: L.l12.start, policeA: L.l13.start - 2.0, l13A: L.l13.start, l14A: L.l14.start, l14bA: L.l14b.start,
   vote: w('l15', 'Ropa') - 0.1, optA: w('l15', 'Ropa'), optB: w('l15', 'zapatillas'), cta1: w('l15', 'Comenta'), cta2: w('l15', 'comparte'), cta3: w('l15', 'sigueme'),
 };
 T.slateEnd = T.slateA + 3.7; T.homeA = T.hookA; T.closeA = 9999; T.openA = 9999; T.walks = [[0, 0.01]]; T.mirrorA = 9999; T.ringA = T.l8A;
-T.scenes = [T.slateEnd, T.hookA, T.vestA, T.legA, T.teeA, T.dressA, T.forestA, T.l4A, T.recA, T.pubA, T.mariA, T.runA, T.l10A, T.pushA, T.l12A, T.policeA, T.l13A, T.vote];
+T.scenes = [T.slateEnd, T.hookA, T.vestA, T.legA, T.teeA, T.dressA, T.forestA, T.l3bA, T.l3cA, T.l4A, T.l5A, T.recA, T.pubA, T.mariA, T.runA, T.l10A, T.pushA, T.l12A, T.policeA, T.l13A, T.l14bA, T.vote];
 const OBJN = {};
 writeFileSync(path.join(B, 'timeline.json'), JSON.stringify({ T, DUR }));
 const pose = makeDirector({ L, T, DUR });
@@ -187,7 +189,7 @@ function measure(str, fs, wt = 500, fam = 'Inter') { const key = fam + '|' + fs 
   const r = Math.max(0, hi - lo); mCache2.set(key, r); return r; }
 function wrapTxt(txt, maxW, fs, wt) { const words = txt.split(' '), lines = []; let cur = ''; for (const w2 of words) { const t2 = cur ? cur + ' ' + w2 : w2; if (measure(t2, fs, wt) <= maxW) cur = t2; else { lines.push(cur); cur = w2; } } if (cur) lines.push(cur); return lines; }
 const stepBanners = [];
-const TRANS = [[T.dressA, 'cut2', 0.5], [T.forestA, 'cut2', 0.4], [T.runA, 'cut2', 0.3], [T.policeA, 'cut2', 0.4]];
+const TRANS = [[T.dressA, 'cut2', 0.5], [T.forestA, 'cut2', 0.4], [T.l3bA, 'cut2', 0.3], [T.l3cA, 'cut2', 0.25], [T.l4bA, 'cut2', 0.3], [T.l6bA, 'cut2', 0.3], [T.runA, 'cut2', 0.3], [T.policeA, 'cut2', 0.4], [T.l14bA, 'cut2', 0.3]];
 const OUTL = '#12090a';
 // ---------------- BOSQUE (capas 2D prerenderizadas con parallax) ----------------
 const pineS = (x, by, h, w0, c1, c2) => { let o = `<rect x="${f(x - w0 * 0.05)}" y="${f(by - h * 0.22)}" width="${f(w0 * 0.1)}" height="${f(h * 0.26)}" fill="${c1}"/>`;
@@ -233,19 +235,48 @@ const closetSvg = (t) => { const k = clamp((t - T.l2A) / 0.5), open = ease(clamp
     <rect x="520" y="1100" width="520" height="12" fill="url(#cwd)" stroke="${OUTL}" stroke-width="3"/><rect x="540" y="1140" width="200" height="120" rx="8" fill="#3a2a1a" stroke="${OUTL}" stroke-width="5"/><rect x="760" y="1140" width="200" height="120" rx="8" fill="#2a1a2a" stroke="${OUTL}" stroke-width="5"/>
     <g transform="translate(500,420)"><path d="M0,0 L${f(-130 * open)},${f(30 * open)} L${f(-130 * open)},${f(1010 - 30 * open)} L0,1010Z" fill="url(#cwd)" stroke="${OUTL}" stroke-width="9" stroke-linejoin="round"/><circle cx="${f(-26 * open)}" cy="520" r="9" fill="#e8c060" stroke="${OUTL}" stroke-width="3"/></g>
     <g transform="translate(1060,420)"><path d="M0,0 L${f(130 * open)},${f(30 * open)} L${f(130 * open)},${f(1010 - 30 * open)} L0,1010Z" fill="url(#cwd)" stroke="${OUTL}" stroke-width="9" stroke-linejoin="round"/><circle cx="${f(26 * open)}" cy="520" r="9" fill="#e8c060" stroke="${OUTL}" stroke-width="3"/></g></g>`; };
-// ---------------- pantalla del celular que graba ----------------
-const camPhone = (t) => { const a = T.recA - 0.1, b = T.pubA + 1.9, k = win(t, a, b, 0.25, 0.3); if (k <= 0) return '';
-  const pubK = clamp((t - (T.pubA - 0.2)) / 0.3), rec = 1 - pubK, tremble = Math.sin(t * 52) * 2.4 * pubK;
+// ---------------- celulares: reloj 9:58 -> 10:00, grabacion con varias tomas, video publicado ----------------
+const phoneBody = (t, sw, sh, inner, tremble = 0, rot = 0, sc = 1.35) => `<g transform="translate(540,${f(880 + tremble)}) rotate(${rot}) scale(${sc})"><rect x="${-sw / 2 - 16}" y="${-sh / 2 - 16}" width="${sw + 32}" height="${sh + 32}" rx="56" fill="#2a2a34" stroke="${OUTL}" stroke-width="7"/><defs><clipPath id="cpS"><rect x="${-sw / 2}" y="${-sh / 2}" width="${sw}" height="${sh}" rx="42"/></clipPath></defs><g clip-path="url(#cpS)">${inner}</g><rect x="-44" y="${-sh / 2 + 10}" width="88" height="24" rx="12" fill="#05050a"/></g>`;
+const clockPhone = (t) => { const a = T.l2bA - 0.1, b = T.l3A + 2.3, k = win(t, a, b, 0.25, 0.3); if (k <= 0) return '';
+  const sw = 340, sh = 700, sTop = -sh / 2, u = clamp((t - a) / (b - a)), ten = t >= T.l3A + 0.9, nine59 = t >= T.l2bA + 1.2;
+  const mm = ten ? '10:00' : nine59 ? '9:59' : '9:58'; const pulse = ten ? 1 + 0.12 * Math.max(0, Math.sin((t - T.l3A - 0.9) * 9)) * Math.exp(-(t - T.l3A - 0.9) * 2) : 1;
+  const sec = Math.floor(((t - T.l2bA) * 1.4) % 60);
+  const inner = `<rect x="${-sw / 2}" y="${sTop}" width="${sw}" height="${sh}" fill="#06080f"/><defs><radialGradient id="ckg" cx="0.5" cy="0.4" r="0.7"><stop offset="0" stop-color="${ten ? '#6a1020' : '#102a44'}"/><stop offset="1" stop-color="#05060c"/></radialGradient></defs><rect x="${-sw / 2}" y="${sTop}" width="${sw}" height="${sh}" fill="url(#ckg)"/>
+    <text x="0" y="${sTop + 100}" font-family="Inter" font-weight="600" font-size="22" text-anchor="middle" fill="#fff" opacity="0.7">viernes, noche</text><g transform="translate(0,${sTop + 240}) scale(${pulse.toFixed(3)})"><text x="0" y="0" font-family="Inter" font-weight="800" font-size="130" text-anchor="middle" fill="#fff" stroke="${ten ? '#ff2a3a' : '#7dd3fc'}" stroke-width="3">${mm}</text></g>
+    <text x="0" y="${sTop + 300}" font-family="Inter" font-weight="700" font-size="26" text-anchor="middle" fill="${ten ? '#ff6a7a' : '#9fb4d8'}">00:${String(sec).padStart(2, '0')}</text>
+    <circle cx="0" cy="${sTop + 470}" r="${f(70 + 8 * Math.sin(t * 6))}" fill="none" stroke="${ten ? '#ff2a3a' : '#5fe8c8'}" stroke-width="5" opacity="0.8"/><path d="M0,${sTop + 470} L0,${sTop + 420}" stroke="#fff" stroke-width="6" stroke-linecap="round" transform="rotate(${f((t - T.l2bA) * 40)} 0 ${sTop + 470})"/>
+    <text x="0" y="${sh / 2 - 60}" font-family="Inter" font-weight="800" font-size="30" text-anchor="middle" fill="#fff" opacity="${(0.5 + 0.5 * Math.sin(t * 5)).toFixed(2)}">${ten ? 'ES LA HORA' : 'FALTAN MINUTOS'}</text>`;
+  return `<g opacity="${k.toFixed(2)}"><rect width="${W}" height="${H}" fill="#04030a" opacity="0.86"/>${phoneBody(t, sw, sh, inner, Math.sin(t * 40) * 1.5, 0)}</g>`; };
+const camPhone = (t) => { const a = T.recA, b = T.pubA + 1.9, k = win(t, a, b, 0.25, 0.3); if (k <= 0) return '';
+  const pubK = clamp((t - (T.pubA - 0.2)) / 0.3), rec = 1 - pubK, tremble = Math.sin(t * 52) * (1.2 + 1.8 * pubK);
   const sw = 340, sh = 700, sTop = -sh / 2; const lab = 'Jamás estaría en una pasarela de modelo'; const lines = wrapTxt(lab, sw - 70, 34, 800);
-  const secs = Math.max(0, t - T.recA);
-  const rUI = `<g opacity="${rec.toFixed(2)}"><circle cx="${-sw / 2 + 36}" cy="${sTop + 50}" r="11" fill="#ff2a3a" opacity="${(0.5 + 0.5 * Math.sin(t * 8)).toFixed(2)}"/><text x="${-sw / 2 + 56}" y="${sTop + 58}" font-family="Inter" font-weight="800" font-size="24" fill="#fff">REC 00:${String(Math.floor(secs)).padStart(2, '0')}</text>
+  const take = 1 + Math.min(2, Math.floor((t - a) / ((T.pubA - 0.2 - a) / 3))); const secs = Math.max(0, (t - a) % 2.2);
+  const rUI = `<g opacity="${rec.toFixed(2)}"><circle cx="${-sw / 2 + 36}" cy="${sTop + 50}" r="11" fill="#ff2a3a" opacity="${(0.5 + 0.5 * Math.sin(t * 8)).toFixed(2)}"/><text x="${-sw / 2 + 56}" y="${sTop + 58}" font-family="Inter" font-weight="800" font-size="24" fill="#fff">REC 00:0${Math.floor(secs)}</text><text x="${sw / 2 - 20}" y="${sTop + 58}" font-family="Inter" font-weight="800" font-size="22" text-anchor="end" fill="#ffd27a">TOMA ${take}</text>
     <rect x="${-sw / 2 + 14}" y="${sTop + 90}" width="${sw - 28}" height="${lines.length * 44 + 30}" rx="16" fill="#000" opacity="0.55"/>${lines.map((l, i) => `<text x="0" y="${sTop + 130 + i * 44}" font-family="Inter" font-weight="800" font-size="34" text-anchor="middle" fill="#fff">${esc(l)}</text>`).join('')}
     <circle cx="0" cy="${sh / 2 - 70}" r="34" fill="none" stroke="#fff" stroke-width="6"/><circle cx="0" cy="${sh / 2 - 70}" r="24" fill="#ff2a3a"/></g>`;
   const l1 = 'Jamás estaría en una', l2 = 'pasarela de modelo';
   const pUI = `<g opacity="${pubK.toFixed(2)}"><rect x="${-sw / 2}" y="${sTop}" width="${sw}" height="${sh}" fill="#0f1218"/><text x="0" y="${sTop + 70}" font-family="Inter" font-weight="800" font-size="30" text-anchor="middle" fill="#fff">Nueva publicación</text><rect x="${-sw / 2 + 24}" y="${sTop + 100}" width="${sw - 48}" height="250" rx="16" fill="#1c2230"/><text x="0" y="${sTop + 232}" font-family="Inter" font-weight="800" font-size="30" text-anchor="middle" fill="#fff">${l1}</text><text x="0" y="${sTop + 270}" font-family="Inter" font-weight="800" font-size="30" text-anchor="middle" fill="#fff">${l2}</text>
     <rect x="${-sw / 2 + 24}" y="${sh / 2 - 150}" width="${sw - 48}" height="84" rx="42" fill="#2f7bff" stroke="#fff" stroke-width="3" opacity="${(0.85 + 0.15 * Math.sin(t * 6)).toFixed(2)}"/><text x="0" y="${sh / 2 - 94}" font-family="Inter" font-weight="800" font-size="36" text-anchor="middle" fill="#fff">Publicar</text></g>`;
-  const fx = lerp(190, 0, ease(pubK)) + Math.sin(t * 40) * 3 * pubK, fy = sh / 2 - 108 + lerp(220, 0, ease(pubK)) + tremble; const finger = pubK > 0.02 ? `<g transform="translate(${f(fx)},${f(fy)}) rotate(-20)"><path d="M-26,140 L-24,6 Q-24,-26 0,-28 Q24,-26 24,6 L26,140Z" fill="#c58a5c" stroke="${OUTL}" stroke-width="6"/><ellipse cx="0" cy="-6" rx="17" ry="12" fill="#f0c8a0" opacity="0.5"/></g>` : '';
-  return `<g opacity="${k.toFixed(2)}"><rect width="${W}" height="${H}" fill="#04030a" opacity="0.82"/><g transform="translate(540,${f(880 + tremble)}) scale(1.35)"><rect x="${-sw / 2 - 16}" y="${sTop - 16}" width="${sw + 32}" height="${sh + 32}" rx="56" fill="#2a2a34" stroke="${OUTL}" stroke-width="7"/><defs><clipPath id="cpS"><rect x="${-sw / 2}" y="${sTop}" width="${sw}" height="${sh}" rx="42"/></clipPath></defs><g clip-path="url(#cpS)"><rect x="${-sw / 2}" y="${sTop}" width="${sw}" height="${sh}" fill="#0b1420"/><image href="${FOR.sky}" x="${-sw / 2 - 220}" y="${sTop - 300}" width="${W * 0.9}" height="${H * 0.9}" opacity="0.55"/><rect x="${-sw / 2}" y="${sTop}" width="${sw}" height="${sh}" fill="#000" opacity="0.2"/>${rUI}${pUI}</g><rect x="-44" y="${sTop + 10}" width="88" height="24" rx="12" fill="#05050a"/>${finger}</g></g>`; };
+  const fx = lerp(190, 0, ease(pubK)) + Math.sin(t * 40) * 3 * pubK, fy = sh / 2 - 108 + lerp(220, 0, ease(pubK)) + tremble * pubK; const finger = pubK > 0.02 ? `<g transform="translate(${f(fx)},${f(fy)}) rotate(-20)"><path d="M-26,140 L-24,6 Q-24,-26 0,-28 Q24,-26 24,6 L26,140Z" fill="#c58a5c" stroke="${OUTL}" stroke-width="6"/><ellipse cx="0" cy="-6" rx="17" ry="12" fill="#f0c8a0" opacity="0.5"/></g>` : '';
+  const inner = `<rect x="${-sw / 2}" y="${sTop}" width="${sw}" height="${sh}" fill="#0b1420"/><image href="${FOR.sky}" x="${-sw / 2 - 220}" y="${sTop - 300}" width="${W * 0.9}" height="${H * 0.9}" opacity="0.55"/><rect x="${-sw / 2}" y="${sTop}" width="${sw}" height="${sh}" fill="#000" opacity="0.2"/>${rUI}${pUI}`;
+  return `<g opacity="${k.toFixed(2)}"><rect width="${W}" height="${H}" fill="#04030a" opacity="0.82"/>${phoneBody(t, sw, sh, inner + finger, tremble, Math.sin(t * 2.3) * 1.2)}</g>`; };
+const pubPhone = (t) => { const a = T.l14A + 0.85, b = T.vote - 0.1, k = win(t, a, b, 0.2, 0.3); if (k <= 0) return '';
+  const sw = 340, sh = 700, sTop = -sh / 2, buzz = win(t, a, a + 0.9, 0.02, 0.2), tremble = Math.sin(t * 60) * 3.2 * buzz, ap = ease(clamp((t - (T.l14bA - 0.1)) / 0.35));
+  const views = Math.floor(0 + 12400 * Math.pow(clamp((t - T.l14bA) / 3.4), 1.6)), hearts = Math.floor(980 * Math.pow(clamp((t - T.l14bA) / 3.4), 1.4));
+  const fmt = (n) => (n >= 1000 ? (n / 1000).toFixed(1) + 'K' : String(n));
+  const title = wrapTxt('Jamás estaría en una pasarela de modelo', sw - 70, 28, 800);
+  const inner = `<rect x="${-sw / 2}" y="${sTop}" width="${sw}" height="${sh}" fill="#0c0f16"/><rect x="${-sw / 2}" y="${sTop}" width="${sw}" height="86" fill="#161b26"/><text x="0" y="${sTop + 56}" font-family="Inter" font-weight="800" font-size="26" text-anchor="middle" fill="#fff">Mis videos</text>
+    <g opacity="${ap.toFixed(2)}" transform="translate(0,${f(30 * (1 - ap))})"><rect x="${-sw / 2 + 20}" y="${sTop + 110}" width="${sw - 40}" height="${sh - 300}" rx="20" fill="#1a2132"/><image href="${FOR.sky}" x="${-sw / 2 + 20}" y="${sTop + 110}" width="${sw - 40}" height="${sh - 300}" preserveAspectRatio="xMidYMid slice" opacity="0.7"/><rect x="${-sw / 2 + 20}" y="${sTop + 110}" width="${sw - 40}" height="${sh - 300}" rx="20" fill="#000" opacity="0.28"/>
+    ${title.map((l, i) => `<text x="0" y="${sTop + 330 + i * 36}" font-family="Inter" font-weight="800" font-size="28" text-anchor="middle" fill="#fff">${esc(l)}</text>`).join('')}<rect x="${-sw / 2 + 36}" y="${sTop + 120}" width="150" height="40" rx="20" fill="#ff2a3a"/><text x="${-sw / 2 + 111}" y="${sTop + 148}" font-family="Inter" font-weight="800" font-size="22" text-anchor="middle" fill="#fff">PUBLICADO</text>
+    <text x="${-sw / 2 + 40}" y="${sh / 2 - 120}" font-family="Inter" font-weight="800" font-size="28" fill="#fff">▶ ${fmt(views)}</text><text x="${sw / 2 - 40}" y="${sh / 2 - 120}" font-family="Inter" font-weight="800" font-size="28" text-anchor="end" fill="#ff6a8a">♥ ${fmt(hearts)}</text></g>
+    <g transform="translate(0,${f(sTop + 120 - 150 * (1 - Math.min(1, buzz * 3)))})" opacity="${Math.min(1, buzz * 3).toFixed(2)}"><rect x="${-sw / 2 + 14}" y="0" width="${sw - 28}" height="92" rx="22" fill="#fff" fill-opacity="0.95"/><rect x="${-sw / 2 + 26}" y="14" width="26" height="26" rx="8" fill="#ff2a3a"/><text x="${-sw / 2 + 64}" y="34" font-family="Inter" font-weight="800" font-size="18" fill="#111">Tu video fue publicado</text><text x="${-sw / 2 + 26}" y="68" font-family="Inter" font-weight="600" font-size="17" fill="#333">Alguien lo subió desde tu cuenta</text></g>`;
+  return `<g opacity="${k.toFixed(2)}"><rect width="${W}" height="${H}" fill="#04030a" opacity="0.84"/>${phoneBody(t, sw, sh, inner, tremble, 0)}</g>`; };
+const owlIns = (t) => { const a = T.owlA, b = T.owlA + 1.4, k = win(t, a, b, 0.06, 0.2); if (k <= 0) return '';
+  const u = clamp((t - a) / (b - a)); return `<g opacity="${k.toFixed(2)}"><rect width="${W}" height="${H}" fill="#02050e"/><image href="${FOR.sky}" x="-260" y="-100" width="${W * 1.4}" height="${H * 1.4}" opacity="0.5"/><circle cx="780" cy="420" r="120" fill="#eaf2ff" opacity="0.8"/><g transform="translate(540,${f(1000 - 20 * u)}) scale(${f(2.1 + 0.25 * u)})">${drawOwl(t)}</g>${[...Array(8)].map((_, i) => `<path d="M0,-12 Q10,-2 0,14 Q-10,-2 0,-12Z" transform="translate(${f(rnd(i + 4) * W)},${f(((t * 300 + i * 220) % 1900) - 100)}) rotate(${f(t * 90 + i * 40)})" fill="#02080a"/>`).join('')}</g>`; };
+const eyesDark = (t, x, y, col, s = 1, ph = 0) => { const bl = ((t + ph) % 3.4) < 0.14 ? 0.1 : 1; return `<g transform="translate(${x},${y}) scale(${s})"><defs><radialGradient id="eg${col.slice(1)}" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="${col}" stop-opacity="0.8"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>${[-1, 1].map((q) => `<ellipse cx="${q * 36}" cy="0" rx="46" ry="${(32 * bl).toFixed(1)}" fill="url(#eg${col.slice(1)})"/><ellipse cx="${q * 36}" cy="0" rx="17" ry="${(9 * bl).toFixed(1)}" fill="${col}"/>`).join('')}</g>`; };
+const branchFg = (t, scroll, speed, k) => { if (k <= 0.01) return ''; const br = (i) => { const sw = Math.sin(t * (1.1 + 0.2 * i) + i) * 6; return `<g transform="rotate(${f(sw)} 0 0)"><path d="M0,0 C120,-40 260,-30 380,-120 S560,-170 640,-260" stroke="#01030a" stroke-width="26" fill="none" stroke-linecap="round"/>${[0, 1, 2, 3, 4, 5].map((j) => `<path d="M${120 + j * 90},${-30 - j * 26} q${30 + j * 6},-60 ${60},-90" stroke="#01030a" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="${190 + j * 90}" cy="${-130 - j * 24}" rx="46" ry="20" fill="#01030a" transform="rotate(${-30 + j * 8} ${190 + j * 90} ${-130 - j * 24})"/>`).join('')}</g>`; };
+  const items = [[0, 120, 'L'], [1, 1700, 'R'], [2, 600, 'L'], [3, 1300, 'R']].map(([i, base, side]) => { const x = side === 'L' ? ((((base - scroll * speed) % 2000) + 2000) % 2000) - 500 : 1100 - ((((base - scroll * speed * 0.8) % 2000) + 2000) % 2000) + 400, y = 160 + i * 380; return `<g transform="translate(${f(x)},${f(y)}) scale(${side === 'L' ? 1 : -1},1)">${br(i)}</g>`; }).join('');
+  return `<g opacity="${k.toFixed(2)}">${items}</g>`; };
 // ---------------- patrulla con luces ----------------
 const patrol = (t, x, y, sc = 1) => { const p = 0.5 + 0.5 * Math.sin(t * 9), q = 1 - p;
   return `<g transform="translate(${x},${y}) scale(${sc})"><defs><radialGradient id="sirR2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff2a3a" stop-opacity="0.8"/><stop offset="1" stop-color="#ff2a3a" stop-opacity="0"/></radialGradient><radialGradient id="sirB2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2a6aff" stop-opacity="0.8"/><stop offset="1" stop-color="#2a6aff" stop-opacity="0"/></radialGradient></defs><ellipse cx="0" cy="40" rx="420" ry="40" fill="#000" opacity="0.4"/>
@@ -258,70 +289,96 @@ const patrol = (t, x, y, sc = 1) => { const p = 0.5 + 0.5 * Math.sin(t * 9), q =
    <path d="M360,-60 q60,10 60,40" stroke="#fff6a0" stroke-width="6" fill="none"/><ellipse cx="420" cy="-30" rx="150" ry="70" fill="#fff6c8" opacity="0.2" filter="url(#b10)"/></g>`; };
 // ---------------- ESCENAS Y ACTORES ----------------
 const sceneAt = (t) => (t < T.slateA + 2.0 ? 'cabin' : t < T.forestA ? 'home' : t < T.policeA ? 'forest' : 'police');
-const NEWS = 0.7;
+const NEWS = 0.7, MS = 1.03;
 const MOUTHW = (who, t) => { const l = DATA.lines.find((q) => q.who === who && t >= q.start - 0.05 && t <= q.end + 0.1); if (!l) return 0; for (const [ww, s, e] of l.words) if (t >= s - 0.02 && t <= e + 0.04) { const k = (t - s) / Math.max(0.12, e - s); return 0.28 + 0.62 * Math.abs(Math.sin((t - s) * 21 + ww.length)) * (0.7 + 0.3 * Math.sin(k * 3.14)); } return 0.04; };
 const blinkOf = (t, seed) => { const m = (t + seed) % 3.4; return m < 0.14 ? Math.sin((m / 0.14) * Math.PI) : 0; };
 const hairAt = (t, sway) => ({ hd: 'twin', tv: 'lowb2', len: 0.7, shine: 1, cp: 1, grow: 1, sway });
-const scrollAt = (t) => (t < T.forestA ? 0 : t < T.l4A ? (t - T.forestA) * 150 : t < T.runA ? 150 * (T.l4A - T.forestA) + (t - T.l4A) * 6 : 150 * (T.l4A - T.forestA) + 6 * (T.runA - T.l4A) + (t - T.runA) * 700);
-const running = (t) => t >= T.runA && t < T.policeA - 0.2 && !(t >= T.pushA && t < T.pushA + 1.5);
-const walking = (t) => t >= T.forestA && t < T.l4A;
+const LZX = 400;
+const scrollAt = (t) => { const w0 = T.forestA, w1 = T.l3A + 0.4; if (t < w0) return 0; if (t < w1) return (t - w0) * 150 * (1 - 0.4 * smooth((t - w0) / (w1 - w0))); const base = 150 * (w1 - w0) * 0.8; if (t < T.runA) return base + (t - w1) * 5; return base + 5 * (T.runA - w1) + (t - T.runA) * 740; };
+const walking = (t) => t >= T.forestA && t < T.l3A + 0.5;
+const runAmp = (t) => { if (t < T.runA || (t >= T.pushA - 0.45 && t < T.pushA + 1.7)) return 0; if (t < T.policeA) return 1; return Math.max(0, 1 - ease((t - T.policeA) / 1.5)); };
 const mudK = (t) => clamp((t - T.mudA) / 0.9);
-const CAM = [[0, 1.0, 540, 960], [L.i1.start, 1.18, 540, 840], [L.i1.end - 0.2, 1.5, 540, 640], [L.i2.start - 0.1, 1.1, 640, 900], [T.slateA, 1.0, 540, 960], [T.slateA + 2.0, 1.0, 540, 960], [T.hookA, 1.04, 540, 990], [T.l2A, 1.1, 700, 920], [T.vestA, 1.15, 700, 920], [T.dressA - 0.2, 1.0, 540, 960], [T.dressA + 0.4, 1.05, 540, 980], [T.forestA + 0.05, 1.0, 540, 960], [T.l3A, 1.1, 540, 1000], [T.l4A - 0.3, 1.0, 540, 960], [T.l4A, 1.1, 560, 960], [T.l5A, 1.2, 600, 940], [T.l6A, 1.25, 470, 940], [T.recA, 1.0, 540, 960], [T.mariA - 0.1, 1.15, 380, 960], [T.runA, 1.05, 540, 1020], [T.pushA - 0.6, 1.15, 540, 1000], [T.pushA, 1.3, 540, 1120], [T.mudA, 1.3, 540, 1160], [T.l12A, 1.05, 540, 1020], [T.policeA - 0.1, 1.05, 540, 1020], [T.l13A - 0.2, 1.0, 540, 960], [T.l13A, 1.18, 700, 900], [T.l14A, 1.12, 440, 980], [T.vote, 1.0, 540, 960]];
+const CAM = [[0, 1.0, 540, 960], [L.i1.start, 1.18, 540, 840], [L.i1.end - 0.2, 1.5, 540, 640], [L.i2.start - 0.1, 1.1, 640, 900], [T.slateA, 1.0, 540, 960], [T.slateA + 2.0, 1.0, 540, 960], [T.hookA, 1.04, 540, 990], [T.l2A, 1.1, 700, 920], [T.vestA, 1.15, 700, 920], [T.dressA - 0.2, 1.0, 540, 960], [T.dressA + 0.4, 1.05, 540, 980],
+  [T.forestA + 0.05, 1.0, 540, 960], [T.l3A - 0.1, 1.08, 480, 1000], [T.l3bA - 0.06, 1.0, 520, 980], [T.l3bA, 2.5, LZX, 815], [T.l3bA + 1.7, 2.15, LZX + 10, 830], [T.l3cA - 0.04, 2.15, LZX + 10, 830], [T.l3cA, 2.3, LZX, 1590], [T.l3cA + 0.8, 2.1, LZX, 1590], [T.l3cA + 0.9, 1.5, 700, 950], [T.owlA + 1.5, 1.1, 560, 980],
+  [T.l4A - 0.2, 1.05, 560, 980], [T.l4A, 1.1, 600, 960], [T.l4bA - 0.05, 1.1, 600, 960], [T.l4bA, 1.9, LZX + 10, 840], [T.l5A - 0.05, 1.9, LZX + 10, 840], [T.l5A, 1.2, 600, 940], [T.l6A, 1.2, 500, 940], [T.l6A + 0.7, 2.4, LZX, 815], [T.l6bA - 0.05, 2.4, LZX, 815], [T.l6bA, 1.0, 540, 960], [T.pubA + 1.9, 1.0, 540, 960],
+  [T.l8A - 0.2, 1.05, 540, 980], [T.mariA - 0.1, 1.1, 400, 960], [T.runA, 1.05, 540, 1020], [T.pushA - 0.9, 1.15, 540, 1000], [T.pushA - 0.3, 1.25, 540, 1060], [T.pushA, 1.3, 540, 1120], [T.mudA, 1.3, 540, 1160], [T.l12A, 1.05, 540, 1020], [T.policeA - 0.1, 1.05, 540, 1020], [T.l13A - 0.2, 1.0, 540, 960], [T.l13A, 1.15, 640, 920], [T.l14A, 1.1, 460, 980], [T.l14bA - 0.05, 1.1, 460, 980], [T.l14bA, 1.6, 700, 880], [T.vote, 1.0, 540, 960]];
 function camAt(t) {
   let i = 0; while (i < CAM.length - 1 && CAM[i + 1][0] <= t) i++; const a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)]; const u = smooth((t - a[0]) / Math.max(1e-3, b[0] - a[0]));
-  const shake = win(t, T.l8A - 0.2, T.l8A + 0.4, 0.02, 0.3) * 8 + win(t, T.slateA + 0.55, T.slateA + 1.1, 0.02, 0.4) * 8 + (t >= T.runA && t < T.pushA ? 6 : 0) + win(t, T.pushA, T.pushA + 0.6, 0.02, 0.4) * 18 + (t >= T.l12A && t < T.policeA ? 5 : 0) + win(t, L.i1.start, L.i1.end, 0.1, 0.2) * 3;
-  return { z: lerp(a[1], b[1], u) * (1 + 0.012 * Math.sin(t * 0.7)), x: lerp(a[2], b[2], u) + Math.sin(t * 61) * shake * 0.6, y: lerp(a[3], b[3], u) + Math.cos(t * 53) * shake * 0.6 };
+  const chase = t >= T.runA && t < T.pushA ? clamp((t - T.runA) / (T.pushA - T.runA)) : 0, run2 = t >= T.pushA + 1.4 && t < T.policeA ? 1 : 0;
+  const shake = win(t, T.l8A - 0.2, T.l8A + 0.4, 0.02, 0.3) * 8 + win(t, T.slateA + 0.55, T.slateA + 1.1, 0.02, 0.4) * 8 + chase * (5 + 9 * chase) + win(t, T.pushA, T.pushA + 0.6, 0.02, 0.4) * 18 + run2 * 6 + win(t, L.i1.start, L.i1.end, 0.1, 0.2) * 3 + win(t, T.l3bA + 0.5, T.l3bA + 1.7, 0.4, 0.4) * 2.5;
+  const beat = 1 + (chase > 0 ? 0.025 * Math.max(0, Math.sin(t * (7 + 6 * chase))) : 0);
+  return { z: lerp(a[1], b[1], u) * (1 + 0.012 * Math.sin(t * 0.7)) * beat, x: lerp(a[2], b[2], u) + Math.sin(t * 61) * shake * 0.6, y: lerp(a[3], b[3], u) + Math.cos(t * 53) * shake * 0.6, tilt: (chase * 2.6 + run2 * 1.6) * Math.sin(t * 2.7) + win(t, T.pushA - 0.3, T.pushA + 0.9, 0.2, 0.5) * 3 };
 }
-const mariState = (t) => { if (t >= T.mariA && t < T.runA) return { mode: 'burst' }; if (t >= T.runA && t < T.policeA - 0.3) return { mode: 'run' }; if (t >= T.policeA - 0.3 && t < T.vote) return { mode: 'stand' }; return null; };
+const mFig = (t) => { // M: ojos en la oscuridad -> silueta lejana que se acerca -> persecucion -> embestida
+  if (t < T.l3cA + 1.2 || t > T.pushA + 0.95) return null;
+  if (t < T.l4A) return { mode: 'idle', x: 940, s: 0.16, dark: 1, op: ease(clamp((t - T.l3cA - 1.2) / 0.8)) * 0.8 };
+  if (t < T.mariA + 0.3) { const u = smooth((t - T.l4A) / (T.l6A - T.l4A)); return { mode: 'idle', x: lerp(930, 800, u), s: lerp(0.2, 0.66, u), dark: lerp(1, 0.5, u), op: 1 }; }
+  if (t < T.pushA - 0.25) { const u = smooth((t - T.runA) / Math.max(1, T.pushA - T.runA)); return { mode: 'run', x: lerp(940, 760, u), s: lerp(0.45, 0.66, u), dark: 0.4, op: 1 }; }
+  const u = smooth((t - (T.pushA - 0.25)) / 0.45); return { mode: t < T.pushA + 0.25 ? 'run' : 'idle', x: lerp(760, 870, u), s: lerp(0.66, 0.82, u), dark: 0.2, op: 1 - clamp((t - T.pushA - 0.45) / 0.45), front: true }; };
+const mDraw = (t, m) => { const Pm = poseClip(m.mode, t); const ground = lerp(1470, 1690, clamp((m.s - 0.16) / 0.66)) - (m.mode === 'run' ? 12 * Math.abs(Math.sin(t * 9)) : 0);
+  const eyes = [[474, 322], [562, 322]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="30" ry="${22 * (((t % 3.3) < 0.12) ? 0.2 : 1)}" fill="url(#mEyeG)"/>`).join('');
+  return `<g opacity="${m.op.toFixed(2)}" transform="translate(${f(m.x - 520 * m.s)},${f(ground - 1420 * m.s)}) scale(${f(m.s)})"><g filter="url(#mdkA)">${renderM(Pm)}</g>${m.dark < 0.95 ? `<g opacity="${(1 - m.dark).toFixed(2)}">${renderM(Pm)}</g>` : ''}${eyes}</g>`; };
+const mariPose = (t) => { // estado de Mari
+  if (t >= T.mariA && t < T.runA) { const u = ease(clamp((t - T.mariA) / 1.0)); return { x: lerp(-260, 250, u), amp: 1 - 0.45 * smooth(clamp((t - T.mariA - 0.7) / 0.5)), mood: 'worry', talk: MOUTHW('M', t) }; }
+  if (t >= T.runA && t < T.policeA - 0.3) { const slow = t >= T.pushA - 0.2 && t < T.pushA + 1.6 ? 1 : 0; return { x: 250 + 10 * Math.sin(t * 3), amp: slow ? 0.25 : 1, mood: slow ? 'scream' : 'worry', talk: slow ? 0.5 : 0 }; }
+  if (t >= T.policeA - 0.3 && t < T.vote + 1) { const u = ease(clamp((t - (T.policeA - 0.3)) / 1.5)); return { x: lerp(-260, 800, u), amp: 1 - u, mood: 'worry', talk: 0 }; }
+  return null; };
 function frame(t) {
   const P = pose(t), cam = camAt(t), sc = sceneAt(t); CURPLATE = platePng.home; NAILS.on = true;
-  const mk = mudK(t);
+  const mk = mudK(t), amp = runAmp(t), wk = walking(t) ? 0.45 : 0, aa = Math.max(amp, wk), ph = t * (amp > 0 ? 3.0 : 1.5) * Math.PI * 2, sph = Math.sin(ph);
   const mkLazy = () => { setFace(); FIT.on = t >= T.dressA; FIT.kind = 'vest'; FIT.mud = mk;
     const P2 = defPose2(); const e = P2.eyes; e.blinkL = P.blink.l; e.blinkR = P.blink.r; e.lookX = P.gaze.x; e.lookY = P.gaze.y; e.wide = Math.max(0, (P.lid.l - 1) * 2); e.squint = P.squint || 0;
     P2.brows.Lraise = P.brow.l.r; P2.brows.Rraise = P.brow.r.r; P2.brows.Lfrown = -P.brow.l.i; P2.brows.Rfrown = -P.brow.r.i; P2.mouth.open = Math.min(0.35, P.mouth.open); P2.mouth.wide = P.mouth.wide; P2.mouth.smile = P.mouth.smile; P2.mouth.upperTeeth = P.mouth.open > 0.2 ? 1 : 0.2;
-    P2.head.yaw = P.yaw || 0; P2.head.rot = (P.roll || 0) * 0.6; P2.chest.breath = P.breath || 0; P2.hairOv = hairAt(t, P.hair.sway); P2.hair.t = t; P2.hair.swayL = (P.hair.sway || 0) * 6; P2.hair.swayR = (P.hair.sway || 0) * 6; P2.skirt.t = t; P2.skirt.hem = 0.5;
+    P2.head.yaw = (P.yaw || 0) + (amp > 0 ? 0.12 * Math.sin(ph * 0.5) : 0); P2.head.rot = (P.roll || 0) * 0.6 + amp * 2.2 * sph; P2.chest.breath = (P.breath || 0) + (amp > 0 || t > T.runA - 5 ? 0.35 * Math.abs(Math.sin(t * 5)) * (t > T.runA - 1 ? 1 : 0) : 0); P2.hairOv = hairAt(t, P.hair.sway); P2.hair.t = t; P2.hair.swayL = (P.hair.sway || 0) * 6 + amp * 5 * Math.sin(ph * 2); P2.hair.swayR = (P.hair.sway || 0) * 6 - amp * 5 * Math.sin(ph * 2 + 0.8); P2.skirt.t = t; P2.skirt.hem = 0.5;
     P2.noseStyle = 'D'; P2.noseK = 1.35;
-    if (running(t) || walking(t)) { const spd = running(t) ? 3.0 : 1.5, ph = t * spd * Math.PI * 2, s = Math.sin(ph), amp = running(t) ? 1 : 0.45;
-      P2.legL.r1 = 36 * s * amp; P2.legR.r1 = -36 * s * amp; P2.legL.r2 = (Math.sin(ph + 1.9) > 0 ? -55 * Math.sin(ph + 1.9) : 0) * amp; P2.legR.r2 = (Math.sin(ph + 1.9) < 0 ? 55 * Math.sin(ph + 1.9) : 0) * amp;
-      P2.armL.r1 = -10 * s * amp; P2.armR.r1 = 10 * s * amp; P2.armL.r2 = (34 + 18 * s) * amp; P2.armR.r2 = -(34 - 18 * s) * amp; P2.chest.rot = running(t) ? 7 : 0; }
+    if (aa > 0) { const kk = Math.sin(ph + 1.9);
+      P2.legL.r1 = 36 * sph * aa; P2.legR.r1 = -36 * sph * aa; P2.legL.r2 = (kk > 0 ? -55 * kk : 0) * aa; P2.legR.r2 = (kk < 0 ? 55 * kk : 0) * aa; P2.chest.rot = amp > 0 ? 6 + 2 * sph : 0;
+      const kL = ik2(SK2.shoulderL, SK2.elbowL, SK2.wristL, [512 - 168, 500 + 80 * sph * aa], -1), kR = ik2(SK2.shoulderR, SK2.elbowR, SK2.wristR, [512 + 168, 500 - 80 * sph * aa], 1);
+      if (amp > 0) { P2.armL.r1 = kL.r1; P2.armL.r2 = kL.r2; P2.armR.r1 = kR.r1; P2.armR.r2 = kR.r2; P2.handL.curl = P2.handR.curl = [0.7, 0.7, 0.7, 0.7, 0.7]; } else { P2.armL.r1 = -8 * sph; P2.armR.r1 = 8 * sph; } }
     if (t > T.cta3 - 0.3) { const k = clamp((t - T.cta3 + 0.3) / 0.3); const kR = ik2(SK2.shoulderR, SK2.elbowR, SK2.wristR, [800, 330], 1); P2.armR.r1 = kR.r1 * k; P2.armR.r2 = kR.r2 * k; P2.handR.spread = 1.2; P2.armL.r1 = 0; P2.armL.r2 = 0; }
     return renderCharacter(P2); };
   const lzInner = (sc === 'cabin') ? '' : mkLazy();
   let lx = 540, ly = 1655, ls = NEWS, lrot = 0; const lvis = sc !== 'cabin';
   if (sc === 'home') lx = 400;
-  if (sc === 'forest') { if (t < T.l4A) lx = lerp(-160, 360, ease((t - T.forestA) / (T.l4A - T.forestA))); else if (t < T.mariA) lx = 330; else if (t < T.runA) lx = 380; else if (t < T.pushA) lx = 560 + 30 * Math.sin(t * 6); else lx = 540;
-    if (t >= T.pushA) { const u = clamp((t - T.pushA) / 0.55), v = clamp((t - (T.pushA + 0.55)) / 0.9); const fall = ease(u) * (1 - smooth(v)); lrot = 78 * fall; ly = 1655 + 200 * fall; lx += 30 * fall; } }
-  if (sc === 'police') lx = lerp(-200, 470, ease((t - T.policeA) / 1.4));
-  const lazyG = lvis ? `<g transform="translate(${f(lx)},${f(ly)}) rotate(${f(lrot)}) translate(${f(-lx)},${f(-ly)})"><g transform="translate(${f(lx - 512 * ls)},${f(ly - 1500 * ls)}) scale(${ls})"><use href="#lzSrc"/></g></g>` : '';
-  const shadowL = lvis ? `<ellipse cx="${f(lx)}" cy="${f(ly - 6)}" rx="${f(300 * ls)}" ry="22" fill="#000" opacity="0.35"/>` : '';
-  const mari = mariState(t); let mariG = '';
-  if (mari && (sc === 'forest' || sc === 'police')) {
-    if (mari.mode === 'burst') { const u = ease(clamp((t - T.mariA) / 1.0)); const mx = lerp(-300, 200, u); mariG = `<g transform="translate(${f(mx)},1413) scale(0.75)">${drawMariRun(t, { talk: MOUTHW('M', t), speed: 3.2 * (1 - 0.7 * smooth(clamp((t - T.mariA - 0.7) / 0.5))) })}</g>`; }
-    else if (mari.mode === 'run') { const mx = t < T.pushA + 1.6 ? 150 : 170; mariG = `<g transform="translate(${f(mx)},${f(1413 + 4 * Math.sin(t * 12))}) scale(0.75)">${drawMariRun(t, { talk: 0, speed: 3.3 })}</g>`; }
-    else { const u = ease(clamp((t - (T.policeA - 0.3)) / 1.4)); mariG = `<g transform="translate(${f(lerp(-300, 790, u))},1165) scale(0.7)"><ellipse cx="0" cy="700" rx="150" ry="22" fill="#000" opacity="0.3"/>${drawMari2({ mood: 'worry', t, part: 'body', mouthOpen: 0, hands: 'none', blink: blinkOf(t, 1.3) })}</g>`; }
-  }
-  let mG = ''; if (sc === 'forest' && t >= T.l4A - 0.4 && t < T.l8A + 0.3) { const ap = ease(clamp((t - (T.l4A - 0.4)) / 0.9)); const Pm = poseClip('idle', t); mG = `<g transform="translate(${f(lerp(1320, 800, ap) - 520 * 0.7)},${f(1650 - 1420 * 0.7)}) scale(0.7)">${renderM(Pm)}</g>`; }
-  let mFront = '';
-  if (sc === 'forest' && t >= T.l8A + 0.3 && t < T.pushA - 0.25) { const Pm = poseClip('run', t); const u = smooth((t - T.runA) / Math.max(1, T.pushA - T.runA)); const ms = lerp(0.42, 0.62, u), mx = lerp(960, 760, u); mG = `<g transform="translate(${f(mx - 520 * ms)},${f(1600 - 12 * Math.abs(Math.sin(t * 9)) - 1420 * ms)}) scale(${f(ms)})">${renderM(Pm)}</g>`; }
-  if (sc === 'forest' && t >= T.pushA - 0.25 && t < T.pushA + 0.9) { const Pm = poseClip(t < T.pushA + 0.2 ? 'run' : 'idle', t); const u = smooth((t - (T.pushA - 0.25)) / 0.45); const ms = lerp(0.62, 0.8, u), mx = lerp(760, 880, u); mFront = `<g opacity="${(1 - clamp((t - T.pushA - 0.5) / 0.4)).toFixed(2)}" transform="translate(${f(mx - 520 * ms)},${f(1690 - 1420 * ms)}) scale(${f(ms)})">${renderM(Pm)}</g>`; }
-    const off = (t >= T.policeA - 0.1 && sc === 'police') ? `<g transform="translate(170,900) scale(0.85)">${drawOfficer({ mood: 'serious', t, part: 'body', mouthOpen: MOUTHW('Q', t), hands: 'none', blink: blinkOf(t, 0.7) })}</g>` : '';
-  const sx = scrollAt(t), fs = forestScene(t, sx, { dark: sc === 'police' ? 0.06 : 0.1, fog: sc === 'police' ? 0.15 : 0, lightX: lx });
+  if (sc === 'forest') { if (t < T.l3A + 0.5) lx = lerp(-160, LZX, ease((t - T.forestA) / (T.l3A + 0.5 - T.forestA))); else if (t < T.mariA) lx = LZX; else if (t < T.runA) lx = lerp(LZX, 560, ease((t - T.mariA) / (T.runA - T.mariA))); else if (t < T.pushA) lx = 560 + 24 * Math.sin(t * 5); else lx = 540;
+    if (t >= T.pushA - 0.45) { const aT = clamp((t - (T.pushA - 0.45)) / 0.45), u = clamp((t - T.pushA) / 0.5), v = clamp((t - (T.pushA + 0.9)) / 1.0); const back = -9 * smooth(aT) * (1 - smooth(u)); const fall = smooth(u) * (1 - smooth(v)); lrot = back + 80 * fall; ly = 1655 + 215 * fall; lx += 30 * fall; } }
+  if (sc === 'police') lx = lerp(-200, 470, ease((t - T.policeA) / 1.5));
+  const bounce = aa > 0 ? -18 * Math.abs(sph) * aa : 0, roll = aa > 0 ? 2.6 * sph * aa : 0;
+  const lazyG = lvis ? `<g transform="translate(${f(lx)},${f(ly + bounce)}) rotate(${f(lrot + roll)}) translate(${f(-lx)},${f(-ly)})"><g transform="translate(${f(lx - 512 * ls)},${f(ly - 1500 * ls)}) scale(${ls})"><use href="#lzSrc"/></g></g>` : '';
+  const shadowL = lvis ? `<ellipse cx="${f(lx)}" cy="${f(ly - 6)}" rx="${f(300 * ls * (1 - 0.1 * Math.abs(sph) * aa))}" ry="22" fill="#000" opacity="0.35"/>` : '';
+  const mp = (sc === 'forest' || sc === 'police') ? mariPose(t) : null; let mariG = '';
+  if (mp) { const mph = t * 3.0 * Math.PI * 2 + 1.4, ms2 = Math.sin(mph), a2 = mp.amp, stand = a2 < 0.05;
+    const armL = stand ? { x: -150, y: 520 } : { x: -172, y: 480 + 80 * Math.sin(mph + Math.PI) * a2 }, armR = stand ? { x: 150, y: 520 } : { x: 172, y: 480 + 80 * ms2 * a2 };
+    const body = drawMariFront({ mood: mp.mood, t, part: 'body', ph: mph, amp: a2, mouthOpen: mp.talk, blink: blinkOf(t, 1.3), armL, armR, bob: -16 * Math.abs(ms2) * a2, roll: 2.4 * ms2 * a2, hands: 'none', look: t >= T.pushA - 0.2 && t < T.pushA + 1.6 ? 0.6 : 0 });
+    mariG = `<g transform="translate(${f(mp.x)},${f(1655 - 896 * MS)}) scale(${MS})"><ellipse cx="0" cy="${f(896)}" rx="${f(170)}" ry="22" fill="#000" opacity="0.3"/>${body}</g>`; }
+  const mf = (sc === 'forest') ? mFig(t) : null; const mBack = mf && !mf.front ? mDraw(t, mf) : '', mFront = mf && mf.front ? mDraw(t, mf) : '';
+  const off = (t >= T.policeA - 0.1 && sc === 'police') ? `<g transform="translate(170,900) scale(0.85)">${drawOfficer({ mood: 'serious', t, part: 'body', mouthOpen: MOUTHW('Q', t), hands: 'none', blink: blinkOf(t, 0.7) })}</g>` : '';
+  const sx = scrollAt(t), fs = forestScene(t, sx, { dark: sc === 'police' ? 0.06 : 0.12 + (t > T.l3bA && t < T.l3cA ? 0.12 : 0), fog: sc === 'police' ? 0.15 : 0, lightX: lx });
   const par = (f2) => `translate(540,960) scale(${1 + (cam.z - 1) * f2}) translate(${-(540 + (cam.x - 540) * f2)},${-(960 + (cam.y - 960) * f2)})`;
+  const chaseK = (t >= T.runA && t < T.pushA) ? clamp((t - T.runA) / 2.5) : (t >= T.pushA + 1.5 && t < T.policeA) ? 1 : 0;
+  const fgBr = sc === 'forest' ? branchFg(t, sx, chaseK > 0 ? 2.6 : 0.4, chaseK > 0 ? 0.85 * chaseK : 0.32) : '';
   let bg = ''; let fgFront = '';
   if (sc === 'home') bg = `<g transform="${par(0.85)}"><image href="${platePng.home}" width="${W}" height="${H}" preserveAspectRatio="none"/></g>`;
-  if (sc === 'forest') { bg = `<g transform="${par(0.9)}">${fs.back}</g>`; fgFront = `<g transform="${par(1.15)}">${fs.front}</g>`; }
+  if (sc === 'forest') { bg = `<g transform="${par(0.9)}">${fs.back}</g>`; fgFront = `<g transform="${par(1.15)}">${fs.front}${fgBr}</g>`; }
   if (sc === 'police') bg = `<g transform="${par(0.9)}">${fs.back}<rect x="0" y="1140" width="${W}" height="${H - 1140}" fill="#161820" opacity="0.55"/>${patrol(t, 880, 1470, 0.95)}</g>`;
   const mudPuddle = (sc === 'forest' && t >= T.pushA - 1.2 && t < T.policeA - 0.2) ? `<g opacity="${clamp((t - (T.pushA - 1.2)) / 0.4).toFixed(2)}"><defs><radialGradient id="pud" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5a3c1e"/><stop offset="0.7" stop-color="#3a2410"/><stop offset="1" stop-color="#3a2410" stop-opacity="0"/></radialGradient></defs><ellipse cx="560" cy="1650" rx="420" ry="70" fill="url(#pud)"/><ellipse cx="520" cy="1640" rx="220" ry="22" fill="#a07a4a" opacity="0.25"/></g>` : '';
   const splash = (sc === 'forest' && t >= T.pushA + 0.4 && t < T.pushA + 1.5) ? Array.from({ length: 22 }, (_, i) => { const a = (i / 22) * Math.PI - Math.PI, u = clamp((t - T.pushA - 0.4) / 1.0), r2 = u * (120 + rnd(i) * 260), x = 600 + Math.cos(a) * r2, y = 1650 + Math.sin(a) * r2 * 1.4 + 450 * u * u; return `<circle cx="${f(x)}" cy="${f(y)}" r="${f((10 + rnd(i + 4) * 18) * (1 - u * 0.5))}" fill="#6a4524" opacity="${(0.9 * (1 - u)).toFixed(2)}"/>`; }).join('') : '';
-  const worldInner = `${bg}<g transform="translate(540,960) scale(${cam.z}) translate(${-cam.x},${-cam.y})">${sc === 'cabin' ? cabinFg(t) : ''}${sc === 'home' ? closetSvg(t) : ''}${mudPuddle}${mG}${off}${mariG}${shadowL}${lazyG}${mFront}${splash}</g>${fgFront}`;
-  const tr = transitionAt(t); const wrapW = (scl, dx, op) => `<g opacity="${op}" transform="translate(${540 + dx},960) scale(${scl}) translate(-540,-960)">${worldInner}</g>`;
+  // ojos en la oscuridad (sensacion de ser observada) y voz de M desde las sombras
+  let dark = ''; if (sc === 'forest') {
+    const kE = win(t, T.l3bA, T.l3cA + 0.3, 0.5, 0.4); if (kE > 0.01) dark += `<g opacity="${kE.toFixed(2)}">${eyesDark(t, 850, 770, '#ffd84a', 0.8, 0.3)}${eyesDark(t, 120, 930, '#ffd84a', 0.7, 1.4)}${eyesDark(t, 700, 1040, '#ffd84a', 0.6, 2.2)}</g>`;
+    const kR = win(t, T.l4A - 0.9, T.l4A + 1.2, 0.5, 0.6); if (kR > 0.01) dark += `<g opacity="${kR.toFixed(2)}">${eyesDark(t, 905, 820, '#ff2a3a', 1.0, 0)}</g>`;
+    const kR2 = win(t, T.l14bA, T.vote, 0.6, 0.4) * (sc === 'police' ? 1 : 0); void kR2; }
+  const dark2 = (sc === 'police' && t >= T.l14bA - 0.2 && t < T.vote) ? `<g opacity="${win(t, T.l14bA, T.vote, 0.8, 0.3).toFixed(2)}">${eyesDark(t, 960, 760, '#ff2a3a', 0.9, 0)}</g>` : '';
+  const worldInner = `${bg}<g transform="translate(540,960) scale(${cam.z}) translate(${-cam.x},${-cam.y})">${sc === 'cabin' ? cabinFg(t) : ''}${sc === 'home' ? closetSvg(t) : ''}${dark}${mudPuddle}${mBack}${off}${mariG}${shadowL}${lazyG}${mFront}${splash}${dark2}</g>${fgFront}`;
+  const tiltW = (inner) => cam.tilt ? `<g transform="translate(540,960) rotate(${f(cam.tilt)}) scale(1.07) translate(-540,-960)">${inner}</g>` : inner;
+  const tr = transitionAt(t); const wrapW = (scl, dx, op) => `<g opacity="${op}" transform="translate(${540 + dx},960) scale(${scl}) translate(-540,-960)">${tiltW(worldInner)}</g>`;
   const glitch = (g) => g > 2 ? [0, 1, 2, 3].map((i) => `<rect x="0" y="${300 + i * 380 + Math.sin(t * 40 + i) * 40}" width="${W}" height="${50 + i * 14}" fill="#fff" opacity="${0.1 * Math.min(1, g / 20)}" transform="translate(${Math.sin(t * 77 + i) * g * 0.8},0)"/>`).join('') : '';
-  const world0 = tr.on ? wrapW(tr.sc, 0, 1) + glitch(Math.abs(tr.gx)) + `<rect width="${W}" height="${H}" fill="#fff" opacity="${tr.fl}"/>` : worldInner;
-  const vignette = `<defs><radialGradient id="vgn" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="${sc === 'cabin' ? '#05000a' : '#02040a'}" stop-opacity="${sc === 'cabin' ? 0.6 : 0.4}"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#vgn)"/>`;
-  const chipTime = (sc === 'forest' && t >= T.forestA + 0.3 && t < T.l4A) ? `<g transform="translate(540,300)" opacity="${win(t, T.forestA + 0.3, T.l4A, 0.3, 0.3).toFixed(2)}"><rect x="-210" y="-60" width="420" height="120" rx="60" fill="#000" opacity="0.6"/><rect x="-210" y="-60" width="420" height="120" rx="60" fill="none" stroke="#5fe8c8" stroke-width="6"/><text x="0" y="22" font-family="Bungee" font-size="76" text-anchor="middle" fill="#fff">10:00 PM</text></g>` : '';
-  const flashR = Math.max(0, 1 - Math.abs(t - T.dressA) / 0.18) * 0.55 + Math.max(0, 1 - Math.abs(t - T.pushA) / 0.1) * 0.5 + Math.max(0, 1 - Math.abs(t - T.mariA) / 0.12) * 0.25;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${charDefs}${ALLDEFS}${MDEFS}${FDEFS}<defs><g id="lzSrc">${lzInner}</g></defs><defs><filter id="b10"><feGaussianBlur stdDeviation="10"/></filter><filter id="b6"><feGaussianBlur stdDeviation="6"/></filter></defs>${world0}${vignette}${slateIntro(t - T.slateA)}
-    ${chipTime}${insAll(t)}${camPhone(t)}
+  const world0 = tr.on ? wrapW(tr.sc, 0, 1) + glitch(Math.abs(tr.gx)) + `<rect width="${W}" height="${H}" fill="#fff" opacity="${tr.fl}"/>` : tiltW(worldInner);
+  const vk = 0.4 + 0.25 * chaseK + (t > T.l3bA && t < T.l3cA ? 0.2 : 0);
+  const vignette = `<defs><radialGradient id="vgn" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="${sc === 'cabin' ? '#05000a' : '#02040a'}" stop-opacity="${sc === 'cabin' ? 0.6 : vk.toFixed(2)}"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#vgn)"/>`;
+  const flashR = Math.max(0, 1 - Math.abs(t - T.dressA) / 0.18) * 0.55 + Math.max(0, 1 - Math.abs(t - T.pushA) / 0.1) * 0.5 + Math.max(0, 1 - Math.abs(t - T.mariA) / 0.12) * 0.25 + Math.max(0, 1 - Math.abs(t - T.l3bA) / 0.1) * 0.35 + Math.max(0, 1 - Math.abs(t - T.l14bA) / 0.1) * 0.35;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${charDefs}${ALLDEFS}${MDEFS}${FDEFS}<defs><g id="lzSrc">${lzInner}</g><radialGradient id="mEyeG" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff3a4a" stop-opacity="1"/><stop offset="0.5" stop-color="#ff1a2a" stop-opacity="0.55"/><stop offset="1" stop-color="#ff1a2a" stop-opacity="0"/></radialGradient><filter id="mdkA"><feColorMatrix values="0.16 0 0 0 0  0 0.16 0 0 0  0 0 0.2 0 0  0 0 0 1 0"/></filter><filter id="b10"><feGaussianBlur stdDeviation="10"/></filter><filter id="b6"><feGaussianBlur stdDeviation="6"/></filter></defs>${world0}${vignette}${slateIntro(t - T.slateA)}
+    ${insAll(t)}${clockPhone(t)}${owlIns(t)}${camPhone(t)}${pubPhone(t)}
     ${t < T.vote ? captions(t) : ''}${endCard(t)}<rect width="${W}" height="${H}" fill="#fff" opacity="${flashR.toFixed(3)}"/>
     <image href="${grainPng}" width="${W}" height="${H}"/></svg>`;
   return new Resvg(svg, ropt).render().asPng();

@@ -25,42 +25,72 @@
   "pad": 0.2
  },
  {
+  "id": "l2b",
+  "who": "N",
+  "text": "Eran las nueve y cincuenta y ocho.",
+  "pad": 0.5
+ },
+ {
   "id": "l3",
   "who": "N",
-  "text": "A las diez de la noche, llegué sola al bosque del Cerro Negro.",
+  "text": "Llegué sola al bosque del Cerro Negro. El celular marcaba las diez.",
+  "pad": 0.9
+ },
+ {
+  "id": "l3b",
+  "who": "N",
+  "text": "Los grillos se callaron de golpe.",
   "pad": 0.5
+ },
+ {
+  "id": "l3c",
+  "who": "N",
+  "text": "Algo se movió... solo era un búho.",
+  "pad": 1.2
  },
  {
   "id": "l4",
   "who": "D",
   "text": "Llegaste puntual. Si quieres a tu amiga de regreso, harás algo por mí.",
-  "pad": 0.9,
+  "pad": 1.0,
   "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "l4b",
+  "who": "N",
+  "text": "Su voz venía de la oscuridad.",
+  "pad": 0.3
  },
  {
   "id": "l5",
   "who": "D",
   "text": "Publica un video, diciendo que jamás estarías en una pasarela de modelo.",
-  "pad": 0.3,
+  "pad": 0.6,
   "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
  },
  {
   "id": "l6",
   "who": "N",
   "text": "No entendí por qué. Pero no tenía opción.",
-  "pad": 0.4
+  "pad": 0.25
+ },
+ {
+  "id": "l6b",
+  "who": "N",
+  "text": "Mis manos temblaban. Lo grabé otra vez.",
+  "pad": 0.2
  },
  {
   "id": "l7",
   "who": "N",
-  "text": "Grabé el video. Mi dedo temblaba sobre publicar.",
+  "text": "Mi dedo temblaba sobre publicar.",
   "pad": 0.3
  },
  {
   "id": "l8",
   "who": "M",
   "text": "¡Lazy, corre!",
-  "pad": 1.4
+  "pad": 1.0
  },
  {
   "id": "l9",
@@ -69,17 +99,23 @@
   "pad": 0.15
  },
  {
+  "id": "l9b",
+  "who": "N",
+  "text": "Escuché sus pasos. Cada vez más cerca.",
+  "pad": 0.2
+ },
+ {
   "id": "l10",
   "who": "D",
   "text": "¡No se escapen!",
-  "pad": 0.9,
+  "pad": 0.6,
   "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
  },
  {
   "id": "l11",
   "who": "N",
   "text": "Entonces, M me empujó, y caí en el lodo.",
-  "pad": 0.9
+  "pad": 0.5
  },
  {
   "id": "l12",
@@ -91,13 +127,19 @@
   "id": "l13",
   "who": "Q",
   "text": "¡Alto, policía! Quédense detrás de mí.",
-  "pad": 1.3
+  "pad": 0.9
  },
  {
   "id": "l14",
   "who": "N",
-  "text": "Estábamos a salvo. Pero mi ropa estaba destruida.",
-  "pad": 0.4
+  "text": "Estábamos a salvo. Pero mi celular vibró.",
+  "pad": 0.5
+ },
+ {
+  "id": "l14b",
+  "who": "N",
+  "text": "Mi video ya estaba publicado. Yo no lo había subido.",
+  "pad": 0.6
  },
  {
   "id": "l15",
