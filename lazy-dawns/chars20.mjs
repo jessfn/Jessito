@@ -59,7 +59,7 @@ export function drawMariFront(p) {
   if (p.part === 'tool') return `<g transform="translate(0,${bob})">${armsC(p, spec, 'tool')}</g>`;
   const ph = p.ph ?? 0, amp = p.amp ?? 0, S = Math.sin, RAD = Math.PI / 180, sw = S(ph * 2) * amp;
   const leg = (sgn) => { const a1 = (sgn < 0 ? 1 : -1) * 36 * S(ph) * amp * RAD, up = S(ph + 1.9) * (sgn < 0 ? 1 : -1), a2 = (up > 0 ? -(sgn < 0 ? -1 : 1) * 58 * up * amp : 0) * RAD * (sgn < 0 ? -1 : 1);
-    const H = [sgn * 50, 448], K = [H[0] + S(a1) * 215, H[1] + Math.cos(a1) * 215], A = [K[0] + S(a1 + a2) * 215, K[1] + Math.cos(a1 + a2) * 215];
+    const H = [sgn * 50, 448], K = [H[0] + S(a1) * 300, H[1] + Math.cos(a1) * 300], A = [K[0] + S(a1 + a2) * 300, K[1] + Math.cos(a1 + a2) * 300];
     const d = `M${H[0].toFixed(1)},${H[1]} L${K[0].toFixed(1)},${K[1].toFixed(1)}`, d2 = `M${K[0].toFixed(1)},${K[1].toFixed(1)} L${A[0].toFixed(1)},${A[1].toFixed(1)}`;
     return `<path d="${d}" stroke="${OUT}" stroke-width="96" stroke-linecap="round" fill="none"/><path d="${d2}" stroke="${OUT}" stroke-width="76" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#3b4cca" stroke-width="82" stroke-linecap="round" fill="none"/><path d="${d2}" stroke="#3b4cca" stroke-width="64" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.14" transform="translate(-14,0)"/>
       <g transform="translate(${A[0].toFixed(1)},${(A[1] + 6).toFixed(1)}) rotate(${((a1 + a2) / RAD * 0.4).toFixed(1)})"><ellipse cx="0" cy="8" rx="62" ry="26" fill="#ff4d8d" ${O}/><path d="M-40,2 Q0,-14 40,2" stroke="#fff" stroke-width="6" fill="none" opacity="0.7"/></g>`; };

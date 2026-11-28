@@ -61,13 +61,13 @@ export function makeDirector({ L, T, DUR }) {
   const saccAt = (t) => { let i = 0; while (i < sacc.length - 1 && sacc[i + 1].t <= t) i++; const a = sacc[i], p = sacc[Math.max(0, i - 1)]; const u = smooth((t - a.t) / 0.06); return { x: lerp(p.x, a.x, u), y: lerp(p.y, a.y, u) }; };
   const gazeKF = [[0, 0, 0]], yawKF = [[0, 0]];
   Object.keys(L).forEach((id) => { const l = L[id]; if (l.who === 'D') { gazeKF.push([l.start - 0.12, 0.7, 0.05]); yawKF.push([l.start - 0.12, 0.2]); } if (l.who === 'Q') { gazeKF.push([l.start - 0.12, 0.7, 0]); } });
-  gazeKF.push([T.hookA, 0, 0.2], [T.l3A, 0.3, 0.1], [T.l4A, 0.7, 0], [T.l6A, 0, 0.3], [T.recA, 0, 0.2], [T.mariA, -0.8, 0], [T.runA, -0.5, 0], [T.pushA, 0.4, -0.1], [T.l12A, 0, 0.1], [T.policeA, 0, 0], [T.l14A, 0, 0.3], [T.vote, 0, 0]);
+  gazeKF.push([T.hookA, 0, 0.2], [T.l2bA, 0, 0.2], [T.l3A, 0.3, 0.1], [T.l3bA, 0.7, 0], [T.l3cA, 0.2, 0.5], [T.owlA, 0.8, -0.1], [T.l4A, 0.7, 0], [T.l4bA, 0.6, 0.1], [T.l6A, 0, 0.3], [T.recA, 0, 0.2], [T.mariA, -0.8, 0], [T.runA, -0.5, 0], [T.pushA, 0.4, -0.1], [T.l12A, 0, 0.1], [T.policeA, 0, 0], [T.l14A, 0, 0.3], [T.l14bA, 0, 0.2], [T.vote, 0, 0]);
 
   gazeKF.sort((a, b) => a[0] - b[0]); yawKF.sort((a, b) => a[0] - b[0]); gazeKF.push([DUR, 0, 0]); yawKF.push([DUR, 0]);
   const kfAt = (K, t, n) => { let i = 0; while (i < K.length - 1 && K[i + 1][0] <= t) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)]; const u = smooth((t - a[0]) / Math.max(1e-3, Math.min(0.3, b[0] - a[0]))); return Array.from({ length: n }, (_, k) => lerp(a[1 + k], b[1 + k], u)); };
   gazeKF.forEach((g) => { if (Math.hypot(g[1], g[2]) > 0.5) blinkStarts.push(g[0] + 0.02); });
 
-  const emoScript = [[0, 'neutral'], [T.slateEnd, 'neutral'], [T.hookA, 'determined'], [T.vestA, 'determined'], [T.dressA, 'serious'], [T.forestA, 'scared'], [T.l4A, 'scared'], [T.l5A, 'wince'], [T.l6A, 'hurt'], [T.recA, 'determined'], [T.pubA, 'scared'], [T.mariA, 'surprise'], [T.runA, 'scared'], [T.pushA, 'scream'], [T.mudA, 'pain'], [T.l12A, 'scared'], [T.policeA, 'surprise'], [T.l14A, 'hurt'], [T.vote, 'thinking'], [T.cta3, 'happy']];
+  const emoScript = [[0, 'neutral'], [T.slateEnd, 'neutral'], [T.hookA, 'determined'], [T.vestA, 'determined'], [T.dressA, 'serious'], [T.l2bA, 'wince'], [T.l3A, 'scared'], [T.l3bA, 'scared'], [T.l3cA, 'surprise'], [T.owlA + 0.9, 'relaxed'], [T.l4A, 'scared'], [T.l5A, 'wince'], [T.l6A, 'hurt'], [T.recA, 'determined'], [T.pubA, 'scared'], [T.mariA, 'surprise'], [T.runA, 'scared'], [T.pushA, 'scream'], [T.mudA, 'pain'], [T.l12A, 'scared'], [T.policeA, 'surprise'], [T.l14A, 'hurt'], [T.l14bA, 'scared'], [T.vote, 'thinking'], [T.cta3, 'happy']];
   emoScript.sort((a, b) => a[0] - b[0]);
   const emoAt = (t) => { let i = 0; while (i < emoScript.length - 1 && emoScript[i + 1][0] <= t) i++;
     const cur = EMO[emoScript[i][1]], prev = EMO[emoScript[Math.max(0, i - 1)][1]]; const dur = mag(cur) >= mag(prev) ? 0.25 : 0.7; const u = smooth((t - emoScript[i][0]) / dur); const o = {};
@@ -85,7 +85,7 @@ export function makeDirector({ L, T, DUR }) {
       const k = smooth((t - g.t0) / 0.3) * (1 - smooth((t - (g.t1 - 0.3)) / 0.3)); if (k <= 0) continue; const tg = g.tgt(t, side); x = lerp(x, tg.x, k); y = lerp(y, tg.y, k); curl = lerp(curl, g.curl ?? 0.3, k); spread = lerp(spread, g.spread ?? 0.15, k); if (g.wr) w = lerp(w, g.wr(t), k); }
     return { x, y, w, curl, spread };
   };
-  const EV = [{ t: T.mariA, type: 'recoil' }, { t: T.pushA, type: 'recoil' }, { t: T.cta3, type: 'nod', amp: 0.35 }];
+  const EV = [{ t: T.l3cA, type: 'recoil' }, { t: T.owlA, type: 'recoil' }, { t: T.mariA, type: 'recoil' }, { t: T.pushA, type: 'recoil' }, { t: T.l14bA, type: 'recoil' }, { t: T.cta3, type: 'nod', amp: 0.35 }];
   const evAt = (t) => { let yaw = 0, pitch = 0, hop = 0;
     for (const e of EV) { const d = t - e.t; if (d < 0 || d > 1.4) continue;
       if (e.type === 'nod') pitch += e.amp * Math.sin(2 * Math.PI * 2.0 * d) * Math.exp(-2.6 * d);
