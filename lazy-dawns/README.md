@@ -303,3 +303,11 @@ Cada voto ofrece 2 opciones del banco de abajo (las que no hayan ganado se recic
 - Música: ElevenLabs Music por escena (`gen_d20_assets.py music`), 24 SFX nuevos (`gen_d20_assets.py sfx`); mezcla `build_audio_dia20.py` con ducking. Render por trozos `resume_dia20.sh` (resvg puede abortar con filtros de blur grandes en la claqueta: evitados).
 - Portada (REGLA CENTERED): sin título, caja DÍA 20 centrada, Lazy con ropa embarrada y mano en alto (pose nueva); fondo `plates2d/forest20.png`.
 - Problemas conocidos: Lazy corre de frente (brazos rígidos); Mari de perfil con estilo más simple que Lazy; tarjeta final con hueco abajo; en la policía Mari se ve algo grande.
+
+### Día 20 — versión 2 (más suspenso, 1:36)
+- Guion ampliado (`script_dia20.json`, 24 líneas, voces +12 %): cuenta atrás 9:58→10:00 en el celular, silencio de grillos con primer plano de ojos, falsa alarma (pies sobre rama + búho), M que aparece como silueta lejana con ojos rojos y se acerca, voz desde la oscuridad, grabación con 3 tomas y dedo sobre 'Publicar', persecución con pulso creciente (ramas por delante, zoom/shake, inclinación de cámara), caída con anticipación/impacto/recuperación, policía y cliffhanger: el video aparece publicado solo (contador de vistas) con ojos rojos al fondo.
+- Mari de frente articulada (`drawMariFront` en `chars20.mjs`: mismas proporciones que Lazy, brazos con manos, piernas articuladas con zapatos pegados, cuerda en las muñecas). Escala `MS=0.77` + piernas 300/300 para igualar la altura de Lazy.
+- Lazy corre con brazos por IK, rebote del torso y balanceo del cabello sin romper el peinado.
+- Tarjeta final con relleno inferior (botón compartir, ondas, corazones, destellos).
+- Música: `forest2`, `chase2`, `safe2`, `clock` (ElevenLabs Music) con silencios dramáticos; 75 efectos mezclados (`build_audio_dia20.py`).
+- Problemas conocidos: Lazy sigue sin perfil real al correr (de frente); fireflies desactivados con zoom > 1.7 por pánico de resvg; la ropa negra se ve poco sobre el bosque oscuro.
