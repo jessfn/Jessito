@@ -287,6 +287,19 @@ export function part_hand(side, P, pass, only = null) { const sd = side === 'L' 
     s += `<g transform="translate(${W(F.k[0])},${F.k[1] - (fn === 'thumb' ? 0 : 6)}) rotate(${f1(a1)})"><path d="${seg1}" fill="${fill}" ${stroke}/><g transform="translate(0,${l1}) rotate(${f1(a2)})"><path d="${seg2}" fill="${fill}" ${stroke}/>${pass === 'f' ? nail : ''}</g>${jnt}</g>`; });
   if (pass === 'f' && (!only || only.includes('palm'))) s += `<path d="M${W(-18)},30 Q${W(0)},40 ${W(18)},30" stroke="#8f4f2b" stroke-opacity="0.35" stroke-width="3" fill="none"/>`;
   return s; }
+
+// Brazo con codo visible: manga corta hasta ~2/3 del brazo (ribete dorado), piel con codo redondeado, sombra y pliegue.
+function upperArm(S, E, up, pass, fillUp, side) {
+  if (!(FIT.on && isNice() && sleeveKind() === 'short')) return seg(up, pass, fillUp);
+  const f = 0.64, P = [S[0] + (E[0] - S[0]) * f, S[1] + (E[1] - S[1]) * f], w0 = 56 * BODY.armW, w1 = (56 - 12 * f) * BODY.armW;
+  const sleeve = taper(S, P, w0, w1), L = Math.hypot(E[0] - S[0], E[1] - S[1]) || 1, nx = -(E[1] - S[1]) / L, ny = (E[0] - S[0]) / L, hw = w1 / 2 + 3;
+  const hem = pass === 'f' ? `<path d="M${(P[0] - nx * hw).toFixed(1)},${(P[1] - ny * hw).toFixed(1)} L${(P[0] + nx * hw).toFixed(1)},${(P[1] + ny * hw).toFixed(1)}" stroke="url(#zGl)" stroke-width="6" stroke-linecap="round"/>` : '';
+  return seg(up, pass, 'url(#zSkin)') + seg(sleeve, pass, fillUp) + hem; }
+function elbowJoint(E, side, pass) {
+  if (!(FIT.on && isNice() && sleeveKind() === 'short')) return '';
+  const sg = side === 'L' ? -1 : 1;
+  if (pass === 'o') return `<circle cx="${E[0]}" cy="${E[1]}" r="27" fill="${OUT}"/>`;
+  return `<circle cx="${E[0]}" cy="${E[1]}" r="22" fill="url(#zSkin)"/><circle cx="${E[0] + sg * 6}" cy="${E[1] + 2}" r="22" fill="#a8683c" opacity="0.18"/><ellipse cx="${E[0] + sg * 9}" cy="${E[1] - 4}" rx="9" ry="7" fill="#f6c39a" opacity="0.45"/><path d="M${E[0] - sg * 14},${E[1] + 1} Q${E[0] - sg * 4},${E[1] + 10} ${E[0] + sg * 4},${E[1] + 3} M${E[0] - sg * 12},${E[1] + 8} Q${E[0] - sg * 4},${E[1] + 15} ${E[0] + sg * 2},${E[1] + 10}" stroke="#8f4f2b" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.5"/>`; }
 export function part_arm(side, P, pass) { const S = SK['shoulder' + side], E = SK['elbow' + side], Wr = SK['wrist' + side], A = side === 'L' ? P.armL : P.armR;
   const up = taper(S, E, 56 * BODY.armW, 44 * BODY.armW), fo = taper(E, Wr, 44 * BODY.armW, 34 * BODY.armW); const fillUp = upFill(), fillFo = foFill();
   const cap = pass === 'f' ? (FIT.on && isNice() ? '' : `<circle cx="${S[0]}" cy="${S[1] + 4}" r="26" fill="${FIT.on && sleeveKind() !== 'none' ? fabricFill() : 'url(#zFace)'}"/>`) : '';
@@ -294,7 +307,7 @@ export function part_arm(side, P, pass) { const S = SK['shoulder' + side], E = S
   const handG = `<g transform="${rot(A.wrist, Wr)}"><g transform="translate(${Wr[0]},${Wr[1] + 2})">${part_hand(side, P, pass)}</g></g>`;
   const shade = pass === 'f' ? `<path d="${up}" fill="url(#zSkin)" opacity="0.0"/>` : '';
   const elbowShade = pass === 'f' ? `<ellipse cx="${E[0] + (side === 'L' ? -8 : 8)}" cy="${E[1] + 2}" rx="12" ry="9" fill="#8f4f2b" opacity="0.2"/>` : '';
-  return `${armFadeDefs(S, E, side, pass)}<g transform="${rot(A.r1, S)}"><g ${FIT.on && isNice() ? `mask="url(#amf_${side}_${pass})"` : ''}>${seg(up, pass, fillUp)}${shade}<g transform="${rot(A.r2, E)}">${seg(fo, pass, fillFo)}${elbowShade}${FIT.on && pass === 'f' ? mudLimb(E, Wr, side === 'L' ? 81 : 91, 3) : ''}${handG}${pass === 'f' ? (FIT.on && sleeveKind() === 'long' ? `<g transform="translate(${Wr[0]},${Wr[1] - 8})"><rect x="-24" y="-12" width="48" height="22" rx="9" fill="url(#zRib)" stroke="${OUT}" stroke-width="4"/></g>` : brace) : ''}</g>${cap}</g></g>`; }
+  return `${armFadeDefs(S, E, side, pass)}<g transform="${rot(A.r1, S)}"><g ${FIT.on && isNice() ? `mask="url(#amf_${side}_${pass})"` : ''}>${upperArm(S, E, up, pass, fillUp, side)}${shade}<g transform="${rot(A.r2, E)}">${seg(fo, pass, fillFo)}${elbowShade}${elbowJoint(E, side, pass)}${FIT.on && pass === 'f' ? mudLimb(E, Wr, side === 'L' ? 81 : 91, 3) : ''}${handG}${pass === 'f' ? (FIT.on && sleeveKind() === 'long' ? `<g transform="translate(${Wr[0]},${Wr[1] - 8})"><rect x="-24" y="-12" width="48" height="22" rx="9" fill="url(#zRib)" stroke="${OUT}" stroke-width="4"/></g>` : brace) : ''}</g>${cap}</g></g>`; }
 export function arms(P, which) { const sides = which || ['L', 'R']; return sides.map((s) => `<g id="arm_${s}">${part_arm(s, P, 'o')}${part_arm(s, P, 'f')}</g>`).join(''); }
 
 // ================= PIERNAS Y PIES =================
