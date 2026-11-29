@@ -1,0 +1,106 @@
+[
+ {
+  "id": "i1",
+  "who": "D",
+  "text": "El video ya está publicado. Millones de personas lo están viendo.",
+  "pad": 0.6,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "i2",
+  "who": "D",
+  "text": "Ella cree que escapó. Pero lo que le preparé apenas empieza.",
+  "pad": 0.25,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "l1",
+  "who": "N",
+  "text": "Día veintiuno. Eligieron la ropa. Y la mía seguía cubierta de lodo.",
+  "pad": 3.4
+ },
+ {
+  "id": "l2",
+  "who": "M",
+  "text": "Lazy, gracias por no soltarme. Déjame ayudarte a arreglarlo.",
+  "pad": 0.15
+ },
+ {
+  "id": "l3",
+  "who": "N",
+  "text": "Mari me llevó al taller de Vero, una diseñadora muy famosa.",
+  "pad": 0.15
+ },
+ {
+  "id": "l4",
+  "who": "V",
+  "text": "Bienvenida. Primero tomamos tus medidas. Quédate quieta.",
+  "pad": 0.15
+ },
+ {
+  "id": "l5",
+  "who": "N",
+  "text": "Elegimos terciopelo rojo oscuro, una tela suave y con mucha caída.",
+  "pad": 0.15
+ },
+ {
+  "id": "l6",
+  "who": "V",
+  "text": "Ahora cortamos el patrón. La falda llevará pliegues, uno por uno.",
+  "pad": 0.15
+ },
+ {
+  "id": "l7",
+  "who": "N",
+  "text": "La máquina no paró: corpiño, falda y mangas abullonadas.",
+  "pad": 0.15
+ },
+ {
+  "id": "l8",
+  "who": "V",
+  "text": "Y los detalles: un cinturón dorado y un ribete en cada manga.",
+  "pad": 0.15
+ },
+ {
+  "id": "l9",
+  "who": "N",
+  "text": "Cuando me lo puse, me sentí más segura que nunca.",
+  "pad": 0.15
+ },
+ {
+  "id": "l10",
+  "who": "M",
+  "text": "Estás hermosa. Y por fin a salvo.",
+  "pad": 0.15
+ },
+ {
+  "id": "l11",
+  "who": "N",
+  "text": "Entonces sonó el timbre. Un mensajero dejó una caja negra.",
+  "pad": 0.2
+ },
+ {
+  "id": "l12",
+  "who": "N",
+  "text": "Dentro, una invitación roja: Pasarela Aurora, esta noche. Y una firma: una letra al revés.",
+  "pad": 0.15
+ },
+ {
+  "id": "l13",
+  "who": "Y",
+  "text": "Lazy, no vayas. Puede ser una trampa.",
+  "pad": 0.15
+ },
+ {
+  "id": "l14",
+  "who": "N",
+  "text": "Ya tenía el vestido. Pero aún faltaba algo. ¿Qué arreglamos mañana? Zapatillas, o uñas.",
+  "pad": 0.2
+ },
+ {
+  "id": "l15",
+  "who": "N",
+  "text": "Comenta tu elección, comparte este video y sígueme para el día veintidós.",
+  "pad": 0.3
+ }
+]
