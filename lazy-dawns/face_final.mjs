@@ -23,3 +23,6 @@ export function applyDay18Face() {
   MK.lipColor = '#9c0f1c'; LIPX.tex = 1; LIPX.shimmer = 1; LIPX.gloss = 0.5;
   Object.assign(EYEX, { glit: 1, glitCol: ['#f0d8f0', '#ffffff', '#d070c0'], blushCol: '#c06048', shK: 1, drape: 1, blushK: 1.1, shH: 1.4, side: 1, sideCol: ['#ffffff', '#e8b0e0', '#b050a0'] });
   BROWX.style = 'ombre'; JAW.light = 0.25; JAW.d = 0.3; FACEK.hi = 0.35; FACEK.glow = 0.4; NECK.dy = 22; NOSEDY.dy = 8; EYEX.dx = 0; MOUTHX.dy = 1; EYEX.shp = 'clasico'; EYEX.ip = 0; EYEX.inn = { len: 16, dy: 3, w: 4, lowK: 0.4, gel: 1 }; }
+
+// ROSTRO "D · Glam elegante" (aprobado Día 21): contorno suave, brillo, labios guinda. Usar después de applyDay18Face().
+export function applyFaceD() { applyDay18Face(); LOOK.contour = 0.6; LOOK.highlight = 0.65; FACEK.hi = 0.65; FACEK.glow = 0.9; LIPX.gloss = 0.85; MK.lipColor = '#8f0f1c'; EYEX.shK = 1.15; EYEX.drape = 0; EYEX.blushK = 0.8; }

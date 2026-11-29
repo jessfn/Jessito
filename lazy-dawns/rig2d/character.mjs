@@ -19,13 +19,13 @@ export const SK = {
   hipL: [482, 780], kneeL: [470, 1110], ankleL: [440, 1400], hipR: [548, 780], kneeR: [566, 1110], ankleR: [590, 1400],
 };
 // ---- Cuerpo ajustable de Lazy (BODY): largo de piernas, grosor, hombros/cadera ----
-export const BODY = { legLen: 1, legW: 1, armW: 1, tw: 1, hipW: 1 };
+export const BODY = { legLen: 1, legW: 1, armW: 1, tw: 1, hipW: 1, armLen: 1 };
 let SK0 = null;
-export function applyBody(b = {}) { if (!SK0) SK0 = JSON.parse(JSON.stringify(SK)); Object.assign(BODY, { legLen: 1, legW: 1, armW: 1, tw: 1, hipW: 1 }, b);
+export function applyBody(b = {}) { if (!SK0) SK0 = JSON.parse(JSON.stringify(SK)); Object.assign(BODY, { legLen: 1, legW: 1, armW: 1, tw: 1, hipW: 1, armLen: 1 }, b);
   for (const sd of ['L', 'R']) { const H0 = SK0['hip' + sd], K0 = SK0['knee' + sd], A0 = SK0['ankle' + sd], S0 = SK0['shoulder' + sd], E0 = SK0['elbow' + sd], W0 = SK0['wrist' + sd];
     const hx = 512 + (H0[0] - 512) * BODY.hipW, H = [hx, H0[1]]; SK['hip' + sd] = H;
     const K = [H[0] + (K0[0] - H0[0]) * BODY.legLen, H[1] + (K0[1] - H0[1]) * BODY.legLen]; SK['knee' + sd] = K; SK['ankle' + sd] = [K[0] + (A0[0] - K0[0]) * BODY.legLen, K[1] + (A0[1] - K0[1]) * BODY.legLen];
-    const sx = 512 + (S0[0] - 512) * BODY.tw, dx = sx - S0[0]; SK['shoulder' + sd] = [sx, S0[1]]; SK['elbow' + sd] = [E0[0] + dx, E0[1]]; SK['wrist' + sd] = [W0[0] + dx, W0[1]]; } }
+    const sx = 512 + (S0[0] - 512) * BODY.tw, dx = sx - S0[0]; SK['shoulder' + sd] = [sx, S0[1]]; const E = [sx + (E0[0] - S0[0]) * BODY.armLen, S0[1] + (E0[1] - S0[1]) * BODY.armLen]; SK['elbow' + sd] = E; SK['wrist' + sd] = [E[0] + (W0[0] - E0[0]) * BODY.armLen, E[1] + (W0[1] - E0[1]) * BODY.armLen]; } }
 const tw = (inner) => BODY.tw === 1 ? inner : `<g transform="translate(512,0) scale(${BODY.tw},1) translate(-512,0)">${inner}</g>`;
 const hw = (inner) => BODY.hipW === 1 ? inner : `<g transform="translate(512,0) scale(${BODY.hipW},1) translate(-512,0)">${inner}</g>`;
 export const BONES = ['root', 'hips', 'spine', 'chest', 'neck', 'head', 'jaw', 'shoulder_L', 'upper_arm_L', 'forearm_L', 'hand_L', 'shoulder_R', 'upper_arm_R', 'forearm_R', 'hand_R',

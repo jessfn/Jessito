@@ -1,9 +1,9 @@
 import { Resvg } from '@resvg/resvg-js'; import { writeFileSync, readFileSync } from 'node:fs';
 import { drawMariFront } from './chars20.mjs'; import { drawWill } from './chars17.mjs';
-import { renderCharacter as rc, defaultPose as dp, ALLDEFS, FIT, applyBody, SK } from './rig2d/character.mjs'; import { applyDay18Face } from './face_final.mjs'; import { defs } from './lazy_lib.mjs';
-const OPT = [['A · Compacta', { legLen: 0.8, legW: 1.12, armW: 1.1 }, 'Piernas más cortas, proporción como Mari'], ['B · Curvilínea', { legLen: 0.88, legW: 1.25, armW: 1.05, tw: 1.08, hipW: 1.1 }, 'Caderas y muslos más marcados'], ['C · Atlética', { legLen: 0.92, legW: 1.15, armW: 1.22, tw: 1.1 }, 'Hombros y brazos más fuertes'], ['D · Esbelta proporcionada', { legLen: 0.84, legW: 1.0, armW: 1.0, tw: 0.96 }, 'Delgada con piernas más cortas']];
+import { renderCharacter as rc, defaultPose as dp, ALLDEFS, FIT, applyBody, SK } from './rig2d/character.mjs'; import { applyFaceD } from './face_final.mjs'; import { defs } from './lazy_lib.mjs';
+const OPT = [['Brazos actuales', { legLen: 0.8, legW: 1.12, armW: 1.1 }, 'Largo del Día 20'], ['A · Un poco más cortos', { legLen: 0.8, legW: 1.12, armW: 1.1, armLen: 0.88 }, 'Brazos 12 % más cortos'], ['B · Más cortos', { legLen: 0.8, legW: 1.12, armW: 1.1, armLen: 0.78 }, 'Brazos 22 % más cortos'], ['C · Mucho más cortos', { legLen: 0.8, legW: 1.12, armW: 1.1, armLen: 0.68 }, 'Brazos 32 % más cortos, como Mari']];
 const B = 1750, tiles = [];
-OPT.forEach(([n, bd, d], i) => { applyDay18Face(); FIT.on = true; FIT.kind = 'dressA'; applyBody(bd); const bottom = SK.ankleL[1] + 127, K = 1219 / (bottom - 124);
+OPT.forEach(([n, bd, d], i) => { applyFaceD(); FIT.on = true; FIT.kind = 'dressA'; applyBody(bd); const bottom = SK.ankleL[1] + 127, K = 1219 / (bottom - 124);
   const P = dp(); P.eyes.lookX = 0.1; P.mouth.smile = 0.5; P.mouth.open = 0.03; P.noseStyle = 'D'; P.noseK = 1.35; P.hairOv = { hd: 'twin', tv: 'lowb2', len: 0.7, shine: 1, cp: 1, grow: 1 }; P.hair.t = 1; P.skirt.t = 1;
   const lazy = `<g transform="translate(${360 - 512 * K},${B - bottom * K}) scale(${K})">${rc(P)}</g>`;
   const mari = `<g transform="translate(790,${B - 1091})">${drawMariFront({ mood: 'happy', t: 0, part: 'body', hands: 'none' })}</g>`;
@@ -12,4 +12,4 @@ OPT.forEach(([n, bd, d], i) => { applyDay18Face(); FIT.on = true; FIT.kind = 'dr
   writeFileSync(`/tmp/ro_${i}.png`, new Resvg(svg, { font: { loadSystemFonts: true } }).render().asPng()); FIT.on = false; applyBody({}); tiles.push([n, d, readFileSync(`/tmp/ro_${i}.png`)]); });
 const b64 = (b) => 'data:image/png;base64,' + Buffer.from(b).toString('base64'); let body = '';
 tiles.forEach(([n, d, t], i) => { const x = (i % 2) * 600 + 5, y = Math.floor(i / 2) * 1060 + 5; body += `<image href="${b64(t)}" x="${x}" y="${y}" width="590" height="975"/><text x="${x + 295}" y="${y + 1010}" font-family="Anton" font-size="38" text-anchor="middle" fill="#ffe14d">${n}</text><text x="${x + 295}" y="${y + 1042}" font-family="Inter" font-weight="600" font-size="22" text-anchor="middle" fill="#fff">${d}</text>`; });
-writeFileSync('OpcionesCuerpo21.png', new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="2130"><rect width="1210" height="2130" fill="#1d1426"/>${body}</svg>`, { font: { loadSystemFonts: true } }).render().asPng());
+writeFileSync('OpcionesBrazos21.png', new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="2130"><rect width="1210" height="2130" fill="#1d1426"/>${body}</svg>`, { font: { loadSystemFonts: true } }).render().asPng());
