@@ -311,3 +311,10 @@ Cada voto ofrece 2 opciones del banco de abajo (las que no hayan ganado se recic
 - Tarjeta final con relleno inferior (botón compartir, ondas, corazones, destellos).
 - Música: `forest2`, `chase2`, `safe2`, `clock` (ElevenLabs Music) con silencios dramáticos; 75 efectos mezclados (`build_audio_dia20.py`).
 - Problemas conocidos: Lazy sigue sin perfil real al correr (de frente); fireflies desactivados con zoom > 1.7 por pánico de resvg; la ropa negra se ve poco sobre el bosque oscuro.
+
+## Día 21 — "Ella borró el video... pero ya lo habían visto"
+- Votado: ropa (Día 20). Diseño NUEVO de Lazy desde aquí (aprobado): rostro `applyFaceD()` (face_final.mjs), cuerpo `applyBody({ legLen: 0.8, legW: 1.12, armW: 1.1, armLen: 0.88 })` (rig2d/character.mjs: BODY/applyBody), tamaño igual al de Mari y los demás (`LS0 = 1219*MS/(LB-124)`), hombros integrados con desvanecido radial (`armFadeDefs`), manga abullonada, codos visibles (`elbowJoint`), brazos con IK (ik2: L bendSign +1, R −1). Vestido rojo oscuro: `FIT.kind='dressA'` (paleta en `PALS`), ropa negra con lodo = `FIT.kind='vest'` + `FIT.mud`.
+- Guion: `script_dia21.json` (voces TEMPO=1.12). Escenas: azotea de noche (intro de M, `plates2d21.mjs` → roof21.png), casa sin espejo (`plate_home21.mjs` → home21.png), taller de Vero (taller21.png, sin espejos), cierre zapatillas o uñas. Nuevos personajes/objetos: Vero (`chars21.mjs`, voz V), cinta métrica, terciopelo, tijeras, máquina de coser, cinturón, ribete.
+- Registro de M: Día 21 = silueta en azotea (Dante o Dustin, sin rasgos de Will); pista de la letra al revés = avatar W invertida del comentario anónimo.
+- Votación Día 22: zapatillas o uñas.
+- Pipeline: `render_dia21.mjs` (ensamblado por `asm21.py` desde render_dia20.mjs + new21.part.mjs), `director_d21.mjs`, `build_audio_dia21.py`, `gen_d21_assets.py`, `resume_dia21.sh`. Portada: `build_cover2.mjs one d21`.

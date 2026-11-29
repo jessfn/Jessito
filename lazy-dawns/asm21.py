@@ -51,5 +51,6 @@ newbg = """const bgNew = `<defs><linearGradient id="slBg21" x1="0" y1="0" x2="0"
   </g>`;
 """
 txt = txt[:i] + newbg + txt[j:]
+txt = txt.replace('20/30', '21/30')
 open('render_dia21.mjs', 'w').write(txt)
 print('ok', len(txt.split('\n')), 'lineas')
