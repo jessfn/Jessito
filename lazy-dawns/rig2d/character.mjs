@@ -278,19 +278,19 @@ export function part_hand(side, P, pass, only = null) { const sd = side === 'L' 
   if (pass === 'f' && (!only || only.includes('palm'))) s += `<path d="M${W(-18)},30 Q${W(0)},40 ${W(18)},30" stroke="#8f4f2b" stroke-opacity="0.35" stroke-width="3" fill="none"/>`;
   return s; }
 export function part_arm(side, P, pass) { const S = SK['shoulder' + side], E = SK['elbow' + side], Wr = SK['wrist' + side], A = side === 'L' ? P.armL : P.armR;
-  const up = taper(S, E, 56, 44), fo = taper(E, Wr, 44, 34); const fill = FIT.on ? 'url(#zBlk)' : 'url(#zSkin)';
-  const cap = pass === 'f' ? `<circle cx="${S[0]}" cy="${S[1] + 4}" r="26" fill="${FIT.on ? 'url(#zBlk)' : 'url(#zFace)'}"/>` : '';
+  const up = taper(S, E, 56, 44), fo = taper(E, Wr, 44, 34); const fillUp = upFill(), fillFo = foFill();
+  const cap = pass === 'f' ? `<circle cx="${S[0]}" cy="${S[1] + 4}" r="26" fill="${FIT.on && sleeveKind() !== 'none' ? fabricFill() : 'url(#zFace)'}"/>` : '';
   const brace = `<g transform="translate(${Wr[0]},${Wr[1] - 10})"><ellipse rx="24" ry="8" fill="url(#zGold)" stroke="${OUT}" stroke-width="3.6"/><ellipse cx="0" cy="-2" rx="20" ry="3.4" fill="#fff6b0" opacity="0.6"/></g>`;
   const handG = `<g transform="${rot(A.wrist, Wr)}"><g transform="translate(${Wr[0]},${Wr[1] + 2})">${part_hand(side, P, pass)}</g></g>`;
   const shade = pass === 'f' ? `<path d="${up}" fill="url(#zSkin)" opacity="0.0"/>` : '';
   const elbowShade = pass === 'f' ? `<ellipse cx="${E[0] + (side === 'L' ? -8 : 8)}" cy="${E[1] + 2}" rx="12" ry="9" fill="#8f4f2b" opacity="0.2"/>` : '';
-  return `<g transform="${rot(A.r1, S)}">${seg(up, pass, fill)}${shade}<g transform="${rot(A.r2, E)}">${seg(fo, pass, fill)}${elbowShade}${FIT.on && pass === 'f' ? mudLimb(E, Wr, side === 'L' ? 81 : 91, 3) : ''}${handG}${pass === 'f' ? (FIT.on ? `<g transform="translate(${Wr[0]},${Wr[1] - 8})"><rect x="-24" y="-12" width="48" height="22" rx="9" fill="url(#zRib)" stroke="${OUT}" stroke-width="4"/></g>` : brace) : ''}</g>${cap}</g>`; }
+  return `<g transform="${rot(A.r1, S)}">${seg(up, pass, fillUp)}${shade}<g transform="${rot(A.r2, E)}">${seg(fo, pass, fillFo)}${elbowShade}${FIT.on && pass === 'f' ? mudLimb(E, Wr, side === 'L' ? 81 : 91, 3) : ''}${handG}${pass === 'f' ? (FIT.on && sleeveKind() === 'long' ? `<g transform="translate(${Wr[0]},${Wr[1] - 8})"><rect x="-24" y="-12" width="48" height="22" rx="9" fill="url(#zRib)" stroke="${OUT}" stroke-width="4"/></g>` : brace) : ''}</g>${cap}</g>`; }
 export function arms(P, which) { const sides = which || ['L', 'R']; return sides.map((s) => `<g id="arm_${s}">${part_arm(s, P, 'o')}${part_arm(s, P, 'f')}</g>`).join(''); }
 
 // ================= PIERNAS Y PIES =================
 export function part_leg(side, P, pass) { const H = SK['hip' + side], K = SK['knee' + side], A = SK['ankle' + side], L = side === 'L' ? P.legL : P.legR; const th = taper(H, K, 84, 58), sh = taper(K, A, 56, 34);
   const foot = `<g transform="${rot(L.foot, A)}">${part_foot(side, pass)}</g>`;
-  return `<g transform="${rot(L.r1, H)}">${seg(th, pass, FIT.on ? 'url(#zBlk)' : 'url(#zSkin)')}${fitLegX(side, H, K, A, pass)}<g transform="${rot(L.r2, K)}">${seg(sh, pass, FIT.on ? 'url(#zBlk)' : 'url(#zSkin)')}${pass === 'f' ? `${FIT.on ? mudLimb(K, A, side === 'L' ? 61 : 71, 5) : ''}${FIT.on ? '' : `<ellipse cx="${K[0] - 6}" cy="${K[1]}" rx="18" ry="12" fill="#8f4f2b" opacity="0.2"/>`}` : ''}${foot}</g></g>`; }
+  return `<g transform="${rot(L.r1, H)}">${seg(th, pass, legFill())}${fitLegX(side, H, K, A, pass)}<g transform="${rot(L.r2, K)}">${seg(sh, pass, legFill())}${pass === 'f' ? `${FIT.on ? mudLimb(K, A, side === 'L' ? 61 : 71, 5) : ''}${FIT.on && legFill() !== 'url(#zSkin)' ? '' : `<ellipse cx="${K[0] - 6}" cy="${K[1]}" rx="18" ry="12" fill="#8f4f2b" opacity="0.2"/>`}` : ''}${foot}</g></g>`; }
 export function part_foot(side, pass) { const A = SK['ankle' + side]; const x = A[0], y = A[1]; const body = `M${x - 17},${y - 6} C${x - 22},${y + 40} ${x - 32},${y + 70} ${x - 32},${y + 92} Q${x},${y + 108} ${x + 32},${y + 92} C${x + 32},${y + 70} ${x + 22},${y + 40} ${x + 17},${y - 6}Z`;
   const o = pass === 'o'; let s = `<path d="${body}" fill="${o ? OUT : 'url(#zSkin)'}" ${o ? `stroke="${OUT}" stroke-width="9" stroke-linejoin="round"` : ''}/>`;
   if (!o) { for (let i = 0; i < 5; i++) { const tx = x - 24 + i * 12, ty = y + 100 - Math.abs(i - 2) * 1.5, r = 9 - i * 0.4 * 0 - (i === 4 ? 1.5 : 0); s += `<circle cx="${tx}" cy="${ty}" r="${r}" fill="url(#zSkin)" stroke="${OUT}" stroke-width="3"/><ellipse cx="${tx}" cy="${ty + 2}" rx="4" ry="3" fill="#f08ab8"/>`; }
@@ -376,7 +376,31 @@ export function mudTorso() { const k = FIT.mud; if (!k || k <= 0.01) return ''; 
 export function mudPelvis() { const k = FIT.mud; if (!k || k <= 0.01) return ''; return `<g id="mud_p">${mudSet(MUD_PELVIS, k)}</g>`; }
 const mudLimb = (p0, p1, seed, spots = 4) => { const k = FIT.mud; if (!k || k <= 0.01) return ''; let o = ''; for (let i = 0; i < spots; i++) { const u = 0.25 + 0.65 * mrnd(seed + i), th = 0.1 + i * 0.12; if (th > k) break; const x = p0[0] + (p1[0] - p0[0]) * u + (mrnd(seed + i * 3) - 0.5) * 22, y = p0[1] + (p1[1] - p0[1]) * u; o += mudBlob(f1(x), f1(y), 12 + 16 * mrnd(seed + i * 7), seed + i); } return o; };
 export function faceMud(P) { const k = FIT.mud; if (!k || k <= 0.01) return ''; return headWrap(P, `<g>${k > 0.12 ? mudBlob(-76, 52, 8 * Math.min(1, k + 0.3), 31, 0.85) : ''}${k > 0.3 ? mudBlob(66, 74, 6, 33, 0.85) + mudBlob(-30, -140, 9, 35, 0.8) : ''}${k > 0.5 ? mudBlob(124, -20, 8, 37, 0.8) : ''}</g>`); }
-export function fitTorso(P) { const k = FIT.kind; let o = '';
+
+// ---- Ropa bonita (Día 21): vestidos/conjuntos con paleta ----
+const PALS = { dressA: ['#f7bcd0', '#e98bab', '#c45a80'], blazerB: ['#f6ecd9', '#e1cfae', '#b79f78'], haltC: ['#dcc0ff', '#a97ae8', '#6d3fc4'], blouseD: ['#ffffff', '#ece6f4', '#c8bdd8'] };
+const SKIRTD = ['#f3a6c6', '#e07aa4', '#b44577'];
+const isNice = () => FIT.on && PALS[FIT.kind];
+const fabricFill = () => FIT.on ? (isNice() ? 'url(#zF1)' : 'url(#zBlk)') : 'url(#zSkin)';
+const sleeveKind = () => (FIT.on ? (isNice() ? { dressA: 'short', blazerB: 'long', haltC: 'none', blouseD: 'long' }[FIT.kind] : 'long') : 'none');
+const upFill = () => (FIT.on && sleeveKind() !== 'none' ? fabricFill() : 'url(#zSkin)');
+const foFill = () => (FIT.on && sleeveKind() === 'long' ? fabricFill() : 'url(#zSkin)');
+const legFill = () => (FIT.on && (!isNice() || FIT.kind === 'blazerB') ? fabricFill() : 'url(#zSkin)');
+const gradDef = (id, c) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="0.55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`;
+const niceDefs = () => isNice() ? `<defs>${gradDef('zF1', PALS[FIT.kind])}${gradDef('zF2', SKIRTD)}<linearGradient id="zGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.5" stop-color="#e0b040"/><stop offset="1" stop-color="#9a6a18"/></linearGradient></defs>` : '';
+const pleats = (x0, x1, y0, y1, hw0, hw1, n, o = 0.22) => Array.from({ length: n }, (_, i) => { const u = (i + 0.5) / n, xa = 512 + (u - 0.5) * 2 * hw0, xb = 512 + (u - 0.5) * 2 * hw1; return `<path d="M${xa.toFixed(1)},${y0} Q${((xa + xb) / 2).toFixed(1)},${(y0 + y1) / 2} ${xb.toFixed(1)},${y1}" stroke="#000" stroke-width="3.5" fill="none" opacity="${o}"/><path d="M${(xa + 6).toFixed(1)},${y0} Q${((xa + xb) / 2 + 6).toFixed(1)},${(y0 + y1) / 2} ${(xb + 8).toFixed(1)},${y1}" stroke="#fff" stroke-width="2.4" fill="none" opacity="0.18"/>`; }).join('');
+function niceTorso(k) { let o = '';
+  const sl = 'M440,474 Q476,460 512,470 Q548,460 584,474 C600,486 604,530 598,580 C596,630 592,690 590,722 Q512,732 434,722 C432,690 428,630 426,580 C420,530 424,486 440,474Z';
+  if (k === 'dressA') { o += `<path d="M436,488 Q474,470 512,500 Q550,470 588,488 C602,530 600,610 594,680 Q512,704 430,680 C424,610 422,530 436,488Z" fill="url(#zF1)" ${FS}/><path d="M440,500 Q476,484 512,508 Q548,484 584,500" stroke="#fff" stroke-width="3" fill="none" opacity="0.4"/>${fold('M456,520 Q452,600 458,672')}<rect x="426" y="684" width="172" height="20" rx="8" fill="url(#zGl)" ${FS}/><rect x="498" y="680" width="28" height="28" rx="7" fill="url(#zGl)" ${FS}/>`; }
+  else if (k === 'haltC') { o += `<path d="M496,462 L528,462 Q562,520 590,562 C598,610 596,650 592,682 Q512,706 432,682 C428,650 426,610 434,562 Q462,520 496,462Z" fill="url(#zF1)" ${FS}/><path d="M498,468 Q512,500 526,468" stroke="#6d3fc4" stroke-width="3" fill="none" opacity="0.7"/>${fold('M470,540 Q462,610 468,676')}<path d="M436,690 Q512,712 592,690" stroke="url(#zGl)" stroke-width="9" fill="none" stroke-linecap="round"/>`; }
+  else if (k === 'blouseD') { o += `<path d="${sl}" fill="url(#zF1)" ${FS}/><path d="M486,466 L538,466 L526,520 L498,520Z" fill="#fff" ${FS}/>`; for (const m of [-1, 1]) o += `<path d="M512,500 Q${512 + m * 40},470 ${512 + m * 54},498 Q${512 + m * 40},528 512,502Z" fill="#f3a6c6" ${FS.replace('7', '5')}/>`; o += `<rect x="502" y="490" width="20" height="22" rx="7" fill="#e07aa4" ${FS.replace('7', '4')}/>${[560, 600, 640].map((y) => `<circle cx="512" cy="${y}" r="4" fill="#c8bdd8" stroke="#12090a" stroke-width="2"/>`).join('')}${fold('M458,520 Q452,600 460,700')}<path d="M432,708 Q512,726 592,708" stroke="#f3a6c6" stroke-width="10" fill="none"/>`; }
+  else { o += `<path d="${sl}" fill="#ffffff" ${FS}/><path d="M486,470 L538,470 L524,520 L500,520Z" fill="#f4eee4" ${FS.replace('7', '4')}/>`; const bl = 'M440,474 Q470,466 492,476 L506,540 L500,730 Q462,738 434,724 C432,690 428,630 426,580 C420,530 424,486 440,474Z', br = 'M584,474 Q554,466 532,476 L518,540 L524,730 Q562,738 590,724 C592,690 596,630 598,580 C604,530 600,486 584,474Z'; o += `<path d="${bl}" fill="url(#zF1)" ${FS}/><path d="${br}" fill="url(#zF1)" ${FS}/><path d="M492,476 L470,560 L506,540Z M532,476 L554,560 L518,540Z" fill="#fff" opacity="0.55" ${FS.replace('7', '3')}/><circle cx="512" cy="640" r="5" fill="#b79f78" stroke="#12090a" stroke-width="2"/>${fold('M452,520 Q448,600 456,700')}`; }
+  return o; }
+function niceSkirt(k) { if (k === 'dressA') return `<path d="M424,696 Q512,720 600,696 C640,820 690,1060 724,1250 Q512,1300 300,1250 C334,1060 384,820 424,696Z" fill="url(#zF1)" ${FS}/>${pleats(0, 0, 716, 1262, 76, 206, 9)}<path d="M300,1250 Q512,1300 724,1250" stroke="url(#zGl)" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M432,730 C444,850 420,1000 400,1180" stroke="#fff" stroke-width="5" fill="none" opacity="0.15"/>`;
+  if (k === 'haltC') return `<path d="M424,696 Q512,720 600,696 C622,800 642,900 664,990 Q512,1034 360,990 C382,900 402,800 424,696Z" fill="url(#zF1)" ${FS}/>${pleats(0, 0, 716, 1006, 76, 150, 7, 0.18)}<path d="M360,990 Q512,1034 664,990" stroke="url(#zGl)" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  if (k === 'blouseD') return `<path d="M424,696 Q512,720 600,696 C634,820 662,980 678,1120 Q512,1168 346,1120 C362,980 390,820 424,696Z" fill="url(#zF2)" ${FS}/>${pleats(0, 0, 716, 1136, 76, 166, 12, 0.3)}<rect x="424" y="690" width="176" height="22" rx="9" fill="#e07aa4" ${FS}/>`;
+  return `<path d="M${512 - 100},698 Q512,720 ${512 + 100},698 L${512 + 106},796 Q512,822 ${512 - 106},796Z" fill="url(#zF1)" ${FS}/>`; }
+export function fitTorso(P) { const k = FIT.kind; let o = ''; if (isNice()) return `<g id="fit_torso">${niceDefs()}${niceTorso(k)}</g>`;
   const body = 'M438,472 Q474,456 512,466 Q550,456 586,472 C606,482 612,520 610,580 C612,640 606,700 600,730 Q512,742 424,730 C418,700 412,640 414,580 C412,520 418,482 438,472Z';
   const slim = 'M440,472 Q476,458 512,468 Q548,458 584,472 C600,484 604,530 598,580 C596,630 592,690 590,722 Q512,732 434,722 C432,690 428,630 426,580 C420,530 424,484 440,472Z';
   if (k === 'hoodie') {
@@ -401,11 +425,11 @@ export function fitTorso(P) { const k = FIT.kind; let o = '';
     o += `<path d="M498,500 L498,726 M526,500 L526,726" stroke="#c9ccd6" stroke-width="3" opacity="0.7"/>`;
   }
   return `<g id="fit_torso">${o}${mudTorso()}</g>`; }
-export function fitPelvis(P) { const k = FIT.kind; const w = k === 'bomber' ? 92 : 86;
+export function fitPelvis(P) { const k = FIT.kind; const w = k === 'bomber' ? 92 : 86; if (isNice()) return `<g id="fit_pelvis">${niceDefs()}${k === 'blazerB' ? niceSkirt(k) : ''}</g>`;
   let o = `<path d="M${512 - w - 8},698 Q512,718 ${512 + w + 8},698 L${512 + w + 14},796 Q512,822 ${512 - w - 14},796Z" fill="url(#zBlk)" ${FS}/>`;
   o += `<path d="M436,712 Q512,730 590,712" stroke="#000" stroke-width="5" fill="none" opacity="0.5"/>${k === 'sport' ? '<path d="M512,712 L512,800" stroke="#000" stroke-width="2" opacity="0.35"/>' : ''}`;
   return `<g id="fit_pelvis">${o}${mudPelvis()}</g>`; }
-const fitLegX = (side, H, K, A, pass) => { if (!FIT.on || pass !== 'f') return ''; const sg = side === 'L' ? -1 : 1; let o = '';
+const fitLegX = (side, H, K, A, pass) => { if (!FIT.on || pass !== 'f' || isNice()) return ''; const sg = side === 'L' ? -1 : 1; let o = '';
   const mx = (H[0] + K[0]) / 2, my = (H[1] + K[1]) / 2;
   if (FIT.kind === 'bomber') { o += `<rect x="${mx - 20 + sg * 6}" y="${my - 14}" width="40" height="50" rx="7" fill="url(#zBlk2)" ${FS.replace('7', '5')}/><path d="M${mx - 20 + sg * 6},${my + 2} H${mx + 20 + sg * 6}" stroke="#000" stroke-width="3" opacity="0.5"/>${fold(`M${mx - 14 + sg * 6},${my - 8} H${mx + 14 + sg * 6}`)}`; }
   if (FIT.kind === 'sport') { o += `<path d="M${H[0] + sg * 24},${H[1] + 20} L${K[0] + sg * 18},${K[1]} L${A[0] + sg * 12},${A[1] - 20}" stroke="#cfd2dc" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/><rect x="${A[0] - 26}" y="${A[1] - 30}" width="52" height="22" rx="9" fill="url(#zRib)" ${FS.replace('7', '4')}/>`; }
@@ -418,8 +442,8 @@ export function chestT(P) { const b = P.chest.breath; return `${rot(P.chest.rot,
 export function renderCharacter(P) {
   const HT = hipsT(P), CT = chestT(P);
   if (FIT.on) return `<g id="lazy2d">
-  <g transform="${HT}">${legs(P)}${fitPelvis(P)}</g>
-  <g transform="${HT} ${CT}">${part_neck(P)}${headBack(P)}${fitTorso(P)}${headFront(P)}${faceMud(P)}</g>
+  <g transform="${HT}">${legs(P)}${fitPelvis(P)}${isNice() && FIT.kind !== 'blazerB' ? niceDefs() + niceSkirt(FIT.kind) : ''}</g>
+  <g transform="${HT} ${CT}">${part_neck(P)}${headBack(P)}${isNice() ? part_chest(P) : ''}${fitTorso(P)}${isNice() && (FIT.kind === 'dressA' || FIT.kind === 'haltC') ? part_necklace(P) : ''}${headFront(P)}${faceMud(P)}</g>
   <g transform="${HT} ${CT}">${arms(P)}</g></g>`;
   return `<g id="lazy2d">
   <g transform="${HT}">${part_skirt_back(P)}${part_slit_inner(P)}${legs(P)}${part_skirt_panel(P)}${part_skirt_ruffle(P)}${part_rosette(P)}${part_midriff(P)}${part_waistband(P)}</g>

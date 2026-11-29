@@ -1,0 +1,15 @@
+import { Resvg } from '@resvg/resvg-js'; import { writeFileSync, readFileSync } from 'node:fs';
+import { drawMariFront } from './chars20.mjs'; import { drawWill } from './chars17.mjs';
+import { renderCharacter as rc, defaultPose as dp, ALLDEFS, FIT } from './rig2d/character.mjs'; import { applyDay18Face } from './face_final.mjs'; import { defs } from './lazy_lib.mjs';
+const OPT = [['A · Vestido midi rosa', 'dressA', 'Corpiño con cinturón dorado y falda evasé'], ['B · Blazer y palazzo crema', 'blazerB', 'Blazer sobre blusa blanca y pantalón ancho'], ['C · Vestido halter lila', 'haltC', 'Corte halter y falda corta de vuelo'], ['D · Blusa de moño y falda plisada', 'blouseD', 'Blusa blanca con moño y falda plisada rosa']];
+const K = 0.869, B = 1750, tiles = [];
+OPT.forEach(([n, k, d], i) => { applyDay18Face(); FIT.on = true; FIT.kind = k;
+  const P = dp(); P.eyes.lookX = 0.1; P.mouth.smile = 0.5; P.mouth.open = 0.03; P.noseStyle = 'D'; P.noseK = 1.35; P.hairOv = { hd: 'twin', tv: 'lowb2', len: 0.7, shine: 1, cp: 1, grow: 1 }; P.hair.t = 1; P.skirt.t = 1;
+  const lazy = `<g transform="translate(${360 - 512 * K},${B - 1527 * K}) scale(${K})">${rc(P)}</g>`;
+  const mari = `<g transform="translate(790,${B - 1091})">${drawMariFront({ mood: 'happy', t: 0, part: 'body', hands: 'none' })}</g>`;
+  const will = `<g transform="translate(1010,${B - 774 * 1.338}) scale(1.2)">${drawWill({ mood: 'calm', t: 0, part: 'body', hands: 'none' })}</g>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="1900" viewBox="0 0 1150 1900">${defs('e3d')}${ALLDEFS}<rect width="1150" height="1900" fill="#2a1830"/><ellipse cx="575" cy="${B + 10}" rx="520" ry="26" fill="#000" opacity="0.35"/>${lazy}${mari}${will}</svg>`;
+  writeFileSync(`/tmp/ro_${i}.png`, new Resvg(svg, { font: { loadSystemFonts: true } }).render().asPng()); FIT.on = false; tiles.push([n, d, readFileSync(`/tmp/ro_${i}.png`)]); });
+const b64 = (b) => 'data:image/png;base64,' + Buffer.from(b).toString('base64'); let body = '';
+tiles.forEach(([n, d, t], i) => { const x = (i % 2) * 600 + 5, y = Math.floor(i / 2) * 1060 + 5; body += `<image href="${b64(t)}" x="${x}" y="${y}" width="590" height="975"/><text x="${x + 295}" y="${y + 1010}" font-family="Anton" font-size="38" text-anchor="middle" fill="#ffe14d">${n}</text><text x="${x + 295}" y="${y + 1042}" font-family="Inter" font-weight="600" font-size="22" text-anchor="middle" fill="#fff">${d}</text>`; });
+writeFileSync('OpcionesRopa21.png', new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="2130"><rect width="1210" height="2130" fill="#1d1426"/>${body}</svg>`, { font: { loadSystemFonts: true } }).render().asPng());
