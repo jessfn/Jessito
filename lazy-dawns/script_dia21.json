@@ -10,14 +10,14 @@
   "id": "i2",
   "who": "D",
   "text": "Cada comentario es una piedra más. Ella sola se va a caer.",
-  "pad": 0.25,
+  "pad": 0.3,
   "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
  },
  {
   "id": "l1",
   "who": "N",
   "text": "Día veintiuno. Eligieron la ropa. Pero primero tenía que enfrentar algo más grande.",
-  "pad": 3.4
+  "pad": 4.0
  },
  {
   "id": "l2",
@@ -29,19 +29,19 @@
   "id": "l3",
   "who": "N",
   "text": "Decían: entonces nunca serás modelo. Qué mala declaración. Todos se burlan de ti.",
-  "pad": 0.15
+  "pad": 0.1
  },
  {
   "id": "l4",
   "who": "N",
   "text": "Lo borré de inmediato. Pero ya lo habían visto, guardado y compartido.",
-  "pad": 0.15
+  "pad": 0.1
  },
  {
   "id": "l5",
   "who": "M",
   "text": "Lazy, no puedes esconderte. Aunque lo borres, otros lo siguen publicando.",
-  "pad": 0.15
+  "pad": 0.9
  },
  {
   "id": "l6",
@@ -53,7 +53,7 @@
   "id": "l7",
   "who": "V",
   "text": "Bienvenida. Tomamos medidas y elegimos terciopelo rojo oscuro.",
-  "pad": 0.2
+  "pad": 1.8
  },
  {
   "id": "l8",
@@ -71,13 +71,13 @@
   "id": "l10",
   "who": "N",
   "text": "Cuando me lo puse, me sentí fuerte. Si querían hablar de mí, que me vieran así.",
-  "pad": 0.15
+  "pad": 1.4
  },
  {
   "id": "l11",
   "who": "N",
   "text": "Subí una foto con el vestido. Los comentarios empezaron a cambiar. Hasta que llegó uno distinto.",
-  "pad": 0.2
+  "pad": 0.3
  },
  {
   "id": "l12",
@@ -89,18 +89,18 @@
   "id": "l13",
   "who": "Y",
   "text": "No respondas, Lazy. Podría ser una trampa.",
-  "pad": 0.15
+  "pad": 0.5
  },
  {
   "id": "l14",
   "who": "N",
   "text": "Pero aún faltaba algo para dar la cara. ¿Qué arreglamos mañana? Zapatillas, o uñas.",
-  "pad": 0.2
+  "pad": 1.0
  },
  {
   "id": "l15",
   "who": "N",
   "text": "Comenta tu elección, comparte este video y sígueme para el día veintidós.",
-  "pad": 0.3
+  "pad": 0.2
  }
 ]
