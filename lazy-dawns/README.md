@@ -318,3 +318,11 @@ Cada voto ofrece 2 opciones del banco de abajo (las que no hayan ganado se recic
 - Registro de M: Día 21 = silueta en azotea (Dante o Dustin, sin rasgos de Will); pista de la letra al revés = avatar W invertida del comentario anónimo.
 - Votación Día 22: zapatillas o uñas.
 - Pipeline: `render_dia21.mjs` (ensamblado por `asm21.py` desde render_dia20.mjs + new21.part.mjs), `director_d21.mjs`, `build_audio_dia21.py`, `gen_d21_assets.py`, `resume_dia21.sh`. Portada: `build_cover2.mjs one d21`.
+
+## Días 22-24 (video único, 1:48) — "Tres meses después"
+- Votado: zapatillas + uñas (Días 22 y 23) y el usuario añadió el Día 24 (cuidado de piel). Arco: MES 1 vestido negro con dorado asimétrico (`FIT.kind='gownE'`, `FIT.tex='foil'`) + sandalias originales en plata con textura (`SHOE.sand`, `SHOE.tex='chrome'`); MES 2 uñas rojas con dorado y Mari sale con Dustin (amable, mirada inquietante); MES 3 piel clara y rostro claro adaptado (`SKINL`, `skinLight`, `LOOK.foundCol`, `RIMK`).
+- Diseño de Lazy desde aquí: SIN CONTORNO (`OUTLN.none=true`), rostro D (`applyFaceD`), cuerpo compacto `applyBody`, hombros limpios sin bolas para vestidos sin tirantes, mismo tamaño que Mari (calibración por bbox en render_dia22.mjs).
+- M = Will (no revelar). Intro de M en estación abandonada; silueta = Dante/Dustin. Mensaje anónimo escrito: "Falta poco, Lazy. Muy poco para tu gran final."
+- Cierre nuevo permanente de la serie: tarjeta de votos → comenta/comparte/sígueme → outro corto en suspenso con voz grave de M "Muy pronto. El gran final está cerca." sobre pantalla oscura "MUY PRONTO · EL GRAN FINAL" y corte seco.
+- Votación Día 25: peinado o maquillaje.
+- Archivos: render_dia22.mjs, director_d22.mjs, build_audio_dia22.py, resume_dia22.sh, chars22.mjs, plates2d22.mjs, gen_d22_assets.py, script_dia22_24.json, portada portadas/d24.png.
