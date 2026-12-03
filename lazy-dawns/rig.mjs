@@ -300,7 +300,7 @@ const HAIRHI = `<g opacity="0.35">${[...Array(8)].map((_, i) => `<path d="M${-15
 function makeupSvg(mk, blinkOpen) {
   if (!mk) return '';
   const f = clamp(mk.found || 0), ghost = (mk.shade || 'pale') === 'pale', C = mk.cols || {};
-  const base = f > 0.02 ? `<clipPath id="faceClip"><ellipse cx="0" cy="34" rx="198" ry="178"/></clipPath><g clip-path="url(#faceClip)" opacity="${ghost ? 0.88 * f : 0.3 * f}"><ellipse cx="0" cy="40" rx="200" ry="200" fill="${ghost ? (mk.foundCol || '#f6efe6') : '#a96a42'}"/></g>` : '';
+  const base = f > 0.02 ? `<clipPath id="faceClip"><ellipse cx="0" cy="34" rx="198" ry="178"/></clipPath><g clip-path="${ghost ? 'url(#femClip)' : 'url(#faceClip)'}" opacity="${ghost ? 0.88 * f : 0.3 * f}"><ellipse cx="0" cy="40" rx="260" ry="260" fill="${ghost ? (mk.foundCol || '#f6efe6') : '#a96a42'}"/></g>` : '';
   const dew = f > 0.5 && !ghost ? `<ellipse cx="-70" cy="-96" rx="86" ry="30" fill="#fff" opacity="${0.16 * f}" filter="url(#blur8)"/>` : '';
   const bl = clamp(mk.blush || 0), bc = C.blush || '#ff8f7a', blx = mk.blushHigh ? 56 : 74;
   const blush = bl > 0.02 ? `<defs><filter id="blushSoft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"/></filter></defs>` + [-1, 1].map((s) => `<ellipse cx="${s * 80}" cy="${blx}" rx="${mk.blushHigh ? 44 : 30}" ry="${mk.blushHigh ? 30 : 38}" fill="${bc}" opacity="${0.42 * bl}" filter="url(#blushSoft)" transform="rotate(${s * (mk.blushHigh ? -14 : 0)} ${s * 80} ${blx})"/>`).join('') : '';
@@ -375,7 +375,7 @@ function headSvg(p) {
         <ellipse cx="-12" cy="58" rx="${7 + (p.flare || 0) * 2}" ry="5" fill="#2a130a"/><ellipse cx="12" cy="58" rx="${7 + (p.flare || 0) * 2}" ry="5" fill="#2a130a"/>`}
       </g>
       ${FEM > 0.02 ? '<g clip-path="url(#femClip)">' : ''}${glowSvg(sk.glow)}${redSvg(sk.red || 0)}${faceWrinkles(FACEW, yaw)}${p.faceSvg ? '' : femFace(FEM, SKINT && SKINT.tex, !!p.noseStyle)}${FEM > 0.02 ? '</g>' : ''}
-      ${FEM > 0.02 && !p.faceSvg ? `<g clip-path="url(#femClip)" fill="none"><path d="${femPathStr(yaw)}" stroke="#3a1a0a" stroke-width="22" opacity="${0.34 * FEM}" filter="url(#blur3)"/><path d="M${yaw * 4 - 128},112 C${yaw * 4 - 104},166 ${yaw * 4 - 64},196 ${yaw * 4 - 26},208 M${yaw * 4 + 128},112 C${yaw * 4 + 104},166 ${yaw * 4 + 64},196 ${yaw * 4 + 26},208" stroke="#ffe2c4" stroke-width="5" stroke-linecap="round" opacity="${0.32 * FEM}"/></g>` : ''}
+      ${FEM > 0.02 && !p.faceSvg ? `<g clip-path="url(#femClip)" fill="none"><path d="${femPathStr(yaw)}" stroke="#3a1a0a" stroke-width="22" opacity="${0.34 * FEM * RIMK.k}" filter="url(#blur3)"/><path d="M${yaw * 4 - 128},112 C${yaw * 4 - 104},166 ${yaw * 4 - 64},196 ${yaw * 4 - 26},208 M${yaw * 4 + 128},112 C${yaw * 4 + 104},166 ${yaw * 4 + 64},196 ${yaw * 4 + 26},208" stroke="#ffe2c4" stroke-width="5" stroke-linecap="round" opacity="${0.32 * FEM}"/></g>` : ''}
       <g transform="translate(${yaw * 6},${102 + jaw * 0.8 + (p.mouth.lip ? 14 : 0) + MOUTHX.dy}) scale(${(1 - (p.mouthK ?? 0.3) * FEM) * MOUTHX.k})">${(p.mouth.lip && (p.mouth.lipP ?? 1) < 1) ? `<defs><clipPath id="lipSw"><rect x="-130" y="-90" width="${(260 * clamp(p.mouth.lipP)).toFixed(1)}" height="260"/></clipPath></defs>${mouthSvg({ ...p.mouth, lip: null }, yaw)}<g clip-path="url(#lipSw)">${mouthSvg(p.mouth, yaw)}</g>` : mouthSvg(p.mouth, yaw)}</g>
       ${(() => { const mk = p.makeup || {}; const m = mk.mole ?? 1, sc = mk.scab ?? 0; return `${m > 0.02 ? `<g transform="translate(108,70)" opacity="${m}"><circle r="9" fill="#2a1208" stroke="${OUT}" stroke-width="3"/><path d="M-2,-8 q-6,-18 -2,-28 M3,-8 q4,-16 12,-22 M6,-4 q16,-6 24,-4" stroke="#12090a" stroke-width="3" fill="none" stroke-linecap="round"/></g>` : ''}${sc > 0.02 ? `<g transform="translate(124,50)" opacity="${sc}"><circle r="12" fill="#e3342f" opacity="0.35"/><circle r="6.5" fill="#6b2a1a" stroke="#3a1409" stroke-width="2"/></g>` : ''}`; })()}
       ${FEM > 0.02 ? '<g clip-path="url(#femClip)">' : ''}<ellipse cx="-46" cy="-56" rx="30" ry="12" fill="#fff" opacity="0.14" filter="url(#blur8)"/>
@@ -670,7 +670,7 @@ function postizas(style, dir, PX, edge, c, yl) { EYEX._dir = dir; let seed = 131
   if (c < 0.6) for (let i = 0; i < C.lo; i++) { const k = i / (C.lo - 1), u = -0.82 + k * 1.64; let x = PX(u), yb = Math.min(yl + 4, 40 * Math.sqrt(Math.max(0, 1 - Math.pow(u * 0.95, 2)))) - 1, a0 = 90 + dir * u * 42; if (EYEX.corner) { const q = almondPt(dir, 0.08 + 0.84 * (u + 0.82) / 1.64, false); x = q.x; yb = q.y - 1; a0 = Math.atan2(q.ny, q.nx) * 180 / Math.PI + dir * u * 14; } for (let q = 0; q < C.lfan; q++) lo += lashHairP(x, yb, a0 + (q - (C.lfan - 1) / 2) * 9 * dir, C.llen * (0.85 + R() * 0.3) * (1 + 0.5 * Math.max(0, u)), 0.55, 1.0, 90 + dir * u * 70, '#0a0406'); }
   return `<g>${lo}</g>${up}`; }
 
-export const NOSMILE = { on: false }; export const NOSEDY = { dy: 0 };
+export const NOSMILE = { on: false }; export const RIMK = { k: 1 }; export const NOSEDY = { dy: 0 };
 
 export const EYEX = { side: 0, sideCol: null, shH: null, drape: 0, blushK: null, shK: null, glit: 0, glitCol: null, blushCol: null, nomk: 0, corner: 0, sx: 1, sy: 1, irK: 1, irX: 1, prK: 1, dx: 0, dy: 0, tilt: 0, tex: 0, pal: null, anime: 0, thick: null };
 const f1x = (n) => Math.round(n * 10) / 10;
