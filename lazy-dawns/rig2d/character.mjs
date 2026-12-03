@@ -321,7 +321,7 @@ export function arms(P, which) { const sides = which || ['L', 'R']; return sides
 export function part_leg(side, P, pass) { const H = SK['hip' + side], K = SK['knee' + side], A = SK['ankle' + side], L = side === 'L' ? P.legL : P.legR; const th = taper(H, K, 84 * BODY.legW, 58 * BODY.legW), sh = taper(K, A, 56 * BODY.legW, 34 * BODY.legW);
   const foot = `<g transform="${rot(L.foot, A)}">${part_foot(side, pass)}</g>`;
   return `<g transform="${rot(L.r1, H)}">${seg(th, pass, legFill())}${fitLegX(side, H, K, A, pass)}<g transform="${rot(L.r2, K)}">${seg(sh, pass, legFill())}${pass === 'f' ? `${FIT.on ? mudLimb(K, A, side === 'L' ? 61 : 71, 5) : ''}${FIT.on && legFill() !== 'url(#zSkin)' ? '' : `<ellipse cx="${K[0] - 6}" cy="${K[1]}" rx="18" ry="12" fill="#8f4f2b" opacity="0.2"/>`}` : ''}${foot}</g></g>`; }
-export const SHOE = { on: false, kind: 'pump' };
+export const SHOE = { on: false, kind: 'pump', pal: null };
 const SHOEP = { pump: ['#c2283f', '#8f1529', '#4a0814'], boot: ['#2c2c34', '#14141a', '#07070a'], platform: ['#c2283f', '#8f1529', '#4a0814'], sneaker: ['#fff', '#f0f0f5', '#d0d3dc'] };
 function shoeSvg(k, x, y, pass) { if (pass === 'o') return ''; const OL = '#12090a', sw = 4.5; let o = '';
   const sole = (c, h = 9) => `<path d="M${x - 33},${y + 90} Q${x},${y + 108} ${x + 33},${y + 90} L${x + 34},${y + 90 + h} Q${x},${y + 108 + h} ${x - 34},${y + 90 + h}Z" fill="${c}" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/>`;
@@ -426,8 +426,8 @@ const upFill = () => (FIT.on && sleeveKind() !== 'none' ? fabricFill() : 'url(#z
 const foFill = () => (FIT.on && sleeveKind() === 'long' ? fabricFill() : 'url(#zSkin)');
 const legFill = () => (FIT.on && (!isNice() || FIT.kind === 'blazerB') ? fabricFill() : 'url(#zSkin)');
 const gradDef = (id, c) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="0.55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`;
-const shoeDefs = () => SHOE.on ? `<defs><linearGradient id="zF3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${SHOEP[SHOE.kind][0]}"/><stop offset="0.55" stop-color="${SHOEP[SHOE.kind][1]}"/><stop offset="1" stop-color="${SHOEP[SHOE.kind][2]}"/></linearGradient></defs>` : '';
-const niceDefs = () => isNice() ? `<defs>${gradDef('zF1', PALS[FIT.kind])}${gradDef('zF2', SKIRTD)}<linearGradient id="zGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.5" stop-color="#e0b040"/><stop offset="1" stop-color="#9a6a18"/></linearGradient></defs>` : '';
+const shoeDefs = () => SHOE.on ? `<defs><linearGradient id="zF3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${(SHOE.pal || SHOEP[SHOE.kind])[0]}"/><stop offset="0.55" stop-color="${(SHOE.pal || SHOEP[SHOE.kind])[1]}"/><stop offset="1" stop-color="${(SHOE.pal || SHOEP[SHOE.kind])[2]}"/></linearGradient></defs>` : '';
+const niceDefs = () => isNice() ? `<defs>${gradDef('zF1', FIT.pal || PALS[FIT.kind])}${gradDef('zF2', SKIRTD)}<linearGradient id="zGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.5" stop-color="#e0b040"/><stop offset="1" stop-color="#9a6a18"/></linearGradient></defs>` : '';
 const pleats = (x0, x1, y0, y1, hw0, hw1, n, o = 0.22) => Array.from({ length: n }, (_, i) => { const u = (i + 0.5) / n, xa = 512 + (u - 0.5) * 2 * hw0, xb = 512 + (u - 0.5) * 2 * hw1; return `<path d="M${xa.toFixed(1)},${y0} Q${((xa + xb) / 2).toFixed(1)},${(y0 + y1) / 2} ${xb.toFixed(1)},${y1}" stroke="#000" stroke-width="3.5" fill="none" opacity="${o}"/><path d="M${(xa + 6).toFixed(1)},${y0} Q${((xa + xb) / 2 + 6).toFixed(1)},${(y0 + y1) / 2} ${(xb + 8).toFixed(1)},${y1}" stroke="#fff" stroke-width="2.4" fill="none" opacity="0.18"/>`; }).join('');
 
 // Hombro diseñado: manga abullonada (dressA), manga larga con hombro caído (blazer/blusa) o hombro de vestido sin manga (halter): sin "bolas".
