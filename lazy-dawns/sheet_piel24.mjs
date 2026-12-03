@@ -8,7 +8,7 @@ V.forEach(([n, lk, fn, d], i) => { applyFaceD(); FIT.on = true; FIT.kind = 'gown
   const P = dp(); P.eyes.lookX = 0.1; P.mouth.smile = 0.5; P.mouth.open = 0.03; P.noseStyle = 'D'; P.noseK = 1.35; P.hairOv = { hd: 'twin', tv: 'lowb2', len: 0.7, shine: 1, cp: 1, grow: 1 }; P.hair.t = 1; P.skirt.t = 1;
   const svg = skinLight(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1500" viewBox="0 0 1024 1500">${defs('e3d')}${ALLDEFS}<rect width="1024" height="1500" fill="#2a1830"/>${rc(P)}</svg>`);
   writeFileSync(`/tmp/pl_${i}.png`, new Resvg(svg, { fitTo: { mode: 'zoom', value: 1.5 }, font: { loadSystemFonts: true } }).render().asPng());
-  execSync(`ffmpeg -y -loglevel error -i /tmp/pl_${i}.png -vf crop=760:760:380:230,scale=620:620 /tmp/plc_${i}.png`); tiles.push([n, d, readFileSync(`/tmp/plc_${i}.png`)]);
+  execSync(`ffmpeg -y -loglevel error -i /tmp/pl_${i}.png -vf crop=700:900:418:90,scale=500:643 /tmp/plc_${i}.png`); tiles.push([n, d, readFileSync(`/tmp/plc_${i}.png`)]);
   SKINL.k = 0; FIT.on = false; FIT.tex = null; SHOE.sand = null; SHOE.tex = null; OUTLN.none = false; LOOK.contour = 0.35; LOOK.shade = 'match'; LOOK.found = 0; RIMK.k = 1; JAW.light = 0.25; JAW.d = 0.3; applyBody({}); });
 const b64 = (b) => 'data:image/png;base64,' + Buffer.from(b).toString('base64'); let body = '';
 tiles.forEach(([n, d, t], i) => { const x = (i % 2) * 510 + 5, y = Math.floor(i / 2) * 750 + 5; body += `<image href="${b64(t)}" x="${x}" y="${y}" width="500" height="643"/><text x="${x + 250}" y="${y + 685}" font-family="Anton" font-size="32" text-anchor="middle" fill="#ffe14d">${n}</text><text x="${x + 250}" y="${y + 718}" font-family="Inter" font-weight="600" font-size="21" text-anchor="middle" fill="#fff">${d}</text>`; });
