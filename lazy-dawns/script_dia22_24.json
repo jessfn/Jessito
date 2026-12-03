@@ -22,7 +22,7 @@
   "id": "l3",
   "who": "N",
   "text": "El primer mes, arreglé mi vestido y mis zapatos. Negro con dorado, y sandalias de plata.",
-  "pad": 0.15
+  "pad": 0.7
  },
  {
   "id": "l4",
@@ -40,7 +40,7 @@
   "id": "l6",
   "who": "N",
   "text": "El segundo mes, me cuidé las manos y las uñas, hasta que quedaron perfectas.",
-  "pad": 0.15
+  "pad": 0.7
  },
  {
   "id": "l7",
@@ -70,7 +70,7 @@
   "id": "l11",
   "who": "N",
   "text": "El tercer mes, aprendí a cuidar mi piel. Limpieza, protector solar y mucha agua.",
-  "pad": 0.15
+  "pad": 0.7
  },
  {
   "id": "l12",
@@ -101,5 +101,12 @@
   "who": "N",
   "text": "Comenta tu elección, comparte este video y sígueme para el día veinticinco.",
   "pad": 0.3
+ },
+ {
+  "id": "o1",
+  "who": "D",
+  "text": "Muy pronto. El gran final está cerca.",
+  "pad": 1.6,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
  }
 ]
