@@ -1,0 +1,105 @@
+[
+ {
+  "id": "i1",
+  "who": "D",
+  "text": "Tres meses. La policía me busca por todas partes. Pero ella no sabrá cuándo volveré.",
+  "pad": 0.6,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "l1",
+  "who": "N",
+  "text": "Días veintidós, veintitrés y veinticuatro. Pasaron tres meses, y M no volvió a aparecer.",
+  "pad": 3.4
+ },
+ {
+  "id": "l2",
+  "who": "N",
+  "text": "La policía lo buscaba por todo lo que había hecho. Por fin, yo podía respirar.",
+  "pad": 0.15
+ },
+ {
+  "id": "l3",
+  "who": "N",
+  "text": "El primer mes, arreglé mi vestido y mis zapatos. Negro con dorado, y sandalias de plata.",
+  "pad": 0.15
+ },
+ {
+  "id": "l4",
+  "who": "Y",
+  "text": "Te ves increíble, Lazy. Voy a acompañarte a todos lados. Aún no me fío de nadie.",
+  "pad": 0.15
+ },
+ {
+  "id": "l5",
+  "who": "N",
+  "text": "Will no se separaba de mí. Cada día estaba más pendiente de mí que el anterior.",
+  "pad": 0.15
+ },
+ {
+  "id": "l6",
+  "who": "N",
+  "text": "El segundo mes, me cuidé las manos y las uñas, hasta que quedaron perfectas.",
+  "pad": 0.15
+ },
+ {
+  "id": "l7",
+  "who": "M",
+  "text": "Lazy, tengo una noticia. Dustin y yo estamos saliendo.",
+  "pad": 0.15
+ },
+ {
+  "id": "l8",
+  "who": "N",
+  "text": "Dustin había estado con nosotras en la preparatoria. Y desde que habló con Mari, no se separaban.",
+  "pad": 0.15
+ },
+ {
+  "id": "l9",
+  "who": "X",
+  "text": "Lazy, qué gusto verte. Mari me contó todo lo que han vivido. Cuenten conmigo.",
+  "pad": 0.15
+ },
+ {
+  "id": "l10",
+  "who": "N",
+  "text": "Su sonrisa era amable. Y aun así, algo en su mirada no me convencía.",
+  "pad": 0.15
+ },
+ {
+  "id": "l11",
+  "who": "N",
+  "text": "El tercer mes, aprendí a cuidar mi piel. Limpieza, protector solar y mucha agua.",
+  "pad": 0.15
+ },
+ {
+  "id": "l12",
+  "who": "N",
+  "text": "Mi rostro se volvió más luminoso. Parecía otra persona, la mejor versión de mí.",
+  "pad": 0.15
+ },
+ {
+  "id": "l13",
+  "who": "Y",
+  "text": "Ya pasó el peligro, Lazy. Pero prométeme que no irás sola a ningún sitio.",
+  "pad": 0.15
+ },
+ {
+  "id": "l14",
+  "who": "N",
+  "text": "Esa noche llegó un mensaje de un número desconocido: Se acabó la calma. Esta noche sales en televisión.",
+  "pad": 0.2
+ },
+ {
+  "id": "l15",
+  "who": "N",
+  "text": "Tres meses de paz terminaron en un segundo. ¿Qué arreglamos mañana? Peinado, o maquillaje.",
+  "pad": 0.2
+ },
+ {
+  "id": "l16",
+  "who": "N",
+  "text": "Comenta tu elección, comparte este video y sígueme para el día veinticinco.",
+  "pad": 0.3
+ }
+]
