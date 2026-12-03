@@ -300,7 +300,7 @@ const HAIRHI = `<g opacity="0.35">${[...Array(8)].map((_, i) => `<path d="M${-15
 function makeupSvg(mk, blinkOpen) {
   if (!mk) return '';
   const f = clamp(mk.found || 0), ghost = (mk.shade || 'pale') === 'pale', C = mk.cols || {};
-  const base = f > 0.02 ? `<clipPath id="faceClip"><ellipse cx="0" cy="34" rx="198" ry="178"/></clipPath><g clip-path="url(#faceClip)" opacity="${ghost ? 0.88 * f : 0.3 * f}"><ellipse cx="0" cy="40" rx="200" ry="200" fill="${ghost ? '#f6efe6' : '#a96a42'}"/></g>` : '';
+  const base = f > 0.02 ? `<clipPath id="faceClip"><ellipse cx="0" cy="34" rx="198" ry="178"/></clipPath><g clip-path="url(#faceClip)" opacity="${ghost ? 0.88 * f : 0.3 * f}"><ellipse cx="0" cy="40" rx="200" ry="200" fill="${ghost ? (mk.foundCol || '#f6efe6') : '#a96a42'}"/></g>` : '';
   const dew = f > 0.5 && !ghost ? `<ellipse cx="-70" cy="-96" rx="86" ry="30" fill="#fff" opacity="${0.16 * f}" filter="url(#blur8)"/>` : '';
   const bl = clamp(mk.blush || 0), bc = C.blush || '#ff8f7a', blx = mk.blushHigh ? 56 : 74;
   const blush = bl > 0.02 ? `<defs><filter id="blushSoft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"/></filter></defs>` + [-1, 1].map((s) => `<ellipse cx="${s * 80}" cy="${blx}" rx="${mk.blushHigh ? 44 : 30}" ry="${mk.blushHigh ? 30 : 38}" fill="${bc}" opacity="${0.42 * bl}" filter="url(#blushSoft)" transform="rotate(${s * (mk.blushHigh ? -14 : 0)} ${s * 80} ${blx})"/>`).join('') : '';
