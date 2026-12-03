@@ -489,7 +489,19 @@ export const ALLDEFS = DEFS + oldDefs('e3d') + FITDEFS + MUDDEFS;
 export const PART_FNS = { hair_back: hairBack, hair_front: hairFront, head: part_head, neck: part_neck, torso_chest: part_chest, corset: part_corset, midriff: part_midriff, necklace: part_necklace, skirt_back: part_skirt_back, slit_inner: part_slit_inner, skirt_panel_left: part_skirt_panel, skirt_ruffle: part_skirt_ruffle, skirt_rosette: part_rosette, waistband: part_waistband, legs, arms };
 export function hipsT(P) { return `${mv(P.hips.x, P.hips.y)} ${rot(P.hips.rot, SK.hips)}`; }
 export function chestT(P) { const b = P.chest.breath; return `${rot(P.chest.rot, SK.chest)} translate(512,640) scale(${f1((1 + 0.006 * b) * 1000) / 1000},${f1((1 + 0.012 * b) * 1000) / 1000}) translate(-512,-640)`; }
-export function renderCharacter(P) {
+// ---- Estilo de contorno (diseño nuevo): grosor, color, sin contorno o "sticker" con borde blanco ----
+export const OUTLN = { k: 1, col: null, none: false, sticker: false };
+const OUTCOLS = ['#140806', '#12090a', '#2a0d08', '#0c0709', '#1a0f0b'];
+function styleOutline(svg) { if (OUTLN.k === 1 && !OUTLN.col && !OUTLN.none && !OUTLN.sticker) return svg;
+  let out = svg.replace(/<[^>]*>/g, (tag) => { if (!OUTCOLS.some((c) => tag.includes(c))) return tag; let t = tag;
+    if (OUTLN.none) { t = t.replace(/stroke="#[0-9a-fA-F]{6}"/g, (m) => OUTCOLS.some((c) => m.includes(c)) ? 'stroke="none"' : m).replace(/fill="#[0-9a-fA-F]{6}"/g, (m) => OUTCOLS.some((c) => m.includes(c)) ? 'fill="none"' : m); return t; }
+    t = t.replace(/stroke-width="([0-9.]+)"/g, (m, w) => `stroke-width="${(parseFloat(w) * OUTLN.k).toFixed(2)}"`);
+    if (OUTLN.col) for (const c of OUTCOLS) t = t.split(c).join(OUTLN.col);
+    return t; });
+  if (OUTLN.sticker) out = `<defs><filter id="stk" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceAlpha" operator="dilate" radius="9" result="d"/><feFlood flood-color="#ffffff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#stk)">${out}</g>`;
+  return out; }
+export function renderCharacter(P) { return styleOutline(renderCharacterRaw(P)); }
+function renderCharacterRaw(P) {
   const HT = hipsT(P), CT = chestT(P);
   if (FIT.on) return `<g id="lazy2d">${shoeDefs()}
   <g transform="${HT}">${legs(P)}${fitPelvis(P)}${isNice() && FIT.kind !== 'blazerB' ? niceDefs() + hw(niceSkirt(FIT.kind)) : ''}</g>
