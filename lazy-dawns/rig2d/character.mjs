@@ -512,6 +512,12 @@ const fitLegX = (side, H, K, A, pass) => { if (!FIT.on || pass !== 'f' || isNice
   o += fold(`M${mx - 8},${my - 30} L${mx - 8},${my + 30}`, 0.1); o += mudLimb(H, K, side === 'L' ? 41 : 57, 3);
   return o; };
 export const ALLDEFS = DEFS + oldDefs('e3d') + FITDEFS + MUDDEFS;
+
+// ---- Piel más clara (cuidado de la piel): mezcla los tonos de piel conocidos hacia un tono cálido claro ----
+export const SKINL = { k: 0, target: '#f7dcc4' };
+const SKINHEX = ['#c98a5a', '#9a5a32', '#5e2f15', '#b87648', '#8a4e2b', '#4f2711', '#d89a68', '#cc7f4a', '#be7143', '#a45f36', '#d9a074', '#b9774e', '#8f4f2b', '#f0b080', '#e0a584', '#a8683c', '#f6c39a', '#7d4524', '#b8856a', '#7a3b1c', '#6a3418', '#5a2a18', '#a1613a', '#c95f12'];
+const mixHex = (a, b, k) => { const A = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), B = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16)); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+export function skinLight(svg) { if (!SKINL.k) return svg; for (const h of SKINHEX) { const dark = (parseInt(h.slice(1, 3), 16) + parseInt(h.slice(3, 5), 16) + parseInt(h.slice(5, 7), 16)) / 3 < 90; svg = svg.split(h).join(mixHex(h, SKINL.target, SKINL.k * (dark ? 0.7 : 1))); } return svg; }
 export const PART_FNS = { hair_back: hairBack, hair_front: hairFront, head: part_head, neck: part_neck, torso_chest: part_chest, corset: part_corset, midriff: part_midriff, necklace: part_necklace, skirt_back: part_skirt_back, slit_inner: part_slit_inner, skirt_panel_left: part_skirt_panel, skirt_ruffle: part_skirt_ruffle, skirt_rosette: part_rosette, waistband: part_waistband, legs, arms };
 export function hipsT(P) { return `${mv(P.hips.x, P.hips.y)} ${rot(P.hips.rot, SK.hips)}`; }
 export function chestT(P) { const b = P.chest.breath; return `${rot(P.chest.rot, SK.chest)} translate(512,640) scale(${f1((1 + 0.006 * b) * 1000) / 1000},${f1((1 + 0.012 * b) * 1000) / 1000}) translate(-512,-640)`; }
