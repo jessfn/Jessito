@@ -47,7 +47,7 @@ function clump(p0, ang, L, g, W, R, n = 3, o = {}) { let s = ''; for (let k = 0;
 const scalp = (a, rx = 186, ry = 186) => [Math.cos(a) * rx, -24 + Math.sin(a) * ry];
 const deg = (d) => d * Math.PI / 180;
 
-export function hdBack(h) { const st = styleOf(h); if (st === 'rl') return memo('rb', h, () => rlBackI(h)); if (st === 'twin' && (h.tv === 'lowb' || h.tv === 'lowb2')) return memo('bp', h, () => { PART = 'curls'; const r = `<g>${twinFront(h, st)}</g>`; PART = 'all'; return r; }); if (!st || st === 'turban' || st === 'twin' || st === 'twinhigh') return ''; return memo('b', h, () => hdBackI(h, st)); }
+export function hdBack(h) { const st = styleOf(h); if (st === 'rl') return memo('rb', h, () => ('EFGH'.includes(RL(h)) ? rlvBack(h) : rlBackI(h))); if (st === 'twin' && (h.tv === 'lowb' || h.tv === 'lowb2')) return memo('bp', h, () => { PART = 'curls'; const r = `<g>${twinFront(h, st)}</g>`; PART = 'all'; return r; }); if (!st || st === 'turban' || st === 'twin' || st === 'twinhigh') return ''; return memo('b', h, () => hdBackI(h, st)); }
 function hdBackI(h, st) { const R = rng(11);
   const g = Math.min(1, Math.max(0, h.grow ?? 1)), sh = g >= 0.99 ? 0 : 1 - g;   // pelo ralo: la masa oscura de atras se encoge (sin halo negro)
   const sm = st === 'bob' || st === 'ponyhigh' || st === 'sidepony'; let o = `<ellipse cx="0" cy="${(sm ? -44 : -24) - 50 * sh}" rx="${(st === 'afro' ? 262 : sm ? 214 : 226) - 60 * sh}" ry="${(st === 'afro' ? 258 : sm ? 196 : 232) - 70 * sh}" fill="url(#hdBase)" stroke="${OUT}" stroke-width="${g >= 0.99 ? 8 : 8 * Math.max(0, g - 0.4) / 0.6}"/>`;
@@ -57,7 +57,7 @@ function hdBackI(h, st) { const R = rng(11);
   for (let a = 325; a <= 390; a += 13) o += clump(scalp(deg(a), 196, 150), lerp(deg(a), Math.PI / 2, 0.6), (200 + R() * 60) * (0.7 + 0.5 * hang) * 0.55, 0.0030, 19, R, 3);
   return `<g>${o}</g>`; }
 
-export function hdTop(h, yaw = 0) { const st = styleOf(h); if (!st) return ''; if (st === 'rl') return memo('rt', h, () => rlTopI(h)); if (st === 'turban') return turban(h); if (st === 'twin' || st === 'twinhigh') return memo('t', h, () => twinTop(h, st)); return memo('t', h, () => hdTopI(h, st)); }
+export function hdTop(h, yaw = 0) { const st = styleOf(h); if (!st) return ''; if (st === 'rl') return memo('rt', h, () => ('EFGH'.includes(RL(h)) ? rlvTop(h) : rlTopI(h))); if (st === 'turban') return turban(h); if (st === 'twin' || st === 'twinhigh') return memo('t', h, () => twinTop(h, st)); return memo('t', h, () => hdTopI(h, st)); }
 function hdTopI(h, st) { const R = rng(23);
   const cap = (m) => `<path d="M0,-218 C${m * 140},-218 ${m * 218},-146 ${m * 212},-24 C${m * 208},8 ${m * 204},30 ${m * 198},48 C${m * 194},-34 ${m * 154},-100 ${m * 92},-134 C${m * 52},-152 ${m * 20},-162 0,-178Z" fill="url(#hdBase)" stroke="${OUT}" stroke-width="7" stroke-linejoin="round"/>`;
   let o = `<g>${cap(-1)}${cap(1)}`;
@@ -93,7 +93,7 @@ function hdTopI(h, st) { const R = rng(23);
   if (st === 'afro') o += `<g><path d="M-212,-52 Q0,-248 212,-52" stroke="${OUT}" stroke-width="40" fill="none" stroke-linecap="round"/><path d="M-212,-52 Q0,-248 212,-52" stroke="url(#hdGold)" stroke-width="28" fill="none" stroke-linecap="round"/><path d="M-196,-62 Q0,-236 196,-62" stroke="#fff" stroke-width="6" fill="none" opacity="0.5" stroke-linecap="round"/>${[-120, -60, 0, 60, 120].map((x, i) => `<g transform="translate(${x},${-151 - (1 - Math.pow(x / 120, 2)) * 18 + (Math.abs(x) > 100 ? 4 : 0)})"><circle r="${i === 2 ? 15 : 10}" fill="${['#34d399', '#f472b6', '#fde68a', '#f472b6', '#34d399'][i]}" stroke="${OUT}" stroke-width="4"/><circle cx="-3" cy="-4" r="3.4" fill="#fff" opacity="0.8"/></g>`).join('')}</g>`;
   return o + '</g>'; }
 
-export function hdFront(h, yaw = 0, t = 0) { const st = styleOf(h); if (st === 'rl') return `<g transform="translate(${yaw * 10},0)">${memo('rf', h, () => rlFrontI(h))}</g>`; if (!st || st === 'turban') return ''; if (st === 'twin' && (h.tv === 'lowb' || h.tv === 'lowb2')) return `<g transform="translate(${yaw * 10},0)">${memo('ft', h, () => { PART = 'ties'; const r = twinFront(h, st); PART = 'all'; return r; })}</g>`; if (st === 'twin' || st === 'twinhigh') return `<g transform="translate(${yaw * 10},0)">${memo('f', h, () => twinFront(h, st))}</g>`; return `<g transform="translate(${yaw * 10},0)">${memo('f', h, () => hdFrontI(h, st))}</g>`; }
+export function hdFront(h, yaw = 0, t = 0) { const st = styleOf(h); if (st === 'rl') return `<g transform="translate(${yaw * 10},0)">${memo('rf', h, () => ('EFGH'.includes(RL(h)) ? rlvFront(h) : rlFrontI(h)))}</g>`; if (!st || st === 'turban') return ''; if (st === 'twin' && (h.tv === 'lowb' || h.tv === 'lowb2')) return `<g transform="translate(${yaw * 10},0)">${memo('ft', h, () => { PART = 'ties'; const r = twinFront(h, st); PART = 'all'; return r; })}</g>`; if (st === 'twin' || st === 'twinhigh') return `<g transform="translate(${yaw * 10},0)">${memo('f', h, () => twinFront(h, st))}</g>`; return `<g transform="translate(${yaw * 10},0)">${memo('f', h, () => hdFrontI(h, st))}</g>`; }
 function hdFrontI(h, st) { const R = rng(41), sw = (h.sway || 0), L = clamp(h.len ?? 1); let o = '';
   const sway = (g) => g; void sway;
   if (st === 'afro') { for (const m of [-1, 1]) for (let i = 0; i < 3; i++) o += clump([m * (196 + i * 4), -6 + i * 36], deg(90 - m * 14), 90 + i * 16, 0.0004, 18, R, 2); return o; }
@@ -173,4 +173,31 @@ function rlFrontI(h) { const v = RL(h); let o = rlCrown(h);
   if (v === 'B') { side(1, 6, [300, 350, 320, 380, 330, 360], 150, 12); side(-1, 2, [220, 250], 190, 16); }
   if (v === 'C') { side(-1, 3, [250, 290, 270], 178, 16); side(1, 3, [260, 300, 280], 178, 16); }
   if (v === 'D') { side(-1, 2, [60, 76], 190, 14); side(1, 2, [62, 78], 190, 14); }
+  return o; }
+
+// ================= RIZOS VOLUMINOSOS EN GRUPOS (como en personas reales): rv E/F/G/H =================
+function curlClump(x, y, ang, len, n, spread, o = {}) { let s = ''; const R = rng(Math.round(Math.abs(x * 7 + y * 13 + len)) + 5);
+  for (let k = 0; k < n; k++) { const t = n === 1 ? 0 : k / (n - 1) - 0.5; const nx = -Math.sin(ang), ny = Math.cos(ang);
+    s += ringlet(x + nx * t * spread * 2, y + ny * t * spread * 2, ang + t * 0.12, len * (0.86 + R() * 0.26 + Math.abs(t) * -0.06), { A: (o.A ?? 10) * (0.9 + R() * 0.25), lam: (o.lam ?? 36) * (0.9 + R() * 0.25), W: (o.W ?? 17) * (0.88 + R() * 0.2), ph: R() * 6.28, drift: o.drift ?? 0 }); }
+  return s; }
+const flowerSvg = (x, y, r = 14) => `<g transform="translate(${x},${y}) rotate(14)">${[0, 1, 2, 3, 4].map((i) => `<g transform="rotate(${i * 72})"><ellipse cx="0" cy="-30" rx="21" ry="33" fill="#fb7185" stroke="${OUT}" stroke-width="5"/><ellipse cx="-4" cy="-38" rx="7" ry="14" fill="#fecdd3" opacity="0.7"/></g>`).join('')}<circle r="11" fill="#fde047" stroke="${OUT}" stroke-width="4"/>${[0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${Math.cos(i * 1.047) * 5}" cy="${Math.sin(i * 1.047) * 5}" r="2" fill="#b45309"/>`).join('')}</g>`;
+function rlvBack(h) { const v = RL(h); let o = `<ellipse cx="0" cy="-62" rx="212" ry="186" fill="url(#hdBase)" stroke="${OUT}" stroke-width="7"/>`;
+  if (v === 'H') { for (let a = 170; a <= 370; a += 14) { const aa = deg(a); o += curlClump(Math.cos(aa) * 196, -40 + Math.sin(aa) * 170, aa < Math.PI * 1.5 / (Math.PI / 180) ? deg(a - 60) : deg(a + 60), 70, 2, 8, { A: 8, lam: 28, W: 13 }); } return `<g>${o}</g>`; }
+  const xs = v === 'G' ? [-246, -216, -186, 186, 216, 246] : [-250, -220, -190, -160, 160, 190, 220, 250];
+  for (let r = 2; r >= 0; r--) xs.forEach((x, i) => { if (v === 'E' && x > 0 && r === 0) return; o += curlClump(x * (1 - r * 0.06), -20 + r * 22, Math.PI / 2 + (x < 0 ? 0.08 : -0.08) + (v === 'E' ? 0.06 : 0), 300 + ((i * 37) % 5) * 22 - r * 34, 2, 9, { drift: x < 0 ? -0.05 : 0.05 }); });
+  return `<g>${o}</g>`; }
+function rlvTop(h) { const v = RL(h); const px = v === 'E' ? -64 : 0; let o = `<path d="M0,-216 C150,-216 214,-140 208,-24 C204,8 200,30 196,48 C192,-34 152,-100 92,-134 C52,-152 20,-162 0,-178 C-20,-162 -52,-152 -92,-134 C-152,-100 -192,-34 -196,48 C-200,30 -204,8 -208,-24 C-214,-140 -150,-216 0,-216Z" fill="url(#hdBase)" stroke="${OUT}" stroke-width="7" stroke-linejoin="round"/>`;
+  if (v === 'F' || v === 'H') { o += `<g>${Array.from({ length: v === 'H' ? 9 : 7 }, (_, i) => { const n = v === 'H' ? 9 : 7, k = (i - (n - 1) / 2) / ((n - 1) / 2); return curlClump(k * 52, -214, -Math.PI / 2 + k * (v === 'H' ? 1.5 : 0.9), (v === 'H' ? 110 : 190) + (i % 2) * 30, 2, 8, { A: 9, lam: 32, W: 15, drift: k * 1.0 }); }).join('')}<g transform="translate(0,-222)"><ellipse rx="${v === 'H' ? 70 : 58}" ry="16" fill="url(#hdGold)" stroke="${OUT}" stroke-width="5"/><ellipse cx="-10" cy="-4" rx="32" ry="4" fill="#fff" opacity="0.5"/></g></g>`; }
+  return o; }
+function rlvFront(h) { const v = RL(h); let o = ''; const R = rng(91); const px = v === 'E' ? -64 : 0;
+  // corona: grupos que nacen en la raya y se abren hacia los lados (mas volumen en el lado pesado)
+  const crown = []; for (let a = 150; a <= 390; a += 10) { const aa = deg(a); const x = Math.cos(aa) * 198, y = -26 + Math.sin(aa) * 200; if (y > 10) continue; crown.push([x, y, aa, a]); }
+  crown.sort((p, q) => Math.abs(q[0] - px) - Math.abs(p[0] - px)); const heavy = (x) => (v === 'E' ? (x > px ? 1.35 : 0.85) : 1);
+  for (const [x, y, aa, a] of crown) { const dirx = Math.cos(aa), ang = Math.atan2(Math.sin(aa) * 0.4 + 0.9, dirx * 1.1); o += curlClump(x * 0.97, y, ang, (92 + (a % 4) * 14) * heavy(x), 2, 7, { A: 9, lam: 30, W: 14, drift: dirx * 0.1 }); }
+  o += `<path d="M${px},-216 L${px},-176" stroke="#b07a54" stroke-width="6" stroke-linecap="round" opacity="0.95"/>`;
+  const sh = (m, n, base, step, y0) => { for (let i = 0; i < n; i++) o += curlClump(m * (base + i * step), y0 + i * 12, Math.PI / 2 - m * 0.2, 300 + ((i * 41) % 4) * 30, 2, 9, { drift: -m * 0.1 }); };
+  if (v === 'E') { sh(1, 4, 150, 22, 26); sh(-1, 2, 196, 22, 30); o += flowerSvg(150, -92); }
+  if (v === 'F') { sh(1, 3, 176, 22, 30); sh(-1, 3, 176, 22, 30); }
+  if (v === 'G') { sh(1, 4, 160, 22, 28); sh(-1, 4, 160, 22, 28); }
+  if (v === 'H') { sh(1, 2, 190, 18, 30); sh(-1, 2, 190, 18, 30); }
   return o; }
