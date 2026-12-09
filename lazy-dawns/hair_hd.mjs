@@ -11,7 +11,7 @@ export const hdDefs = (h) => `<radialGradient id="hdScr" cx="0.35" cy="0.3" r="0
   <linearGradient id="hdGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset="0.5" stop-color="#d4a24c"/><stop offset="1" stop-color="#8a5f1c"/></linearGradient>`;
 const LIGHT = [-0.55, -0.83];
 let CUR = { cp: 1, bounce: 0, wind: 0, grow: 1 };
-const MEMO = new Map(); const memo = (tag, h, fn) => { const key = tag + JSON.stringify([h.hd, h.len, Math.round((h.cp ?? 1) * 40), Math.round((h.bounce || 0) * 40), Math.round((h.wind || 0) * 40), Math.round((h.sway || 0) * 20), Math.round((h.grow ?? 1) * 40), h.tv || '', h.drape || 0]); if (MEMO.has(key)) return MEMO.get(key); CUR = { cp: h.cp ?? 1, bounce: h.bounce || 0, wind: h.wind || 0, grow: h.grow ?? 1 }; const v = fn(); if (MEMO.size > 400) MEMO.clear(); MEMO.set(key, v); return v; };
+const MEMO = new Map(); const memo = (tag, h, fn) => { const key = tag + JSON.stringify([h.hd, h.len, Math.round((h.cp ?? 1) * 40), Math.round((h.bounce || 0) * 40), Math.round((h.wind || 0) * 40), Math.round((h.sway || 0) * 20), Math.round((h.grow ?? 1) * 40), h.tv || '', h.drape || 0, h.rv || '']); if (MEMO.has(key)) return MEMO.get(key); CUR = { cp: h.cp ?? 1, bounce: h.bounce || 0, wind: h.wind || 0, grow: h.grow ?? 1 }; const v = fn(); if (MEMO.size > 400) MEMO.clear(); MEMO.set(key, v); return v; };
 const styleOf = (h) => h.hd === true ? 'long' : h.hd;
 
 // espina: nace en p0, sale en direccion ang, y la gravedad la curva hacia abajo
@@ -47,7 +47,7 @@ function clump(p0, ang, L, g, W, R, n = 3, o = {}) { let s = ''; for (let k = 0;
 const scalp = (a, rx = 186, ry = 186) => [Math.cos(a) * rx, -24 + Math.sin(a) * ry];
 const deg = (d) => d * Math.PI / 180;
 
-export function hdBack(h) { const st = styleOf(h); if (st === 'twin' && (h.tv === 'lowb' || h.tv === 'lowb2')) return memo('bp', h, () => { PART = 'curls'; const r = `<g>${twinFront(h, st)}</g>`; PART = 'all'; return r; }); if (!st || st === 'turban' || st === 'twin' || st === 'twinhigh') return ''; return memo('b', h, () => hdBackI(h, st)); }
+export function hdBack(h) { const st = styleOf(h); if (st === 'rl') return memo('rb', h, () => rlBackI(h)); if (st === 'twin' && (h.tv === 'lowb' || h.tv === 'lowb2')) return memo('bp', h, () => { PART = 'curls'; const r = `<g>${twinFront(h, st)}</g>`; PART = 'all'; return r; }); if (!st || st === 'turban' || st === 'twin' || st === 'twinhigh') return ''; return memo('b', h, () => hdBackI(h, st)); }
 function hdBackI(h, st) { const R = rng(11);
   const g = Math.min(1, Math.max(0, h.grow ?? 1)), sh = g >= 0.99 ? 0 : 1 - g;   // pelo ralo: la masa oscura de atras se encoge (sin halo negro)
   const sm = st === 'bob' || st === 'ponyhigh' || st === 'sidepony'; let o = `<ellipse cx="0" cy="${(sm ? -44 : -24) - 50 * sh}" rx="${(st === 'afro' ? 262 : sm ? 214 : 226) - 60 * sh}" ry="${(st === 'afro' ? 258 : sm ? 196 : 232) - 70 * sh}" fill="url(#hdBase)" stroke="${OUT}" stroke-width="${g >= 0.99 ? 8 : 8 * Math.max(0, g - 0.4) / 0.6}"/>`;
@@ -57,7 +57,7 @@ function hdBackI(h, st) { const R = rng(11);
   for (let a = 325; a <= 390; a += 13) o += clump(scalp(deg(a), 196, 150), lerp(deg(a), Math.PI / 2, 0.6), (200 + R() * 60) * (0.7 + 0.5 * hang) * 0.55, 0.0030, 19, R, 3);
   return `<g>${o}</g>`; }
 
-export function hdTop(h, yaw = 0) { const st = styleOf(h); if (!st) return ''; if (st === 'turban') return turban(h); if (st === 'twin' || st === 'twinhigh') return memo('t', h, () => twinTop(h, st)); return memo('t', h, () => hdTopI(h, st)); }
+export function hdTop(h, yaw = 0) { const st = styleOf(h); if (!st) return ''; if (st === 'rl') return memo('rt', h, () => rlTopI(h)); if (st === 'turban') return turban(h); if (st === 'twin' || st === 'twinhigh') return memo('t', h, () => twinTop(h, st)); return memo('t', h, () => hdTopI(h, st)); }
 function hdTopI(h, st) { const R = rng(23);
   const cap = (m) => `<path d="M0,-218 C${m * 140},-218 ${m * 218},-146 ${m * 212},-24 C${m * 208},8 ${m * 204},30 ${m * 198},48 C${m * 194},-34 ${m * 154},-100 ${m * 92},-134 C${m * 52},-152 ${m * 20},-162 0,-178Z" fill="url(#hdBase)" stroke="${OUT}" stroke-width="7" stroke-linejoin="round"/>`;
   let o = `<g>${cap(-1)}${cap(1)}`;
@@ -93,7 +93,7 @@ function hdTopI(h, st) { const R = rng(23);
   if (st === 'afro') o += `<g><path d="M-212,-52 Q0,-248 212,-52" stroke="${OUT}" stroke-width="40" fill="none" stroke-linecap="round"/><path d="M-212,-52 Q0,-248 212,-52" stroke="url(#hdGold)" stroke-width="28" fill="none" stroke-linecap="round"/><path d="M-196,-62 Q0,-236 196,-62" stroke="#fff" stroke-width="6" fill="none" opacity="0.5" stroke-linecap="round"/>${[-120, -60, 0, 60, 120].map((x, i) => `<g transform="translate(${x},${-151 - (1 - Math.pow(x / 120, 2)) * 18 + (Math.abs(x) > 100 ? 4 : 0)})"><circle r="${i === 2 ? 15 : 10}" fill="${['#34d399', '#f472b6', '#fde68a', '#f472b6', '#34d399'][i]}" stroke="${OUT}" stroke-width="4"/><circle cx="-3" cy="-4" r="3.4" fill="#fff" opacity="0.8"/></g>`).join('')}</g>`;
   return o + '</g>'; }
 
-export function hdFront(h, yaw = 0, t = 0) { const st = styleOf(h); if (!st || st === 'turban') return ''; if (st === 'twin' && (h.tv === 'lowb' || h.tv === 'lowb2')) return `<g transform="translate(${yaw * 10},0)">${memo('ft', h, () => { PART = 'ties'; const r = twinFront(h, st); PART = 'all'; return r; })}</g>`; if (st === 'twin' || st === 'twinhigh') return `<g transform="translate(${yaw * 10},0)">${memo('f', h, () => twinFront(h, st))}</g>`; return `<g transform="translate(${yaw * 10},0)">${memo('f', h, () => hdFrontI(h, st))}</g>`; }
+export function hdFront(h, yaw = 0, t = 0) { const st = styleOf(h); if (st === 'rl') return `<g transform="translate(${yaw * 10},0)">${memo('rf', h, () => rlFrontI(h))}</g>`; if (!st || st === 'turban') return ''; if (st === 'twin' && (h.tv === 'lowb' || h.tv === 'lowb2')) return `<g transform="translate(${yaw * 10},0)">${memo('ft', h, () => { PART = 'ties'; const r = twinFront(h, st); PART = 'all'; return r; })}</g>`; if (st === 'twin' || st === 'twinhigh') return `<g transform="translate(${yaw * 10},0)">${memo('f', h, () => twinFront(h, st))}</g>`; return `<g transform="translate(${yaw * 10},0)">${memo('f', h, () => hdFrontI(h, st))}</g>`; }
 function hdFrontI(h, st) { const R = rng(41), sw = (h.sway || 0), L = clamp(h.len ?? 1); let o = '';
   const sway = (g) => g; void sway;
   if (st === 'afro') { for (const m of [-1, 1]) for (let i = 0; i < 3; i++) o += clump([m * (196 + i * 4), -6 + i * 36], deg(90 - m * 14), 90 + i * 16, 0.0004, 18, R, 2); return o; }
@@ -144,4 +144,24 @@ function twinFront(h, st) { const R = rng(37); let o = ''; const high = st === '
         o += `<path d="${d}" stroke="${OUT}" stroke-width="16" fill="none" stroke-linecap="round" opacity="0.92"/><path d="${d}" stroke="#2a1d17" stroke-width="11.5" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#a87a54" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.6" transform="translate(${m * -1.6},-1.5)"/>`; }
       o += `<g transform="translate(${tx},${ty}) rotate(${m * 20})"><ellipse rx="17" ry="12.5" fill="#6b4226" stroke="${OUT}" stroke-width="4.5"/>${[-9, -3, 3, 9].map((x) => `<path d="M${x},-9 Q${x + 3},0 ${x},9" stroke="#c89468" stroke-width="1.6" fill="none" opacity="0.6"/>`).join('')}<ellipse cx="-5" cy="-4.5" rx="6" ry="2.4" fill="#e8c9a4" opacity="0.5"/></g>`; }
     else o += `<g transform="translate(${tx},${ty}) rotate(${m * 20})"><ellipse rx="30" ry="22" fill="url(#hdScr)" stroke="${OUT}" stroke-width="6"/>${[-18, -6, 6, 18].map((x) => `<path d="M${x},-17 Q${x + 6},0 ${x},17" stroke="#fff" stroke-width="2.4" fill="none" opacity="0.5"/>`).join('')}<ellipse cx="-8" cy="-8" rx="10" ry="4" fill="#fff" opacity="0.5"/></g>`; }
+  return o; }
+
+// ================= RIZOS DEFINIDOS (ringlets) EN CAPAS: ordenados, limpios y con capas, como referencias reales =================
+function ringlet(x0, y0, ang0, len, o = {}) { const A = o.A ?? 8.5, lam = o.lam ?? 30, W = o.W ?? 15, drift = o.drift ?? 0, ph = o.ph ?? 0; const P = []; let x = x0, y = y0;
+  for (let s = 0; s <= len; s += 3) { const u = s / len, ang = lerp(ang0, Math.PI / 2 + drift, 1 - Math.exp(-s / 70)); const tx = Math.cos(ang), ty = Math.sin(ang), nx = -ty, ny = tx; const a = A * (1 - 0.45 * u), t = 2 * Math.PI * s / lam + ph;
+    P.push([x + nx * a * Math.sin(t) + tx * a * 0.5 * (Math.cos(t) - 1), y + ny * a * Math.sin(t) + ty * a * 0.5 * (Math.cos(t) - 1), 1 - 0.38 * u]); x += tx * 3; y += ty * 3; }
+  const d = 'M' + P.map((p) => `${f1(p[0])},${f1(p[1])}`).join(' L'); const off = (k) => 'M' + P.map((p) => `${f1(p[0] + k)},${f1(p[1] - k * 0.4)}`).join(' L');
+  return `<path d="${d}" stroke="#0e0806" stroke-width="${f1(W + 6)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#2b1d17" stroke-width="${f1(W)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${off(-W * 0.22)}" stroke="#0a0504" stroke-width="${f1(W * 0.4)}" fill="none" stroke-linecap="round" opacity="0.55"/><path d="${off(W * 0.2)}" stroke="#b07f58" stroke-width="${f1(W * 0.26)}" fill="none" stroke-linecap="round" stroke-dasharray="11 7" opacity="0.85"/><path d="${off(W * 0.26)}" stroke="#f0cfa6" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 15" opacity="0.7"/>`; }
+const RL = (h) => h.rv || 'A';
+function rlBackI(h) { const v = RL(h); let o = `<ellipse cx="0" cy="-30" rx="206" ry="214" fill="url(#hdBase)" stroke="${OUT}" stroke-width="7"/>`; const rows = [];
+  const spread = v === 'D' ? 150 : 200; for (let r = 0; r < 3; r++) for (let i = 0; i <= 12; i++) { const t = i / 12, x = lerp(-spread, spread, t) * (1 - r * 0.07), y = 8 + r * 26 + Math.sin(t * Math.PI) * 18; rows.push([x, y, Math.PI / 2 - (t - 0.5) * 0.28, (v === 'D' ? 240 : 300) + (i % 3) * 22 - r * 30, r, i]); }
+  rows.sort((a, b) => b[4] - a[4] || a[5] - b[5]); for (const [x, y, ang, len, r, i] of rows) o += ringlet(x, y, ang, len, { ph: i * 1.3 + r, drift: (x < 0 ? -0.06 : 0.06) });
+  return `<g>${o}</g>`; }
+function rlTopI(h) { const v = RL(h); let o = twinTop(h, 'twin'); if (v === 'C') { o += `<g>${[-0.5, -0.25, 0, 0.25, 0.5].map((k, i) => ringlet(k * 60, -228, -Math.PI / 2 + k * 0.9, 120 + (i % 2) * 24, { ph: i, drift: k * 0.7 })).join('')}<g transform="translate(0,-226)"><ellipse rx="52" ry="14" fill="url(#hdGold)" stroke="${OUT}" stroke-width="5"/><ellipse cx="-10" cy="-4" rx="30" ry="4" fill="#fff" opacity="0.5"/></g></g>`; } return o; }
+function rlFrontI(h) { const v = RL(h); let o = ''; const R = rng(77);
+  const side = (m, n, lens, x0, dy) => { for (let i = 0; i < n; i++) o += ringlet(m * (x0 + i * 20), 36 + i * dy, Math.PI / 2 - m * 0.18, lens[i % lens.length], { ph: i * 1.7 + (m > 0 ? 0.9 : 0), drift: -m * 0.1 }); };
+  if (v === 'A') { side(-1, 4, [270, 320, 290, 340], 168, 14); side(1, 4, [280, 330, 300, 350], 168, 14); }
+  if (v === 'B') { side(1, 6, [300, 350, 320, 380, 330, 360], 150, 12); side(-1, 2, [220, 250], 190, 16); }
+  if (v === 'C') { side(-1, 3, [250, 290, 270], 176, 16); side(1, 3, [260, 300, 280], 176, 16); }
+  if (v === 'D') { side(-1, 2, [210, 240], 184, 18); side(1, 2, [220, 250], 184, 18); }
   return o; }
