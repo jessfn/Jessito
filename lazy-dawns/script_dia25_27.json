@@ -51,7 +51,7 @@
  {
   "id": "l8",
   "who": "N",
-  "text": "Esa noche me dormí tranquila, sin saber que alguien había entrado en silencio.",
+  "text": "Esa noche mi mamá no estaba en casa. Me dormí sola, sin saber que alguien había entrado en silencio.",
   "pad": 0.2
  },
  {
@@ -62,8 +62,8 @@
  },
  {
   "id": "l10",
-  "who": "S",
-  "text": "Hija, despierta. Hay fuego en la casa.",
+  "who": "N",
+  "text": "La alarma de humo sonó, pero yo no podía moverme.",
   "pad": 0.15
  },
  {
@@ -75,7 +75,7 @@
  {
   "id": "l12",
   "who": "N",
-  "text": "Un bombero nos sacó a mi mamá y a mí. Mi casa quedó convertida en cenizas.",
+  "text": "Un bombero me sacó entre las llamas. Mi casa quedó convertida en cenizas.",
   "pad": 0.15
  },
  {
