@@ -1,0 +1,105 @@
+[
+ {
+  "id": "i1",
+  "who": "D",
+  "text": "Tres meses sin rastros. Ella cree que ya terminó. Esta noche, todo arderá.",
+  "pad": 0.6,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "l1",
+  "who": "N",
+  "text": "Días veinticinco, veintiséis y veintisiete. Pasaron tres meses más, y la policía estaba cada vez más cerca de M.",
+  "pad": 3.0
+ },
+ {
+  "id": "l2",
+  "who": "N",
+  "text": "Primero, mi cabello: rizos largos, juntos, con las puntas en forma de U.",
+  "pad": 0.15
+ },
+ {
+  "id": "l3",
+  "who": "N",
+  "text": "Después, mi maquillaje: ahumado dorado, para combinar con mi vestido.",
+  "pad": 0.15
+ },
+ {
+  "id": "l4",
+  "who": "N",
+  "text": "Y por último, un collar de cristales para completar mi look.",
+  "pad": 0.15
+ },
+ {
+  "id": "l5",
+  "who": "N",
+  "text": "Mari y Dustin ya eran novios. Y Will no se separaba de mí. Siempre quería cuidarme.",
+  "pad": 0.2
+ },
+ {
+  "id": "l6",
+  "who": "Y",
+  "text": "Mientras yo esté aquí, nadie te hará daño, Lazy.",
+  "pad": 0.15
+ },
+ {
+  "id": "l7",
+  "who": "M",
+  "text": "Mis papás se fueron de viaje. Como ya no hay rastros de M, están más tranquilos.",
+  "pad": 0.2
+ },
+ {
+  "id": "l8",
+  "who": "N",
+  "text": "Esa noche me dormí tranquila, sin saber que alguien había entrado en silencio.",
+  "pad": 0.2
+ },
+ {
+  "id": "l9",
+  "who": "N",
+  "text": "Olí humo. Quise despertar, pero estaba débil. El fuego se lo comía todo.",
+  "pad": 0.15
+ },
+ {
+  "id": "l10",
+  "who": "S",
+  "text": "Hija, despierta. Hay fuego en la casa.",
+  "pad": 0.15
+ },
+ {
+  "id": "l11",
+  "who": "Q",
+  "text": "Aguante, ya la tenemos. Respire. Ya salimos.",
+  "pad": 0.15
+ },
+ {
+  "id": "l12",
+  "who": "N",
+  "text": "Un bombero nos sacó a mi mamá y a mí. Mi casa quedó convertida en cenizas.",
+  "pad": 0.15
+ },
+ {
+  "id": "l13",
+  "who": "N",
+  "text": "Afuera, la ambulancia me atendía. De pronto, una explosión en el edificio de al lado.",
+  "pad": 0.2
+ },
+ {
+  "id": "l14",
+  "who": "N",
+  "text": "Y en lo alto, una enorme M en llamas. M había regresado.",
+  "pad": 0.2
+ },
+ {
+  "id": "l15",
+  "who": "N",
+  "text": "Estamos en la recta final. ¿Qué quieres en el siguiente video? Una pista de quién es M, o el porqué lo hace.",
+  "pad": 0.2
+ },
+ {
+  "id": "l16",
+  "who": "N",
+  "text": "Comenta tu elección, comparte este video y sígueme para el día veintiocho.",
+  "pad": 0.3
+ }
+]

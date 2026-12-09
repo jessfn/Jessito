@@ -26,3 +26,6 @@ export function applyDay18Face() {
 
 // ROSTRO "D · Glam elegante" (aprobado Día 21): contorno suave, brillo, labios guinda. Usar después de applyDay18Face().
 export function applyFaceD() { applyDay18Face(); LOOK.contour = 0.6; LOOK.highlight = 0.65; FACEK.hi = 0.65; FACEK.glow = 0.9; LIPX.gloss = 0.85; MK.lipColor = '#8f0f1c'; EYEX.shK = 1.15; EYEX.drape = 0; EYEX.blushK = 0.8; }
+
+// PEINADO APROBADO Días 25-27 (rizos naturales desde la raíz, juntos a la cabeza, puntas en U, raya al centro, sin flor, cuello visible)
+export const HAIR_25 = { hd: 'rn', tight: 0.6, u: 1.2, uamp: 70, lbase: 36, part: 0, over: true, len: 0.85, shine: 1, cp: 1, grow: 1 };
