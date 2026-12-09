@@ -326,3 +326,9 @@ Cada voto ofrece 2 opciones del banco de abajo (las que no hayan ganado se recic
 - Cierre nuevo permanente de la serie: tarjeta de votos → comenta/comparte/sígueme → outro corto en suspenso con voz grave de M "Muy pronto. El gran final está cerca." sobre pantalla oscura "MUY PRONTO · EL GRAN FINAL" y corte seco.
 - Votación Día 25: peinado o maquillaje.
 - Archivos: render_dia22.mjs, director_d22.mjs, build_audio_dia22.py, resume_dia22.sh, chars22.mjs, plates2d22.mjs, gen_d22_assets.py, script_dia22_24.json, portada portadas/d24.png.
+
+## Días 25-26-27 (EN PREPARACIÓN) — "El fuego"
+- Un solo video (< 3 min) con las dos opciones anteriores (peinado, maquillaje) + una tercera (accesorios, propuesta mía). Los cambios de Lazy se muestran SOLO al inicio; luego la trama.
+- Trama: pasan 3 meses más; la policía cada vez más cerca de M; Mari y Dustin son novios; Will y Lazy muy cercanos, él siempre la cuida. Los papás de Mari viajan al extranjero (ya sin rastros de M). Esa noche alguien entra sigilosamente a casa de Lazy y prende fuego mientras duerme; Lazy débil por el humo; llegan los bomberos y uno la saca (y a su mamá); la casa queda en cenizas; afuera la ambulancia; explosión en el edificio de al lado y aparece una gran M en llamas: M regresó.
+- Votación (Día 28): "estamos en la recta final": una PISTA DE QUIÉN ES M o EL PORQUÉ lo hace. Comentar la elección.
+- Estilo: mucho suspenso, instrumentales modernos y efectos de sonido modernos de película (hits, risers, impactos, boom). Reglas permanentes siguen (sin espejos, compartir al final, portada con días centrados, etc.).
