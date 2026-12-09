@@ -153,15 +153,24 @@ function ringlet(x0, y0, ang0, len, o = {}) { const A = o.A ?? 8.5, lam = o.lam 
   const d = 'M' + P.map((p) => `${f1(p[0])},${f1(p[1])}`).join(' L'); const off = (k) => 'M' + P.map((p) => `${f1(p[0] + k)},${f1(p[1] - k * 0.4)}`).join(' L');
   return `<path d="${d}" stroke="#0e0806" stroke-width="${f1(W + 6)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#2b1d17" stroke-width="${f1(W)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${off(-W * 0.22)}" stroke="#0a0504" stroke-width="${f1(W * 0.4)}" fill="none" stroke-linecap="round" opacity="0.55"/><path d="${off(W * 0.2)}" stroke="#b07f58" stroke-width="${f1(W * 0.26)}" fill="none" stroke-linecap="round" stroke-dasharray="11 7" opacity="0.85"/><path d="${off(W * 0.26)}" stroke="#f0cfa6" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 15" opacity="0.7"/>`; }
 const RL = (h) => h.rv || 'A';
-function rlBackI(h) { const v = RL(h); let o = `<ellipse cx="0" cy="-30" rx="206" ry="214" fill="url(#hdBase)" stroke="${OUT}" stroke-width="7"/>`; const rows = [];
-  const spread = v === 'D' ? 150 : 200; for (let r = 0; r < 3; r++) for (let i = 0; i <= 12; i++) { const t = i / 12, x = lerp(-spread, spread, t) * (1 - r * 0.07), y = 8 + r * 26 + Math.sin(t * Math.PI) * 18; rows.push([x, y, Math.PI / 2 - (t - 0.5) * 0.28, (v === 'D' ? 240 : 300) + (i % 3) * 22 - r * 30, r, i]); }
+function rlBackI(h) { const v = RL(h); let o = `<ellipse cx="0" cy="-58" rx="204" ry="184" fill="url(#hdBase)" stroke="${OUT}" stroke-width="7"/>`; if (v === 'D') return `<g>${o}</g>`; const rows = [];
+  for (let r = 0; r < 3; r++) for (let i = 0; i <= 12; i++) { const t = i / 12, x = lerp(-196, 196, t) * (1 - r * 0.06), y = -10 + r * 28 + Math.sin(t * Math.PI) * 24; if (Math.abs(x) < 70) continue; rows.push([x, y, Math.PI / 2 - (t - 0.5) * 0.3, 300 + (i % 3) * 22 - r * 30, r, i]); }
   rows.sort((a, b) => b[4] - a[4] || a[5] - b[5]); for (const [x, y, ang, len, r, i] of rows) o += ringlet(x, y, ang, len, { ph: i * 1.3 + r, drift: (x < 0 ? -0.06 : 0.06) });
   return `<g>${o}</g>`; }
-function rlTopI(h) { const v = RL(h); let o = twinTop(h, 'twin'); if (v === 'C') { o += `<g>${[-0.5, -0.25, 0, 0.25, 0.5].map((k, i) => ringlet(k * 60, -228, -Math.PI / 2 + k * 0.9, 120 + (i % 2) * 24, { ph: i, drift: k * 0.7 })).join('')}<g transform="translate(0,-226)"><ellipse rx="52" ry="14" fill="url(#hdGold)" stroke="${OUT}" stroke-width="5"/><ellipse cx="-10" cy="-4" rx="30" ry="4" fill="#fff" opacity="0.5"/></g></g>`; } return o; }
-function rlFrontI(h) { const v = RL(h); let o = ''; const R = rng(77);
-  const side = (m, n, lens, x0, dy) => { for (let i = 0; i < n; i++) o += ringlet(m * (x0 + i * 20), 36 + i * dy, Math.PI / 2 - m * 0.18, lens[i % lens.length], { ph: i * 1.7 + (m > 0 ? 0.9 : 0), drift: -m * 0.1 }); };
-  if (v === 'A') { side(-1, 4, [270, 320, 290, 340], 168, 14); side(1, 4, [280, 330, 300, 350], 168, 14); }
+function rlCrown(h) { let o = ''; const rings = [[205, 9], [172, 8], [138, 7]]; const list = [];
+  rings.forEach(([rad, step], ri) => { for (let a = 158; a <= 382; a += step) { const aa = deg(a + (ri % 2) * step * 0.5); const px = Math.cos(aa) * rad * 0.98, py = -24 + Math.sin(aa) * rad * 0.96; if (py > 20 || (Math.abs(px) < 20 && py > -168) || (ri === 2 && Math.abs(px) < 132) || (ri === 1 && Math.abs(px) < 104)) continue; list.push([px, py, aa, ri, a]); } });
+  list.sort((a, b) => b[3] - a[3]);
+  for (const [px, py, aa, ri, a] of list) { const dirx = Math.cos(aa), side = dirx < 0 ? -1 : 1; const ang = Math.atan2(Math.sin(aa) * 0.55 + 0.7, dirx * 0.9 + (px < 0 ? 0.1 : -0.1)); o += ringlet(px, py, ang, 76 + ri * 14 + (a % 3) * 12, { A: 6.5, lam: 22, W: 11, ph: a, drift: side * 0.1 }); }
+  o += `<path d="M0,-216 L0,-178" stroke="#b07a54" stroke-width="6" stroke-linecap="round" opacity="0.95"/>`;
+  for (let a = 196; a <= 344; a += 12) { const aa = deg(a); if (Math.abs(Math.cos(aa) * 128) < 100) continue; o += ringlet(Math.cos(aa) * 128, -24 + Math.sin(aa) * 124, Math.PI / 2 + Math.cos(aa) * 0.9, 34 + (a % 5) * 4, { A: 4.4, lam: 14, W: 7, ph: a, drift: 0 }); }
+  return o; }
+function rlTopI(h) { const v = RL(h); const R = rng(53); let o = `<g><path d="M0,-216 C150,-216 214,-140 208,-24 C204,8 200,30 196,48 C192,-34 152,-100 92,-134 C52,-152 20,-162 0,-178 C-20,-162 -52,-152 -92,-134 C-152,-100 -192,-34 -196,48 C-200,30 -204,8 -208,-24 C-214,-140 -150,-216 0,-216Z" fill="url(#hdBase)" stroke="${OUT}" stroke-width="7" stroke-linejoin="round"/>`;
+  if (v === 'C' || v === 'D') { o += `<g>${Array.from({ length: v === 'D' ? 11 : 7 }, (_, i, arr) => { const n = v === 'D' ? 11 : 7, k = (i - (n - 1) / 2) / ((n - 1) / 2); return ringlet(k * 42, -218, -Math.PI / 2 + k * (v === 'D' ? 1.6 : 0.9), (v === 'D' ? 100 : 150) + (i % 2) * 26, { ph: i * 1.1, drift: k * (v === 'D' ? 1.5 : 0.7) }); }).join('')}<g transform="translate(0,-222)"><ellipse rx="${v === 'D' ? 64 : 54}" ry="15" fill="url(#hdGold)" stroke="${OUT}" stroke-width="5"/><ellipse cx="-10" cy="-4" rx="30" ry="4" fill="#fff" opacity="0.5"/></g></g>`; }
+  return o + '</g>'; }
+function rlFrontI(h) { const v = RL(h); let o = rlCrown(h);
+  const side = (m, n, lens, x0, dy) => { for (let i = 0; i < n; i++) o += ringlet(m * (x0 + i * 20), 30 + i * dy, Math.PI / 2 - m * 0.16, lens[i % lens.length], { ph: i * 1.7 + (m > 0 ? 0.9 : 0), drift: -m * 0.1 }); };
+  if (v === 'A') { side(-1, 4, [270, 320, 290, 340], 170, 14); side(1, 4, [280, 330, 300, 350], 170, 14); }
   if (v === 'B') { side(1, 6, [300, 350, 320, 380, 330, 360], 150, 12); side(-1, 2, [220, 250], 190, 16); }
-  if (v === 'C') { side(-1, 3, [250, 290, 270], 176, 16); side(1, 3, [260, 300, 280], 176, 16); }
-  if (v === 'D') { side(-1, 2, [210, 240], 184, 18); side(1, 2, [220, 250], 184, 18); }
+  if (v === 'C') { side(-1, 3, [250, 290, 270], 178, 16); side(1, 3, [260, 300, 280], 178, 16); }
+  if (v === 'D') { side(-1, 2, [60, 76], 190, 14); side(1, 2, [62, 78], 190, 14); }
   return o; }
