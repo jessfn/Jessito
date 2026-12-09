@@ -204,15 +204,15 @@ function rlvFront(h) { const v = RL(h); let o = ''; const R = rng(91); const px 
 
 // ================= RIZOS NATURALES (rn): nacen en la raiz siguiendo la cabeza, todos terminan a la misma altura =================
 // investigacion: el rizo nace curvado desde el folículo y se espiralea desde el cuero cabelludo; con el largo el rizo se afloja (mas tenso en la raiz, mas abierto en las puntas)
-function rnLock(p0, ang, Lend, W, R, n = 2, side = 1, g = 0.0016) { // Lend = coordenada Y donde terminan todas las puntas
-  const L = Math.max(60, (Lend - p0[1]) * (g > 0.003 ? 0.82 : 1.04)); return clump(p0, ang, L, g, W, R, n); }
-function rnBuild(h, layer) { const R = rng(311); const px = -64; let o = ''; const END = 300, ENDB = 280;
+function rnLock(p0, ang, Lend, W, R, n = 2, side = 1, g = 0.0016) { // Lend = coordenada Y donde terminan todas las puntas (se resuelve el largo exacto con la gravedad)
+  const sn = Math.max(0.05, Math.sin(ang)), D = Math.max(40, Lend - p0[1]); const L = (-sn + Math.sqrt(sn * sn + 4 * g * D)) / (2 * g); return clump(p0, ang, Math.max(50, L), g, W, R, n); }
+function rnBuild(h, layer) { const R = rng(311); const px = -64; let o = ''; const END = 318, ENDB = 300;
   if (layer === 'back') { o += `<ellipse cx="0" cy="-58" rx="208" ry="186" fill="url(#hdBase)" stroke="${OUT}" stroke-width="7"/>`;
     for (let r = 2; r >= 0; r--) for (let i = 0; i <= 11; i++) { const t = i / 11, x = lerp(-206, 206, t) * (1 - r * 0.05); if (Math.abs(x) < 76) continue; o += rnLock([x, -10 + r * 20], Math.PI / 2 + (x < 0 ? 0.1 : -0.1), ENDB - r * 6, 19, R, 2); }
     return `<g>${o}</g>`; }
-  if (layer === 'crown') { const list = []; [[206, 8], [176, 7.5], [146, 7]].forEach(([rad, step], ri) => { for (let a = 152; a <= 388; a += step) { const aa = deg(a + (ri % 2) * step * 0.5); const x = Math.cos(aa) * rad * 0.99, y = -26 + Math.sin(aa) * rad * 0.97; if (y > 26) continue; if (ri === 2 && Math.abs(x) < 120) continue; if (ri === 1 && Math.abs(x) < 96) continue; if (Math.abs(x - px) < 16 && y < -150) continue; list.push([x, y, aa, ri]); } });
-    list.sort((p, q) => q[3] - p[3]); for (const [x, y, aa, ri] of list) { const dx = Math.cos(aa); const top = y < -112; const sgn = (x >= px ? 1 : -1); const ang = top ? Math.atan2(0.28, sgn * 1.0) : Math.atan2(Math.sin(aa) * 0.35 + 0.95, dx * 1.25); o += rnLock([x, y], ang, END - ri * 8, 16 - ri, R, 2, dx < 0 ? -1 : 1, top ? 0.0046 : 0.0016); }
+  if (layer === 'crown') { const list = []; [[206, 8], [176, 7.5], [146, 7]].forEach(([rad, step], ri) => { for (let a = 152; a <= 388; a += step) { const aa = deg(a + (ri % 2) * step * 0.5); const x = Math.cos(aa) * rad * 0.99, y = -26 + Math.sin(aa) * rad * 0.97; if (y > 26) continue; if (ri === 2 && Math.abs(x) < 150) continue; if (ri === 1 && Math.abs(x) < 128) continue; if (Math.abs(x - px) < 16 && y < -150) continue; list.push([x, y, aa, ri]); } });
+    list.sort((p, q) => q[3] - p[3]); for (const [x, y, aa, ri] of list) { const dx = Math.cos(aa); const top = y < -112; const sgn = (x >= px ? 1 : -1); const ang = top ? Math.atan2(0.62, sgn * 0.8) : Math.atan2(Math.sin(aa) * 0.35 + 0.95, dx * 1.25); o += rnLock([x, y], ang, END - ri * 8, 16 - ri, R, 2, dx < 0 ? -1 : 1, top ? 0.0034 : 0.0020); }
     o += `<path d="M${px},-216 L${px},-174" stroke="#b07a54" stroke-width="6" stroke-linecap="round" opacity="0.95"/>`; return o; }
   // front: mechones que caen sobre los hombros, mismo largo
-  for (const m of [-1, 1]) for (let i = 0; i < (m > 0 ? 4 : 3); i++) o += rnLock([m * (166 + i * 20), 26 + i * 10], Math.PI / 2 - m * 0.16, END + 20 - i * 3, 18, R, 2, m);
+  for (const m of [-1, 1]) for (let i = 0; i < (m > 0 ? 4 : 3); i++) o += rnLock([m * (160 + i * 16), 26 + i * 10], Math.PI / 2 - m * 0.12, END + 4 - i * 2, 18, R, 2, m, 0.0026);
   return o; }
