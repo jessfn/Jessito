@@ -537,6 +537,9 @@ function styleOutline(svg) { if (OUTLN.k === 1 && !OUTLN.col && !OUTLN.none && !
 export function renderCharacter(P) { return styleOutline(renderCharacterRaw(P)); }
 function renderCharacterRaw(P) {
   const HT = hipsT(P), CT = chestT(P);
+  if (FIT.on && P.hairOv && P.hairOv.over) return `<g id="lazy2d">${shoeDefs()}
+  <g transform="${HT}">${legs(P)}${fitPelvis(P)}${isNice() && FIT.kind !== 'blazerB' ? niceDefs() + hw(FIT.tex ? niceSkirt(FIT.kind).split('url(#zF1)').join('url(#zTex)') : niceSkirt(FIT.kind)) : ''}</g>
+  <g transform="${HT} ${CT}">${part_neck(P)}${headBack(P)}${isNice() ? tw(part_chest(P)) : ''}${tw(fitTorso(P))}${arms(P)}${headFront(P)}${faceMud(P)}</g></g>`;
   if (FIT.on) return `<g id="lazy2d">${shoeDefs()}
   <g transform="${HT}">${legs(P)}${fitPelvis(P)}${isNice() && FIT.kind !== 'blazerB' ? niceDefs() + hw(FIT.tex ? niceSkirt(FIT.kind).split('url(#zF1)').join('url(#zTex)') : niceSkirt(FIT.kind)) : ''}</g>
   <g transform="${HT} ${CT}">${part_neck(P)}${headBack(P)}${isNice() ? tw(part_chest(P)) : ''}${tw(fitTorso(P))}${isNice() && (FIT.kind === 'dressA' || FIT.kind === 'haltC') ? part_necklace(P) : ''}${headFront(P)}${faceMud(P)}</g>
