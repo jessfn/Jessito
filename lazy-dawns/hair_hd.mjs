@@ -11,7 +11,7 @@ export const hdDefs = (h) => `<radialGradient id="hdScr" cx="0.35" cy="0.3" r="0
   <linearGradient id="hdGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset="0.5" stop-color="#d4a24c"/><stop offset="1" stop-color="#8a5f1c"/></linearGradient>`;
 const LIGHT = [-0.55, -0.83];
 let CUR = { cp: 1, bounce: 0, wind: 0, grow: 1 };
-const MEMO = new Map(); const memo = (tag, h, fn) => { const key = tag + JSON.stringify([h.hd, h.len, Math.round((h.cp ?? 1) * 40), Math.round((h.bounce || 0) * 40), Math.round((h.wind || 0) * 40), Math.round((h.sway || 0) * 20), Math.round((h.grow ?? 1) * 40), h.tv || '', h.drape || 0, h.rv || '', h.neck ? 1 : 0]); if (MEMO.has(key)) return MEMO.get(key); CUR = { cp: h.cp ?? 1, bounce: h.bounce || 0, wind: h.wind || 0, grow: h.grow ?? 1 }; const v = fn(); if (MEMO.size > 400) MEMO.clear(); MEMO.set(key, v); return v; };
+const MEMO = new Map(); const memo = (tag, h, fn) => { const key = tag + JSON.stringify([h.hd, h.len, Math.round((h.cp ?? 1) * 40), Math.round((h.bounce || 0) * 40), Math.round((h.wind || 0) * 40), Math.round((h.sway || 0) * 20), Math.round((h.grow ?? 1) * 40), h.tv || '', h.drape || 0, h.rv || '', h.neck ? 1 : 0, h.tight || 0, h.u || 0, h.part ?? 'p']); if (MEMO.has(key)) return MEMO.get(key); CUR = { cp: h.cp ?? 1, bounce: h.bounce || 0, wind: h.wind || 0, grow: h.grow ?? 1 }; const v = fn(); if (MEMO.size > 400) MEMO.clear(); MEMO.set(key, v); return v; };
 const styleOf = (h) => h.hd === true ? 'long' : h.hd;
 
 // espina: nace en p0, sale en direccion ang, y la gravedad la curva hacia abajo
@@ -206,13 +206,13 @@ function rlvFront(h) { const v = RL(h); let o = ''; const R = rng(91); const px 
 // investigacion: el rizo nace curvado desde el folículo y se espiralea desde el cuero cabelludo; con el largo el rizo se afloja (mas tenso en la raiz, mas abierto en las puntas)
 function rnLock(p0, ang, Lend, W, R, n = 2, side = 1, g = 0.0016) { // Lend = coordenada Y donde terminan todas las puntas (se resuelve el largo exacto con la gravedad)
   const sn = Math.max(0.05, Math.sin(ang)), D = Math.max(40, Lend - p0[1]); const L = (-sn + Math.sqrt(sn * sn + 4 * g * D)) / (2 * g); return clump(p0, ang, Math.max(50, L), g, W, R, n); }
-function rnBuild(h, layer) { const R = rng(311); const px = -64; let o = ''; const END = 318, ENDB = 300;
-  if (layer === 'back') { o += `<ellipse cx="0" cy="-58" rx="208" ry="186" fill="url(#hdBase)" stroke="${OUT}" stroke-width="7"/>`;
-    for (let r = 2; r >= 0; r--) for (let i = 0; i <= 11; i++) { const t = i / 11, x = lerp(-206, 206, t) * (1 - r * 0.05); if (Math.abs(x) < 76) continue; o += rnLock([x, -10 + r * 20], Math.PI / 2 + (x < 0 ? 0.1 : -0.1), ENDB - r * 6, 19, R, 2); }
+function rnBuild(h, layer) { const R = rng(311); const px = h.part ?? -64, T = h.tight ?? 0, U = h.u ?? 0; let o = ''; const END = 318 - 38 * U, ENDB = 300;
+  if (layer === 'back') { o += `<ellipse cx="0" cy="-58" rx="${208 - 22 * T}" ry="186" fill="url(#hdBase)" stroke="${OUT}" stroke-width="7"/>`;
+    if (U > 0) o += `<path d="M-${170 - 16 * T},20 C-${170 - 16 * T},228 -100,306 0,314 C100,306 ${170 - 16 * T},228 ${170 - 16 * T},20Z M-44,90 L-44,330 L44,330 L44,90Z" fill-rule="evenodd" fill="url(#hdBase)" stroke="${OUT}" stroke-width="7"/>`;
+    for (let r = 2; r >= 0; r--) for (let i = 0; i <= 11; i++) { const t = i / 11, x = lerp(-(172 - 26 * T), 172 - 26 * T, t) * (1 - r * 0.05); if (Math.abs(x) < 76) continue; const k = 1 - Math.pow(Math.abs(x) / 172, 2); o += rnLock([x, -10 + r * 20], Math.PI / 2 + (x < 0 ? 0.1 : -0.1) * (1 - 0.5 * T), ENDB + U * 70 * k - r * 4, 19, R, 2, 1, 0.0026); }
     return `<g>${o}</g>`; }
   if (layer === 'crown') { const list = []; [[206, 8], [176, 7.5], [146, 7]].forEach(([rad, step], ri) => { for (let a = 152; a <= 388; a += step) { const aa = deg(a + (ri % 2) * step * 0.5); const x = Math.cos(aa) * rad * 0.99, y = -26 + Math.sin(aa) * rad * 0.97; if (y > 26) continue; if (ri === 2 && Math.abs(x) < 150) continue; if (ri === 1 && Math.abs(x) < 128) continue; if (Math.abs(x - px) < 16 && y < -150) continue; list.push([x, y, aa, ri]); } });
-    list.sort((p, q) => q[3] - p[3]); for (const [x, y, aa, ri] of list) { const dx = Math.cos(aa); const top = y < -112; const sgn = (x >= px ? 1 : -1); const ang = top ? Math.atan2(0.62, sgn * 0.8) : Math.atan2(Math.sin(aa) * 0.35 + 0.95, dx * 1.25); o += rnLock([x, y], ang, END - ri * 8, 16 - ri, R, 2, dx < 0 ? -1 : 1, top ? 0.0034 : 0.0020); }
+    list.sort((p, q) => q[3] - p[3]); for (const [x, y, aa, ri] of list) { const dx = Math.cos(aa); const top = y < -112; const sgn = (x >= px ? 1 : -1); const ang = top ? Math.atan2(0.62, sgn * 0.8) : Math.atan2(Math.sin(aa) * 0.35 + 0.95, dx * (1.25 - 0.45 * T)); o += rnLock([x, y], ang, END - ri * 8, 16 - ri, R, 2, dx < 0 ? -1 : 1, top ? 0.0034 : 0.0020 + 0.0010 * T); }
     o += `<path d="M${px},-216 L${px},-174" stroke="#b07a54" stroke-width="6" stroke-linecap="round" opacity="0.95"/>`; return o; }
-  // front: mechones que caen sobre los hombros, mismo largo
-  for (const m of [-1, 1]) for (let i = 0; i < (m > 0 ? 4 : 3); i++) o += rnLock([m * (160 + i * 16), 26 + i * 10], Math.PI / 2 - m * 0.12, END + 4 - i * 2, 18, R, 2, m, 0.0026);
+  for (const m of [-1, 1]) for (let i = 0; i < (m > 0 ? 4 : 3); i++) o += rnLock([m * (156 + i * 15 - 6 * T), 26 + i * 10], Math.PI / 2 - m * (0.12 - 0.08 * T), END + 4 - i * 2, 18, R, 2, m, 0.0026 + 0.001 * T);
   return o; }
