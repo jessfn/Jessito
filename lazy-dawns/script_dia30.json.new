@@ -1,0 +1,578 @@
+[
+ {
+  "id": "a1",
+  "who": "SIL",
+  "text": "",
+  "pad": 4.0,
+  "sil": 0.1
+ },
+ {
+  "id": "a2",
+  "who": "O",
+  "text": "¡Alto! ¡Policía! ¡Manos arriba!",
+  "pad": 0.2
+ },
+ {
+  "id": "a3",
+  "who": "D",
+  "text": "Un paso más y corto la cuerda.",
+  "pad": 0.3,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "a4",
+  "who": "P",
+  "text": "Tranquilo. Nadie se mueve. Hablemos. Tienes la palabra.",
+  "pad": 0.3
+ },
+ {
+  "id": "a5",
+  "who": "L",
+  "text": "¿Quién eres? Por favor, di quién eres.",
+  "pad": 0.3
+ },
+ {
+  "id": "a6",
+  "who": "D",
+  "text": "Jamás fui M. Siempre fue al revés.",
+  "pad": 0.5,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "a7",
+  "who": "D",
+  "text": "Tú me hiciste esto, aunque nunca lo supiste. Es momento de recordar.",
+  "pad": 0.5,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "b1",
+  "who": "D",
+  "text": "Hace muchos años, en una escuela como cualquier otra, había un niño muy serio. Casi nunca hablaba. Casi nadie lo miraba.",
+  "pad": 3.0,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "b2",
+  "who": "D",
+  "text": "Una mañana, a él se le cayeron todos sus lápices. Los demás pasaron de largo. Solo una niña se agachó a ayudarlo.",
+  "pad": 0.4,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "b3",
+  "who": "L",
+  "text": "Era yo. Con otra ropa, otro cabello. Pero la misma de siempre.",
+  "pad": 0.3
+ },
+ {
+  "id": "b4",
+  "who": "D",
+  "text": "Ella le sonrió. Para ella no fue nada. Para él fue todo.",
+  "pad": 0.4,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "b5",
+  "who": "D",
+  "text": "Desde ese día, el niño empezó a dejarle pequeños regalos. Una flor. Un dibujo. Una nota. Siempre sin nombre.",
+  "pad": 0.4,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "b6",
+  "who": "M",
+  "text": "¡Seguro son de él, Lazy! ¡Del más popular de la escuela! ¡Le gustas!",
+  "pad": 4.5,
+  "fx": "asetrate=44100*1.28,aresample=44100,atempo=0.78"
+ },
+ {
+  "id": "b7",
+  "who": "L",
+  "text": "Yo también lo creí. Nunca pensé en nadie más.",
+  "pad": 0.4
+ },
+ {
+  "id": "b8",
+  "who": "DM",
+  "text": "Hijo, ¿por qué tan arreglado hoy?",
+  "pad": 4.0
+ },
+ {
+  "id": "b9",
+  "who": "WN",
+  "text": "Hoy tengo que decirle algo a alguien, mamá.",
+  "pad": 0.3,
+  "fx": "asetrate=44100*1.28,aresample=44100,atempo=0.78"
+ },
+ {
+  "id": "b10",
+  "who": "DM",
+  "text": "Entonces ve y sé valiente, mi amor. Pase lo que pase, yo te quiero.",
+  "pad": 0.5
+ },
+ {
+  "id": "c1",
+  "who": "E2",
+  "text": "Muy bien, niños, abran su cuaderno. ¿Alguien quiere decir algo antes de empezar?",
+  "pad": 6.0
+ },
+ {
+  "id": "c2",
+  "who": "WN",
+  "text": "Maestra... yo quiero decir algo.",
+  "pad": 0.4,
+  "fx": "asetrate=44100*1.28,aresample=44100,atempo=0.78"
+ },
+ {
+  "id": "c3",
+  "who": "WN",
+  "text": "Los regalos eran míos. Todos. Me gustas mucho, Lazy. ¿Quieres ser mi amiga... y algo más?",
+  "pad": 0.5,
+  "fx": "asetrate=44100*1.28,aresample=44100,atempo=0.78"
+ },
+ {
+  "id": "c4",
+  "who": "SIL",
+  "text": "",
+  "pad": 0.5,
+  "sil": 4.0
+ },
+ {
+  "id": "c6",
+  "who": "L",
+  "text": "No.",
+  "pad": 0.8
+ },
+ {
+  "id": "c7",
+  "who": "NI",
+  "text": "¡Jajajá! ¿Tú y ella? ¡Qué risa!",
+  "pad": 0.15,
+  "fx": "asetrate=44100*1.28,aresample=44100,atempo=0.78"
+ },
+ {
+  "id": "c8",
+  "who": "NI",
+  "text": "¡Miren al enamorado! ¡Qué ridículo!",
+  "pad": 0.15,
+  "fx": "asetrate=44100*1.28,aresample=44100,atempo=0.78"
+ },
+ {
+  "id": "c9",
+  "who": "E2",
+  "text": "¡Silencio, por favor! ¡Silencio!",
+  "pad": 0.2
+ },
+ {
+  "id": "c10",
+  "who": "R2",
+  "text": "Espera, hijo. ¿Qué te pasó? ¿Por qué lloras?",
+  "pad": 0.4
+ },
+ {
+  "id": "c11",
+  "who": "WN",
+  "text": "No quiero decir nada. Déjeme ir.",
+  "pad": 0.4,
+  "fx": "asetrate=44100*1.28,aresample=44100,atempo=0.78"
+ },
+ {
+  "id": "c12",
+  "who": "R2",
+  "text": "Entonces voy a llamar a tu mamá. Ella tiene que venir por ti.",
+  "pad": 0.3
+ },
+ {
+  "id": "c13",
+  "who": "DM",
+  "text": "Voy para allá, mi amor. Ya voy. Aguanta un poquito.",
+  "pad": 0.3
+ },
+ {
+  "id": "c14",
+  "who": "D",
+  "text": "Ella condujo lo más rápido que pudo. Bajo la lluvia. Con el corazón apretado.",
+  "pad": 0.5,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "c15",
+  "who": "D",
+  "text": "Pero nunca llegó.",
+  "pad": 1.2,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "d1",
+  "who": "D",
+  "text": "Después de ese día, todo se volvió silencio. Mi padre, el que me había adoptado, dejó de mirarme. Se encerró en su dolor. Y yo me quedé solo.",
+  "pad": 9.0,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "d2",
+  "who": "D",
+  "text": "Crecí solo. Vivía en un cuarto rentado, pequeño y oscuro. Con una sola fotografía de lo que alguna vez fue mi familia.",
+  "pad": 4.0,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "d3",
+  "who": "D",
+  "text": "Y cada noche pensaba lo mismo. Que todo había empezado con una palabra. Un no.",
+  "pad": 0.6,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "d4",
+  "who": "D",
+  "text": "Te busqué durante años. Pero habías desaparecido de mi vida. Hasta que un día supe dónde estabas.",
+  "pad": 6.0,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "e1",
+  "who": "SIL",
+  "text": "",
+  "pad": 0.4,
+  "sil": 5.0
+ },
+ {
+  "id": "e2",
+  "who": "D",
+  "text": "Ahora lo recuerdas, ¿verdad?",
+  "pad": 0.4,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "e2a",
+  "who": "SIL",
+  "text": "",
+  "pad": 7.0,
+  "sil": 3.0
+ },
+ {
+  "id": "e3",
+  "who": "Y",
+  "text": "Mi nombre no empieza con M. Es una W. Al revés, nadie la reconoce. W. De Will.",
+  "pad": 0.6
+ },
+ {
+  "id": "e4",
+  "who": "L",
+  "text": "Will.",
+  "pad": 0.9
+ },
+ {
+  "id": "e5",
+  "who": "L",
+  "text": "Will, perdóname, por favor. Han pasado muchísimos años. Éramos niños. Yo no supe cómo reaccionar. Eras mi amigo.",
+  "pad": 0.4
+ },
+ {
+  "id": "e6",
+  "who": "M",
+  "text": "Perdónanos, Will. Perdónanos a las dos. Nunca quisimos lastimarte.",
+  "pad": 0.4
+ },
+ {
+  "id": "e7",
+  "who": "Y",
+  "text": "Yo también pensé que tú podías ser mi amiga. Pero ese día lo arruinaste todo. Perdí a mi madre. Perdí lo que más amaba. Y a ti no te importó.",
+  "pad": 0.5
+ },
+ {
+  "id": "e8",
+  "who": "L",
+  "text": "No lo sabía, Will. De verdad no lo sabía. Nadie me dijo nada. Lo siento tanto.",
+  "pad": 0.4
+ },
+ {
+  "id": "e9",
+  "who": "Y",
+  "text": "Ya lo sé. Lo sé desde hace tiempo. Pero ya era tarde. Ya había empezado.",
+  "pad": 0.5
+ },
+ {
+  "id": "e9b",
+  "who": "SIL",
+  "text": "",
+  "pad": 0.3,
+  "sil": 3.5
+ },
+ {
+  "id": "e9a",
+  "who": "X",
+  "text": "¡Will, basta! Suelta ese cuchillo.",
+  "pad": 0.2
+ },
+ {
+  "id": "e9c",
+  "who": "X",
+  "text": "Yo te ayudé, Will. Pero no quería esta forma. Jamás pensé que llegarías hasta aquí.",
+  "pad": 0.3
+ },
+ {
+  "id": "e9d",
+  "who": "Y",
+  "text": "Tú me prometiste que estarías de mi lado.",
+  "pad": 0.4
+ },
+ {
+  "id": "e9e",
+  "who": "X",
+  "text": "Y lo estuve, mientras creí que solo querías asustarlas. Pero me enamoré de Mari. No voy a dejar que le hagas daño.",
+  "pad": 0.4
+ },
+ {
+  "id": "e9f",
+  "who": "M",
+  "text": "Dustin... ¿tú lo sabías? ¿Todo este tiempo lo sabías?",
+  "pad": 0.4
+ },
+ {
+  "id": "e9g",
+  "who": "X",
+  "text": "Perdóname, Mari. Perdóname. Lo siento mucho.",
+  "pad": 0.4
+ },
+ {
+  "id": "e9h",
+  "who": "Y",
+  "text": "Tú también me das la espalda. Como todos.",
+  "pad": 0.5
+ },
+ {
+  "id": "e10",
+  "who": "P",
+  "text": "Will, suelta el cuchillo. Dustin, usted también queda detenido. Todo terminó.",
+  "pad": 0.4
+ },
+ {
+  "id": "e11",
+  "who": "Y",
+  "text": "Sí... Ese niño era yo. Lo fui hace mucho. Antes de que todo se rompiera.",
+  "pad": 0.6
+ },
+ {
+  "id": "e12",
+  "who": "SIL",
+  "text": "",
+  "pad": 0.5,
+  "sil": 5.0
+ },
+ {
+  "id": "f1",
+  "who": "SIL",
+  "text": "ESA NOCHE · LA COMISARÍA",
+  "pad": 0.5,
+  "sil": 3.0
+ },
+ {
+  "id": "f2",
+  "who": "P",
+  "text": "Esta es la declaración de Dante, tomada hace unos días.",
+  "pad": 0.3
+ },
+ {
+  "id": "f3",
+  "who": "T",
+  "text": "Mi esposa y yo adoptamos a Will cuando era muy pequeño. Éramos una familia feliz.",
+  "pad": 0.4
+ },
+ {
+  "id": "f4",
+  "who": "T",
+  "text": "Ella era quien más lo amaba. Cuando murió, yo me hundí. Me alejé de él. Lo dejé solo. Nunca me lo perdoné.",
+  "pad": 0.5
+ },
+ {
+  "id": "f5",
+  "who": "P",
+  "text": "Y esto lo grabó la cámara de la peluquería de Dante.",
+  "pad": 0.3
+ },
+ {
+  "id": "f6",
+  "who": "T",
+  "text": "Hoy atendí a una chica muy amable. Dice que fue a tu escuela, de niños. Se llama Lazy.",
+  "pad": 0.3
+ },
+ {
+  "id": "f7",
+  "who": "Y",
+  "text": "¿Lazy? Papá, necesito encontrarla. Necesito hablar con ella. Ayúdame, por favor.",
+  "pad": 0.4
+ },
+ {
+  "id": "f8",
+  "who": "T",
+  "text": "Me sentí culpable por haberte dejado solo. Pensé que querías reconciliarte, olvidar todo. Y quise ayudarte.",
+  "pad": 0.4
+ },
+ {
+  "id": "f9",
+  "who": "T",
+  "text": "Pero después supe lo del incendio en la clínica, cuando ella se arreglaba la nariz. Eso fuiste tú.",
+  "pad": 0.4
+ },
+ {
+  "id": "f10",
+  "who": "T",
+  "text": "Detente, hijo. Esto no es lo que yo pensaba. Esto tiene que parar.",
+  "pad": 0.3
+ },
+ {
+  "id": "f11",
+  "who": "Y",
+  "text": "Si no estás de mi lado, no estarás en ningún lado. No voy a permitir que arruines mis planes. Ni siquiera tú, papá.",
+  "pad": 0.4
+ },
+ {
+  "id": "f12",
+  "who": "SIL",
+  "text": "",
+  "pad": 0.5,
+  "sil": 2.5
+ },
+ {
+  "id": "g0",
+  "who": "SIL",
+  "text": "UNA SEMANA DESPUÉS · LA CÁRCEL",
+  "pad": 0.3,
+  "sil": 3.0
+ },
+ {
+  "id": "g1",
+  "who": "X",
+  "text": "Mari, gracias por venir. Jamás quise lastimarte. Pensé que era un juego. Que nadie saldría herido.",
+  "pad": 0.4
+ },
+ {
+  "id": "g2",
+  "who": "M",
+  "text": "Me mentiste, Dustin. Dejaste que nos lastimaran, y yo confié en ti.",
+  "pad": 0.4
+ },
+ {
+  "id": "g3",
+  "who": "X",
+  "text": "Lo sé. Estoy arrepentido. Te quiero.",
+  "pad": 0.4
+ },
+ {
+  "id": "g4",
+  "who": "M",
+  "text": "Yo también te quise. Pero no sé si algún día voy a poder perdonarte.",
+  "pad": 4.5
+ },
+ {
+  "id": "g5",
+  "who": "X",
+  "text": "Esperaré. Todo el tiempo que haga falta.",
+  "pad": 0.5
+ },
+ {
+  "id": "g6",
+  "who": "SIL",
+  "text": "",
+  "pad": 0.6,
+  "sil": 3.5
+ },
+ {
+  "id": "h1",
+  "who": "SIL",
+  "text": "TRES MESES DESPUÉS · EL JUICIO",
+  "pad": 0.3,
+  "sil": 3.0
+ },
+ {
+  "id": "h2",
+  "who": "J2",
+  "text": "Después de revisar las pruebas y el informe médico, este tribunal ordena que el acusado reciba atención psiquiátrica.",
+  "pad": 0.3
+ },
+ {
+  "id": "h3",
+  "who": "PS",
+  "text": "El señor Will no está bien de sus facultades mentales. Necesita tratamiento, apoyo y tiempo.",
+  "pad": 0.3
+ },
+ {
+  "id": "h4",
+  "who": "SIL",
+  "text": "EL HOSPITAL",
+  "pad": 0.3,
+  "sil": 3.5
+ },
+ {
+  "id": "h5",
+  "who": "L",
+  "text": "Will, no sabía lo que hice. Éramos niños. Perdóname. Lamento mucho que hayas perdido a tu familia. Si tú quieres, de ahora en adelante yo puedo ser tu familia.",
+  "pad": 3.0
+ },
+ {
+  "id": "h6",
+  "who": "Y",
+  "text": "Ahora te entiendo, Lazy. De verdad. Pero todavía no estoy preparado. Dame tiempo.",
+  "pad": 0.6
+ },
+ {
+  "id": "i1",
+  "who": "SIL",
+  "text": "UN AÑO DESPUÉS",
+  "pad": 1.5,
+  "sil": 3.0
+ },
+ {
+  "id": "i2",
+  "who": "SIL",
+  "text": "",
+  "pad": 0.3,
+  "sil": 5.0
+ },
+ {
+  "id": "i3",
+  "who": "SIL",
+  "text": "",
+  "pad": 0.3,
+  "sil": 5.0
+ },
+ {
+  "id": "i4",
+  "who": "G2",
+  "text": "Querida Lazy. No todo depende del cuerpo ni del físico. Puedes ser modelo cuando tú quieras.",
+  "pad": 0.3
+ },
+ {
+  "id": "i5",
+  "who": "G2",
+  "text": "Te invitamos a nuestra gran gala, no solo por tu belleza, sino porque eres una persona que luchó, que cayó, y aun así perdonó. Queremos que desfiles como la mejor modelo de la noche.",
+  "pad": 0.3
+ },
+ {
+  "id": "i6",
+  "who": "M",
+  "text": "¡Lazy, lo lograste! ¡Te invitaron a la gala! ¡Tu sueño se va a cumplir!",
+  "pad": 0.5
+ },
+ {
+  "id": "i6b",
+  "who": "A",
+  "text": "Estamos muy orgullosos de ti, hija. Ve y brilla.",
+  "pad": 0.4
+ },
+ {
+  "id": "i7",
+  "who": "M",
+  "text": "¡Anda, es tu momento! ¡Aquí estamos contigo!",
+  "pad": 0.4
+ },
+ {
+  "id": "i8",
+  "who": "N",
+  "text": "Gracias por acompañarme estos treinta días. Comparte este video con quien necesite creer que perdonar también es ser fuerte.",
+  "pad": 58.0
+ }
+]
