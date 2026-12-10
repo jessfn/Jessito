@@ -1,0 +1,11 @@
+# Día 30 — escenas SIN VOZ (con instrumentales) entre los diálogos
+1. Patio: Will niño (cara nunca visible: espalda, sombra, manos) come solo en una banca; las otras niñas juegan. Se le caen los lápices, nadie se detiene; Lazy niña se agacha y le ayuda. Piano tierno + caja de música.
+2. Casa de Will: su mamá cocina, le acaricia el cabello; él guarda dulces, escribe una nota y la rompe, la reescribe. Cuerdas cálidas.
+3. Montaje de regalos (flor, dibujo, nota) en el pupitre de Lazy; Lazy y Mari los leen emocionadas pensando en el chico popular; Will los mira desde lejos, esperanzado. Ritmo suave creciente.
+4. Will ensaya su declaración frente a un peluche (NUNCA espejo); su mamá le arregla el cuello. Música de esperanza.
+5. Tras el 'No': Will corre, llora bajo la lluvia, banca vacía; directora Rose lo alcanza. Silencio, lluvia, cuerdas tristes.
+6. Rose cuelga el teléfono y su rostro cambia; Dante llega de negro a la escuela; Will entiende. Cuerdas, golpe de silencio.
+7. Funeral bajo paraguas; Dante evita mirar a Will; Will tacha con una X su propia cara en la foto familiar. Piano apagado + cello.
+8. Pasan los años: Will adolescente comiendo solo, cuarto rentado, busca a Lazy en redes, fotos de ella. Instrumental melancólico creciente que se vuelve tenso.
+9. Entre diálogos de la comisaría: montaje 'recap' (cámaras de todos los días, ahora con el rostro de Will al descubierto).
+10. Final: Lazy visita a Will en el hospital (ventana, luz suave), Will mira el atardecer; un año después: gala, luces, aplausos, final musical glorioso. Letras finales SIN traslape.
