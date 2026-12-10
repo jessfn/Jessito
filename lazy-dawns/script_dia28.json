@@ -21,7 +21,7 @@
  {
   "id": "l3",
   "who": "N",
-  "text": "Solo se veían unos pies pequeños, como de un niño, tachados con una gran X. No se sabía quién era.",
+  "text": "Solo se veían unos pies pequeños, tachados con una gran X. No se sabía de quién eran.",
   "pad": 0.15
  },
  {
@@ -57,7 +57,7 @@
  {
   "id": "l9",
   "who": "P",
-  "text": "No sabemos de quién son esos pies, si de una niña o de un niño. Pero Dante es el camino para llegar hasta M.",
+  "text": "No sabemos de quién son esos pies. Pero Dante es el camino para llegar hasta M.",
   "pad": 0.15
  },
  {
