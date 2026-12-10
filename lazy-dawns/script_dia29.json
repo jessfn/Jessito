@@ -389,13 +389,10 @@
   }
  },
  {
-  "id": "f1",
-  "who": "N",
-  "text": "[dramatic, low] ¿Quién es M? ¿Qué es lo que no recordamos? Comenta quién crees que es, comparte este video y sígueme para el día treinta: el gran final.",
+  "id": "f0",
+  "who": "D",
+  "text": "Es momento de recordar.",
   "pad": 0.5,
-  "vs": {
-   "stability": 0.38,
-   "style": 0.4
-  }
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
  }
 ]
