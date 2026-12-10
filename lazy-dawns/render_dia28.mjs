@@ -569,6 +569,7 @@ function endCard(t) {
 }
 
 function frame(t) {
+  if (t > 67.36 && t < 67.405) t = t < 67.39 ? 67.35 : 67.4167; else if (t > 92.745 && t < 92.805) t = t < 92.775 ? 92.73 : 92.8167; // resvg panic en 2 cuadros de corte
   const cam = camAt(t); const inSlate = t >= T.slateA && t < T.slateEnd; const S = shotAt(t);
   let lzInner = ''; const needLazy = !inSlate && ['ruinW', 'lazyCU', 'stDet2', 'stSus', 'stDad', 'stLazy', 'will1', 'will2', 'will3', 'lazyPhone', 'lazyHeart0', 'lazyHeart'].includes(S.id);
   if (needLazy) lzInner = lazySvg(t, { phone: S.id === 'lazyPhone' || S.id === 'lazyHeart0', yaw: undefined });
