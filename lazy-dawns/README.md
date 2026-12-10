@@ -349,3 +349,7 @@ Cada voto ofrece 2 opciones del banco de abajo (las que no hayan ganado se recic
 - `assemble28.py` genera `render_dia28.mjs` desde `render_dia28.base.mjs` + `r28_p1..p5.mjs` (correr tras cualquier edición, luego `node --check`). `director_d28.mjs`, `chars28.mjs` (detective, papá), `gen_d28_assets.py` (SFX + música), `build_audio_dia28.py`, `resume_dia28.sh`, `prev28.sh` (hojas de contacto). Portada: `node build_cover2.mjs one d28`.
 - resvg: no usar `opacity` en rects diminutos con zoom alto (panic geom.rs); usar `fill-opacity`.
 - Pendientes conocidos: mancha gris en la mejilla de Lazy, poses rígidas de extras, foto/Dante/mujer simplificados, cuarto de hotel algo plano.
+
+## Día 29 (guion borrador) — "La azotea" (≈3:30, largo)
+- Departamento vigilado donde se queda Lazy con su familia. Dante habló fuera de cámara; la policía sabe quién es M pero NO se lo dice a Lazy. Mientras la unidad va a la dirección que dio Dante, M (traje original) suelta gas, duerme a todos y se lleva a Lazy a la azotea (amarrada al borde). Mari llegó antes, lo vio y se escondió (escenas desde su cámara/POV), llamó a la policía y lo sigue. Mari se une a Lazy abrazadas al borde; M dice que ambas son culpables; piden perdón sin recordar; M: "Ahora no. Pero lo recordarán." Motivo: no soportaba que fuera feliz como modelo; Dante se lo contó todo. Corta suspenso: cierran los ojos, entra la policía "¡Alto! ¡Manos arriba!". NO se revela que M es Will. Voces nuevas: oficial 'O' (Eric).
+- Votación: ¿quién crees que es M? Día 30: revelación (grabaciones) + sueño de pasarela al final.
