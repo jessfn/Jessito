@@ -3,7 +3,7 @@
   "id": "a1",
   "who": "N",
   "text": "Día treinta. El gran final.",
-  "pad": 1.0
+  "pad": 4.0
  },
  {
   "id": "a2",
@@ -48,7 +48,7 @@
   "id": "b1",
   "who": "D",
   "text": "Hace muchos años, en una escuela como cualquier otra, había un niño muy serio. Casi nunca hablaba. Casi nadie lo miraba.",
-  "pad": 0.5,
+  "pad": 3.0,
   "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
  },
  {
@@ -82,7 +82,7 @@
   "id": "b6",
   "who": "M",
   "text": "¡Seguro son de él, Lazy! ¡Del más popular de la escuela! ¡Le gustas!",
-  "pad": 0.2,
+  "pad": 4.5,
   "fx": "asetrate=44100*1.28,aresample=44100,atempo=0.78"
  },
  {
@@ -95,7 +95,7 @@
   "id": "b8",
   "who": "DM",
   "text": "Hijo, ¿por qué tan arreglado hoy?",
-  "pad": 0.3
+  "pad": 4.0
  },
  {
   "id": "b9",
@@ -114,7 +114,7 @@
   "id": "c1",
   "who": "E2",
   "text": "Muy bien, niños, abran su cuaderno. ¿Alguien quiere decir algo antes de empezar?",
-  "pad": 0.3
+  "pad": 6.0
  },
  {
   "id": "c2",
@@ -211,14 +211,14 @@
   "id": "d1",
   "who": "D",
   "text": "Después de ese día, todo se volvió silencio. Mi padre, el que me había adoptado, dejó de mirarme. Se encerró en su dolor. Y yo me quedé solo.",
-  "pad": 0.6,
+  "pad": 9.0,
   "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
  },
  {
   "id": "d2",
   "who": "D",
   "text": "Crecí solo. Vivía en un cuarto rentado, pequeño y oscuro. Con una sola fotografía de lo que alguna vez fue mi familia.",
-  "pad": 0.5,
+  "pad": 4.0,
   "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
  },
  {
@@ -232,7 +232,7 @@
   "id": "d4",
   "who": "D",
   "text": "Te busqué durante años. Pero habías desaparecido de mi vida. Hasta que un día supe dónde estabas.",
-  "pad": 0.5,
+  "pad": 6.0,
   "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
  },
  {
@@ -252,7 +252,7 @@
   "id": "e2a",
   "who": "N",
   "text": "Se quitó la máscara. La dejó caer. Y cayó con ella, lentamente, de rodillas sobre el suelo mojado.",
-  "pad": 1.6
+  "pad": 7.0
  },
  {
   "id": "e3",
@@ -366,7 +366,7 @@
   "id": "f1",
   "who": "N",
   "text": "Esa noche, en la comisaría, la detective nos mostró lo que faltaba.",
-  "pad": 0.4
+  "pad": 3.0
  },
  {
   "id": "f2",
@@ -462,7 +462,7 @@
   "id": "g4",
   "who": "M",
   "text": "Yo también te quise. Pero no sé si algún día voy a poder perdonarte.",
-  "pad": 0.5
+  "pad": 4.5
  },
  {
   "id": "g5",
@@ -498,7 +498,7 @@
   "id": "h4",
   "who": "N",
   "text": "Fui a visitarlo, al hospital. Lo encontré sentado, mirando por la ventana.",
-  "pad": 0.4
+  "pad": 3.0
  },
  {
   "id": "h5",
@@ -516,7 +516,7 @@
   "id": "i1",
   "who": "N",
   "text": "Pasó un año.",
-  "pad": 0.8
+  "pad": 5.0
  },
  {
   "id": "i2",
@@ -558,6 +558,6 @@
   "id": "i8",
   "who": "N",
   "text": "Gracias por acompañarme estos treinta días. Comparte este video con quien necesite creer que perdonar también es ser fuerte.",
-  "pad": 0.4
+  "pad": 58.0
  }
 ]
