@@ -79,24 +79,6 @@
   "pad": 0.3
  },
  {
-  "id": "b1",
-  "who": "M",
-  "text": "Yo había llegado antes. Y lo vi todo.",
-  "pad": 0.4
- },
- {
-  "id": "b2",
-  "who": "M",
-  "text": "Subió las escaleras cargando a Lazy. Yo me quedé quieta, escondida detrás de una columna, con el corazón a punto de salirse.",
-  "pad": 0.2
- },
- {
-  "id": "b3",
-  "who": "M",
-  "text": "Tuve miedo. Mucho miedo. Pero no iba a dejarla sola otra vez. Llamé a la policía y lo seguí.",
-  "pad": 0.2
- },
- {
   "id": "c1",
   "who": "N",
   "text": "Desperté con el viento golpeándome la cara y la lluvia empapándome. Estaba en la azotea, amarrada, con la espalda sobre el borde. Abajo, solo oscuridad.",
@@ -153,6 +135,24 @@
   "text": "Dante me lo contó todo. Él siempre supo dónde estabas. Y cuando lo supe, entendí que no podía permitir que fueras feliz, viviendo tu sueño como modelo, mientras yo seguía destruida por dentro.",
   "pad": 0.25,
   "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "b1",
+  "who": "M",
+  "text": "Yo había llegado antes. Entré al edificio justo cuando él cargaba a Lazy.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "who": "M",
+  "text": "Me escondí detrás de una columna, con la mano sobre la boca y el corazón a punto de salirse. Lo vi subir por las escaleras.",
+  "pad": 0.2
+ },
+ {
+  "id": "b3",
+  "who": "M",
+  "text": "Tuve mucho miedo. Pero no iba a dejarla sola otra vez. Llamé a la policía y lo seguí.",
+  "pad": 0.2
  },
  {
   "id": "c10",
