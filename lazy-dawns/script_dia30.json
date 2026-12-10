@@ -1,9 +1,10 @@
 [
  {
   "id": "a1",
-  "who": "N",
-  "text": "Día treinta. El gran final.",
-  "pad": 4.0
+  "who": "SIL",
+  "text": "",
+  "pad": 4.0,
+  "sil": 0.1
  },
  {
   "id": "a2",
@@ -26,7 +27,7 @@
  },
  {
   "id": "a5",
-  "who": "N",
+  "who": "L",
   "text": "¿Quién eres? Por favor, di quién eres.",
   "pad": 0.3
  },
@@ -60,7 +61,7 @@
  },
  {
   "id": "b3",
-  "who": "N",
+  "who": "L",
   "text": "Era yo. Con otra ropa, otro cabello. Pero la misma de siempre.",
   "pad": 0.3
  },
@@ -87,7 +88,7 @@
  },
  {
   "id": "b7",
-  "who": "N",
+  "who": "L",
   "text": "Yo también lo creí. Nunca pensé en nadie más.",
   "pad": 0.4
  },
@@ -132,19 +133,14 @@
  },
  {
   "id": "c4",
-  "who": "N",
-  "text": "Todos se quedaron en silencio. Mari me miraba sin entender. Nosotras pensábamos que eran de otro.",
-  "pad": 0.5
- },
- {
-  "id": "c5",
-  "who": "N",
-  "text": "Mi respuesta salió sola, sin pensarlo. No quise lastimarlo.",
-  "pad": 0.4
+  "who": "SIL",
+  "text": "",
+  "pad": 0.5,
+  "sil": 4.0
  },
  {
   "id": "c6",
-  "who": "N",
+  "who": "L",
   "text": "No.",
   "pad": 0.8
  },
@@ -237,9 +233,10 @@
  },
  {
   "id": "e1",
-  "who": "N",
-  "text": "Todo el cuerpo me temblaba. Ahora lo recordaba. Los lápices. Las notas. El salón.",
-  "pad": 0.4
+  "who": "SIL",
+  "text": "",
+  "pad": 0.4,
+  "sil": 5.0
  },
  {
   "id": "e2",
@@ -250,9 +247,10 @@
  },
  {
   "id": "e2a",
-  "who": "N",
-  "text": "Se quitó la máscara. La dejó caer. Y cayó con ella, lentamente, de rodillas sobre el suelo mojado.",
-  "pad": 7.0
+  "who": "SIL",
+  "text": "",
+  "pad": 7.0,
+  "sil": 3.0
  },
  {
   "id": "e3",
@@ -262,13 +260,13 @@
  },
  {
   "id": "e4",
-  "who": "N",
+  "who": "L",
   "text": "Will.",
   "pad": 0.9
  },
  {
   "id": "e5",
-  "who": "N",
+  "who": "L",
   "text": "Will, perdóname, por favor. Han pasado muchísimos años. Éramos niños. Yo no supe cómo reaccionar. Eras mi amigo.",
   "pad": 0.4
  },
@@ -286,7 +284,7 @@
  },
  {
   "id": "e8",
-  "who": "N",
+  "who": "L",
   "text": "No lo sabía, Will. De verdad no lo sabía. Nadie me dijo nada. Lo siento tanto.",
   "pad": 0.4
  },
@@ -297,16 +295,17 @@
   "pad": 0.5
  },
  {
+  "id": "e9b",
+  "who": "SIL",
+  "text": "",
+  "pad": 0.3,
+  "sil": 3.5
+ },
+ {
   "id": "e9a",
   "who": "X",
   "text": "¡Will, basta! Suelta ese cuchillo.",
   "pad": 0.2
- },
- {
-  "id": "e9b",
-  "who": "N",
-  "text": "Dustin había subido corriendo por las escaleras. Venía sin aliento.",
-  "pad": 0.3
  },
  {
   "id": "e9c",
@@ -358,15 +357,17 @@
  },
  {
   "id": "e12",
-  "who": "N",
-  "text": "Soltó el cuchillo. Y lloró. Lloró como el niño que fue.",
-  "pad": 0.5
+  "who": "SIL",
+  "text": "",
+  "pad": 0.5,
+  "sil": 5.0
  },
  {
   "id": "f1",
-  "who": "N",
-  "text": "Esa noche, en la comisaría, la detective nos mostró lo que faltaba.",
-  "pad": 3.0
+  "who": "SIL",
+  "text": "ESA NOCHE · LA COMISARÍA",
+  "pad": 0.5,
+  "sil": 3.0
  },
  {
   "id": "f2",
@@ -430,15 +431,17 @@
  },
  {
   "id": "f12",
-  "who": "N",
-  "text": "La grabación se cortó ahí. Y Dante desapareció.",
-  "pad": 0.5
+  "who": "SIL",
+  "text": "",
+  "pad": 0.5,
+  "sil": 2.5
  },
  {
   "id": "g0",
-  "who": "N",
-  "text": "Una semana después, Mari fue a ver a Dustin a la cárcel.",
-  "pad": 0.5
+  "who": "SIL",
+  "text": "UNA SEMANA DESPUÉS · LA CÁRCEL",
+  "pad": 0.3,
+  "sil": 3.0
  },
  {
   "id": "g1",
@@ -472,15 +475,17 @@
  },
  {
   "id": "g6",
-  "who": "N",
-  "text": "Mari salió llorando. Y no volteó a verlo.",
-  "pad": 0.6
+  "who": "SIL",
+  "text": "",
+  "pad": 0.6,
+  "sil": 3.5
  },
  {
   "id": "h1",
-  "who": "N",
-  "text": "Tres meses después. El juicio.",
-  "pad": 0.6
+  "who": "SIL",
+  "text": "TRES MESES DESPUÉS · EL JUICIO",
+  "pad": 0.3,
+  "sil": 3.0
  },
  {
   "id": "h2",
@@ -496,15 +501,16 @@
  },
  {
   "id": "h4",
-  "who": "N",
-  "text": "Fui a visitarlo, al hospital. Lo encontré sentado, mirando por la ventana.",
-  "pad": 3.0
+  "who": "SIL",
+  "text": "EL HOSPITAL",
+  "pad": 0.3,
+  "sil": 3.5
  },
  {
   "id": "h5",
-  "who": "N",
+  "who": "L",
   "text": "Will, no sabía lo que hice. Éramos niños. Perdóname. Lamento mucho que hayas perdido a tu familia. Si tú quieres, de ahora en adelante yo puedo ser tu familia.",
-  "pad": 0.5
+  "pad": 3.0
  },
  {
   "id": "h6",
@@ -514,21 +520,24 @@
  },
  {
   "id": "i1",
-  "who": "N",
-  "text": "Pasó un año.",
-  "pad": 5.0
+  "who": "SIL",
+  "text": "UN AÑO DESPUÉS",
+  "pad": 1.5,
+  "sil": 3.0
  },
  {
   "id": "i2",
-  "who": "N",
-  "text": "Mi historia se volvió conocida. Lo que viví, lo que perdoné. La gente la compartía en todas las redes y muchos me escribían para darme ánimo.",
-  "pad": 0.4
+  "who": "SIL",
+  "text": "",
+  "pad": 0.3,
+  "sil": 5.0
  },
  {
   "id": "i3",
-  "who": "N",
-  "text": "Ya estaba en paz con mis papás. Mari estaba conmigo, como siempre. Y un día llegó un correo.",
-  "pad": 0.5
+  "who": "SIL",
+  "text": "",
+  "pad": 0.3,
+  "sil": 5.0
  },
  {
   "id": "i4",
@@ -544,15 +553,36 @@
  },
  {
   "id": "i6",
-  "who": "N",
-  "text": "Lloré. Mari me abrazó. Por fin mi sueño se iba a cumplir.",
-  "pad": 0.5
+  "who": "SIL",
+  "text": "",
+  "pad": 0.5,
+  "say": [
+   "M",
+   "¡Lazy, lo lograste! ¡Te invitaron a la gala! ¡Tu sueño se va a cumplir!"
+  ],
+  "sil": 4.2
+ },
+ {
+  "id": "i6b",
+  "who": "SIL",
+  "text": "",
+  "pad": 0.4,
+  "say": [
+   "A",
+   "Estamos muy orgullosos de ti, hija. Ve y brilla."
+  ],
+  "sil": 3.0
  },
  {
   "id": "i7",
-  "who": "N",
-  "text": "Subí a la pasarela. Las luces. Los aplausos. Y supe que había valido la pena cada paso.",
-  "pad": 0.5
+  "who": "SIL",
+  "text": "",
+  "pad": 0.4,
+  "say": [
+   "M",
+   "¡Anda, es tu momento! ¡Aquí estamos contigo!"
+  ],
+  "sil": 3.0
  },
  {
   "id": "i8",

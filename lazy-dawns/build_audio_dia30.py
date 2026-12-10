@@ -29,7 +29,7 @@ add('swell_up', GALA0 - 3.8, 0.8, 4.0); add('drop_hit', GALA0, 1.0, 3.0); add('c
 add('rewind_vhs', VEND, 1.0, 4.0); add('hit_boom', CARD, 0.9, 3.0)
 for dt in (0.2, 1.0, 2.2, 3.2): add('pop20', CARD + dt, 0.7)
 add('sig_loss', D - 0.7, 0.9, 1.0)
-ev = [e for e in ev if os.path.exists(S + e[0] + '.mp3')]
+ev = [e for e in ev if os.path.exists(S + e[0] + '.mp3') and os.path.getsize(S + e[0] + '.mp3') > 3000]
 inp = ['-i', 'audio_dia30/voces.wav']; fc = []; mlabs = []
 for k, (f, st, du, fi, fo, v, ss) in enumerate(MUS):
     if not os.path.exists(M + f + '.mp3'): print('FALTA musica', f); continue
