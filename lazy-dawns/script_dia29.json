@@ -2,244 +2,400 @@
  {
   "id": "i1",
   "who": "D",
-  "text": "Esta noche termina todo. Y nadie va a detenerme.",
+  "text": "[whispers] Esta noche termina todo. [low, menacing] Y nadie va a detenerme.",
   "pad": 0.6,
-  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80",
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "a1",
   "who": "N",
-  "text": "Día veintinueve. Ya no dormíamos en casa. La policía nos había movido a un edificio vigilado, con guardias en cada piso.",
-  "pad": 3.2
+  "text": "[tense] Día veintinueve. Ya no dormíamos en casa. La policía nos había movido a un edificio vigilado, con guardias en cada piso.",
+  "pad": 3.93,
+  "vs": {
+   "stability": 0.38,
+   "style": 0.4
+  }
  },
  {
   "id": "a2",
   "who": "N",
-  "text": "Aquella noche, la detective llegó con prisa. Dante había hablado.",
-  "pad": 0.2
+  "text": "[tense, hushed] Aquella noche, la detective llegó con prisa. Dante había hablado.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.38,
+   "style": 0.4
+  }
  },
  {
   "id": "a3",
   "who": "P",
-  "text": "Lazy, Dante nos dio un nombre. Y una dirección donde M se escondería.",
-  "pad": 0.2
+  "text": "[urgent, serious] Lazy, Dante nos dio un nombre. Y una dirección donde M se escondería.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "a4",
   "who": "N",
-  "text": "¿Quién es? Dímelo, por favor.",
-  "pad": 0.2
+  "text": "[pleading, anxious] ¿Quién es? Dímelo, por favor.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.38,
+   "style": 0.4
+  }
  },
  {
   "id": "a5",
   "who": "P",
-  "text": "No puedo, Lazy. Todavía no. Si lo sabes, podrías ponerte en peligro. Tienes que confiar en nosotros.",
-  "pad": 0.2
+  "text": "[gently, firm] No puedo, Lazy. Todavía no. Si lo sabes, podrías ponerte en peligro. Tienes que confiar en nosotros.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "a6",
   "who": "O",
-  "text": "Detective, la unidad está lista. Salimos ahora mismo.",
-  "pad": 0.2
+  "text": "[urgent] Detective, la unidad está lista. Salimos ahora mismo.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "a7",
   "who": "P",
-  "text": "Quédense aquí. No abran la puerta a nadie. Volveremos antes del amanecer.",
-  "pad": 0.2
+  "text": "[serious, firm] Quédense aquí. No abran la puerta a nadie. Volveremos antes del amanecer.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "a8",
   "who": "N",
-  "text": "Se fueron casi todos. En el pasillo solo quedó un guardia. Mi mamá y mi papá se durmieron en el sofá, agotados. Yo no podía dormir.",
-  "pad": 0.2
+  "text": "[softly, tired] Se fueron casi todos. En el pasillo solo quedó un guardia. Mi mamá y mi papá se durmieron en el sofá, agotados. Yo no podía dormir.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.38,
+   "style": 0.4
+  }
  },
  {
   "id": "a9",
   "who": "N",
-  "text": "Entonces escuché un siseo. Muy suave. Como el aire escapando de una tubería.",
-  "pad": 0.3
+  "text": "[whispers, nervous] Entonces escuché un siseo. Muy suave. Como el aire escapando de una tubería.",
+  "pad": 0.3,
+  "vs": {
+   "stability": 0.38,
+   "style": 0.4
+  }
  },
  {
   "id": "a10",
   "who": "N",
-  "text": "Un olor dulce y extraño llenó el departamento. Mis ojos se cerraban solos.",
-  "pad": 0.2
+  "text": "[weak, drowsy] Un olor dulce y extraño llenó el departamento. Mis ojos se cerraban solos.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.38,
+   "style": 0.4
+  }
  },
  {
   "id": "a11",
   "who": "S",
-  "text": "Lazy... algo no está bien...",
-  "pad": 0.2
+  "text": "[faint, scared] Lazy... algo no está bien...",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "a12",
   "who": "N",
-  "text": "Intenté levantarme. Mis piernas no respondieron. Lo último que vi fue una sombra que entraba por la puerta.",
-  "pad": 0.3
+  "text": "[whispers, fading, trembling] Intenté levantarme. Mis piernas no respondieron. Lo último que vi fue una sombra que entraba por la puerta.",
+  "pad": 0.3,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "c1",
   "who": "N",
-  "text": "Desperté con el viento golpeándome la cara y la lluvia empapándome. Estaba en la azotea, amarrada, con la espalda sobre el borde. Abajo, solo oscuridad.",
-  "pad": 0.4
+  "text": "[gasping, scared] Desperté con el viento golpeándome la cara y la lluvia empapándome. Estaba en la azotea, amarrada, con la espalda sobre el borde. Abajo, solo oscuridad.",
+  "pad": 0.4,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "c2",
   "who": "N",
-  "text": "¿Quién eres? ¿Por qué haces esto?",
-  "pad": 0.2
+  "text": "[trembling, scared] ¿Quién eres? ¿Por qué haces esto?",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "c3",
   "who": "D",
-  "text": "¿De verdad no lo recuerdas? Todo lo que hiciste. Todo lo que ocasionó que mi vida entera se destruyera.",
+  "text": "[low, trembling with anger] ¿De verdad no lo recuerdas? Todo lo que hiciste. Todo lo que ocasionó que mi vida entera se destruyera.",
   "pad": 0.25,
-  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80",
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "c4",
   "who": "N",
-  "text": "No sé de qué hablas. Yo no te hice nada.",
-  "pad": 0.2
+  "text": "[crying softly] No sé de qué hablas. Yo no te hice nada.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "c5",
   "who": "D",
-  "text": "Claro que no lo sabes. Tú nunca lo supiste. Para ti no fue nada. Para mí lo fue todo.",
+  "text": "[bitter, cold] Claro que no lo sabes. Tú nunca lo supiste. Para ti no fue nada. Para mí lo fue todo.",
   "pad": 0.3,
-  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80",
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "c6",
   "who": "N",
-  "text": "¿Qué fue lo que pasó? Dime, por favor. ¿Dónde fue?",
-  "pad": 0.2
+  "text": "[desperate, pleading] ¿Qué fue lo que pasó? Dime, por favor. ¿Dónde fue?",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.38,
+   "style": 0.4
+  }
  },
  {
   "id": "c7",
   "who": "D",
-  "text": "¿Sabes cuántas noches pasé llorando por tu culpa? ¿Cuántas veces me hundí mientras tú sonreías frente a una cámara?",
+  "text": "[voice breaking, angry] ¿Sabes cuántas noches pasé llorando por tu culpa? ¿Cuántas veces me hundí mientras tú sonreías frente a una cámara?",
   "pad": 0.25,
-  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80",
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "c8",
   "who": "N",
-  "text": "No entiendo. Te juro que no entiendo. Dime la verdad.",
-  "pad": 0.2
+  "text": "[sobbing] No entiendo. Te juro que no entiendo. Dime la verdad.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "c9",
   "who": "D",
-  "text": "Dante me lo contó todo. Él siempre supo dónde estabas. Y cuando lo supe, entendí que no podía permitir que fueras feliz, viviendo tu sueño como modelo, mientras yo seguía destruida por dentro.",
+  "text": "[cold, shaking] Dante me lo contó todo. Él siempre supo dónde estabas. Y cuando lo supe, entendí que no podía permitir que fueras feliz, viviendo tu sueño como modelo, mientras mi vida se hacía pedazos por dentro.",
   "pad": 0.25,
-  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80",
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "b1",
   "who": "M",
-  "text": "Yo había llegado antes. Entré al edificio justo cuando él cargaba a Lazy.",
-  "pad": 0.4
+  "text": "[whispers, shaky] Yo había llegado antes. Entré al edificio justo cuando él cargaba a Lazy.",
+  "pad": 0.4,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "b2",
   "who": "M",
-  "text": "Me escondí detrás de una columna, con la mano sobre la boca y el corazón a punto de salirse. Lo vi subir por las escaleras.",
-  "pad": 0.2
+  "text": "[whispers, terrified] Me escondí detrás de una columna, con la mano sobre la boca y el corazón a punto de salirse. Lo vi subir por las escaleras.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "b3",
   "who": "M",
-  "text": "Tuve mucho miedo. Pero no iba a dejarla sola otra vez. Llamé a la policía y lo seguí.",
-  "pad": 0.2
+  "text": "[determined, whispering] Tuve mucho miedo. Pero no iba a dejarla sola otra vez. Llamé a la policía y lo seguí.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "c10",
   "who": "N",
-  "text": "La lluvia caía cada vez más fuerte. La cuerda crujía bajo el viento. Sentí que cada segundo era el último.",
-  "pad": 0.3
+  "text": "[fearful, shaky breath] La lluvia caía cada vez más fuerte. La cuerda crujía bajo el viento. Sentí que cada segundo era el último.",
+  "pad": 0.3,
+  "vs": {
+   "stability": 0.38,
+   "style": 0.4
+  }
  },
  {
   "id": "c11",
   "who": "D",
-  "text": "Mírate. Tan tranquila. Tan perfecta. Pues ahora vas a sentir lo que yo sentí.",
+  "text": "[menacing, low] Mírate. Tan tranquila. Tan perfecta. Pues ahora vas a sentir lo que yo sentí.",
   "pad": 0.25,
-  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80",
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "d1",
   "who": "M",
-  "text": "¡Suéltala! ¡Déjala ir!",
-  "pad": 0.2
+  "text": "[shouting, desperate] ¡Suéltala! ¡Déjala ir!",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "d2",
   "who": "M",
-  "text": "La policía ya viene en camino. Se acabó.",
-  "pad": 0.2
+  "text": "[firm, trembling] La policía ya viene en camino. Se acabó.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "d3",
   "who": "D",
-  "text": "Entonces tenemos poco tiempo. Ven aquí, Mari. Junto a ella. O corto la cuerda ahora mismo.",
+  "text": "[menacing, low] Entonces tenemos poco tiempo. Ven aquí, Mari. Junto a ella. O corto la cuerda ahora mismo.",
   "pad": 0.25,
-  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80",
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "d4",
   "who": "N",
-  "text": "Mari se acercó, temblando, y me abrazó con todas sus fuerzas. Las dos quedamos juntas, al borde del vacío.",
-  "pad": 0.3
+  "text": "[crying, trembling] Mari se acercó, temblando, y me abrazó con todas sus fuerzas. Las dos quedamos juntas, al borde del vacío.",
+  "pad": 0.3,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "d5",
   "who": "D",
-  "text": "Con una sola cuerda, las dos caen. Tú también eres culpable de todo, Mari. Tú también estabas ahí.",
+  "text": "[furious, shaking] Con una sola cuerda, las dos caen. Tú también eres culpable de todo, Mari. Tú también estabas ahí.",
   "pad": 0.25,
-  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80",
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "d6",
   "who": "M",
-  "text": "Perdónanos... no sabemos qué hicimos. Éramos niñas. Perdónanos, por favor.",
-  "pad": 0.3
+  "text": "[sobbing, pleading] Perdónanos... no sabemos qué hicimos. Éramos niñas. Perdónanos, por favor.",
+  "pad": 0.3,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "d7",
   "who": "N",
-  "text": "Perdónanos. Te lo pedimos las dos. No recordamos, pero lo sentimos de verdad.",
-  "pad": 0.25
+  "text": "[sobbing, broken voice] Perdónanos. Te lo pedimos las dos. No recordamos, pero lo sentimos de verdad.",
+  "pad": 0.25,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "e1",
   "who": "D",
-  "text": "Ahora no. Pero lo recordarán.",
+  "text": "[crying, broken whisper] Ahora no. Pero lo recordarán.",
   "pad": 0.4,
-  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80",
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "e3",
   "who": "N",
-  "text": "Vi cómo levantaba el cuchillo hacia la cuerda. Mari y yo cerramos los ojos.",
-  "pad": 0.35
+  "text": "[whispers, trembling] Vi cómo levantaba el cuchillo hacia la cuerda. Mari y yo cerramos los ojos.",
+  "pad": 0.35,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "e4",
   "who": "N",
-  "text": "Y entonces, un estruendo.",
-  "pad": 0.6
+  "text": "[whispers] Y entonces, un estruendo.",
+  "pad": 0.6,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "e5",
   "who": "O",
-  "text": "¡Alto! ¡Policía! ¡Manos arriba!",
-  "pad": 0.1
+  "text": "[shouting loudly] ¡Alto! ¡Policía! ¡Manos arriba!",
+  "pad": 0.1,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.6
+  }
  },
  {
   "id": "f1",
   "who": "N",
-  "text": "¿Quién es M? ¿Qué es lo que no recordamos? Comenta quién crees que es, comparte este video y sígueme para el día treinta: el gran final.",
-  "pad": 0.5
+  "text": "[dramatic, low] ¿Quién es M? ¿Qué es lo que no recordamos? Comenta quién crees que es, comparte este video y sígueme para el día treinta: el gran final.",
+  "pad": 0.5,
+  "vs": {
+   "stability": 0.38,
+   "style": 0.4
+  }
  }
 ]
