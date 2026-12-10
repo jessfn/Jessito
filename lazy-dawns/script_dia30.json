@@ -249,6 +249,12 @@
   "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
  },
  {
+  "id": "e2a",
+  "who": "N",
+  "text": "Se quitó la máscara. La dejó caer. Y cayó con ella, lentamente, de rodillas sobre el suelo mojado.",
+  "pad": 1.6
+ },
+ {
   "id": "e3",
   "who": "Y",
   "text": "Mi nombre no empieza con M. Es una W. Al revés, nadie la reconoce. W. De Will.",

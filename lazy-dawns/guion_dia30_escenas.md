@@ -10,3 +10,4 @@
 9. Entre diálogos de la comisaría: montaje 'recap' (cámaras de todos los días, ahora con el rostro de Will al descubierto).
 10. Final: Lazy visita a Will en el hospital (ventana, luz suave), Will mira el atardecer; un año después: gala, luces, aplausos, final musical glorioso. Letras finales SIN traslape.
 11. Azotea: Dustin sube corriendo las escaleras, sin aliento (Dustin y Will de niños amigos en un recuerdo corto sin voz). Escena de cárcel: vidrio, teléfono, Mari y Dustin; breve recuerdo mudo de Dustin y Will jugando de niños. Música triste.
+12. REVELACIÓN (cámara lenta, SIN VOZ): Will suelta la máscara/capucha; la máscara cae girando a cámara lenta sobre el suelo mojado (gotas, relámpago); su cara por primera vez, ojos llenos de lágrimas; sus rodillas ceden y cae lentamente al suelo. Silencio total + latido; después entra el diálogo. TODO el diálogo de revelación (W de Will, perdones, llegada de Dustin, arresto) ocurre DESPUÉS de esta escena.
