@@ -9,3 +9,4 @@
 8. Pasan los años: Will adolescente comiendo solo, cuarto rentado, busca a Lazy en redes, fotos de ella. Instrumental melancólico creciente que se vuelve tenso.
 9. Entre diálogos de la comisaría: montaje 'recap' (cámaras de todos los días, ahora con el rostro de Will al descubierto).
 10. Final: Lazy visita a Will en el hospital (ventana, luz suave), Will mira el atardecer; un año después: gala, luces, aplausos, final musical glorioso. Letras finales SIN traslape.
+11. Azotea: Dustin sube corriendo las escaleras, sin aliento (Dustin y Will de niños amigos en un recuerdo corto sin voz). Escena de cárcel: vidrio, teléfono, Mari y Dustin; breve recuerdo mudo de Dustin y Will jugando de niños. Música triste.

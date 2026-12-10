@@ -291,9 +291,57 @@
   "pad": 0.5
  },
  {
+  "id": "e9a",
+  "who": "X",
+  "text": "¡Will, basta! Suelta ese cuchillo.",
+  "pad": 0.2
+ },
+ {
+  "id": "e9b",
+  "who": "N",
+  "text": "Dustin había subido corriendo por las escaleras. Venía sin aliento.",
+  "pad": 0.3
+ },
+ {
+  "id": "e9c",
+  "who": "X",
+  "text": "Yo te ayudé, Will. Pero no quería esta forma. Jamás pensé que llegarías hasta aquí.",
+  "pad": 0.3
+ },
+ {
+  "id": "e9d",
+  "who": "Y",
+  "text": "Tú me prometiste que estarías de mi lado.",
+  "pad": 0.4
+ },
+ {
+  "id": "e9e",
+  "who": "X",
+  "text": "Y lo estuve, mientras creí que solo querías asustarlas. Pero me enamoré de Mari. No voy a dejar que le hagas daño.",
+  "pad": 0.4
+ },
+ {
+  "id": "e9f",
+  "who": "M",
+  "text": "Dustin... ¿tú lo sabías? ¿Todo este tiempo lo sabías?",
+  "pad": 0.4
+ },
+ {
+  "id": "e9g",
+  "who": "X",
+  "text": "Perdóname, Mari. Perdóname. Lo siento mucho.",
+  "pad": 0.4
+ },
+ {
+  "id": "e9h",
+  "who": "Y",
+  "text": "Tú también me das la espalda. Como todos.",
+  "pad": 0.5
+ },
+ {
   "id": "e10",
   "who": "P",
-  "text": "Will, suelta el cuchillo. Todo terminó. Hoy no vas a perder a nadie más.",
+  "text": "Will, suelta el cuchillo. Dustin, usted también queda detenido. Todo terminó.",
   "pad": 0.4
  },
  {
@@ -381,22 +429,46 @@
   "pad": 0.5
  },
  {
+  "id": "g0",
+  "who": "N",
+  "text": "Una semana después, Mari fue a ver a Dustin a la cárcel.",
+  "pad": 0.5
+ },
+ {
   "id": "g1",
   "who": "X",
-  "text": "Me arrepiento de haberlo ayudado. Éramos amigos desde niños. Yo creí que era un juego. Jamás quise que les pasara algo.",
+  "text": "Mari, gracias por venir. Jamás quise lastimarte. Pensé que era un juego. Que nadie saldría herido.",
   "pad": 0.4
  },
  {
   "id": "g2",
   "who": "M",
-  "text": "No puedo creer que lo hicieras. Confié en ti. No te perdono.",
+  "text": "Me mentiste, Dustin. Dejaste que nos lastimaran, y yo confié en ti.",
   "pad": 0.4
  },
  {
   "id": "g3",
-  "who": "N",
-  "text": "Se llevaron a Dustin a la cárcel, por un tiempo. Y Mari lloró en silencio.",
+  "who": "X",
+  "text": "Lo sé. Estoy arrepentido. Te quiero.",
+  "pad": 0.4
+ },
+ {
+  "id": "g4",
+  "who": "M",
+  "text": "Yo también te quise. Pero no sé si algún día voy a poder perdonarte.",
   "pad": 0.5
+ },
+ {
+  "id": "g5",
+  "who": "X",
+  "text": "Esperaré. Todo el tiempo que haga falta.",
+  "pad": 0.5
+ },
+ {
+  "id": "g6",
+  "who": "N",
+  "text": "Mari salió llorando. Y no volteó a verlo.",
+  "pad": 0.6
  },
  {
   "id": "h1",
