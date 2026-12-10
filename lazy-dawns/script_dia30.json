@@ -553,36 +553,21 @@
  },
  {
   "id": "i6",
-  "who": "SIL",
-  "text": "",
-  "pad": 0.5,
-  "say": [
-   "M",
-   "¡Lazy, lo lograste! ¡Te invitaron a la gala! ¡Tu sueño se va a cumplir!"
-  ],
-  "sil": 4.2
+  "who": "M",
+  "text": "¡Lazy, lo lograste! ¡Te invitaron a la gala! ¡Tu sueño se va a cumplir!",
+  "pad": 0.5
  },
  {
   "id": "i6b",
-  "who": "SIL",
-  "text": "",
-  "pad": 0.4,
-  "say": [
-   "A",
-   "Estamos muy orgullosos de ti, hija. Ve y brilla."
-  ],
-  "sil": 3.0
+  "who": "A",
+  "text": "Estamos muy orgullosos de ti, hija. Ve y brilla.",
+  "pad": 0.4
  },
  {
   "id": "i7",
-  "who": "SIL",
-  "text": "",
-  "pad": 0.4,
-  "say": [
-   "M",
-   "¡Anda, es tu momento! ¡Aquí estamos contigo!"
-  ],
-  "sil": 3.0
+  "who": "M",
+  "text": "¡Anda, es tu momento! ¡Aquí estamos contigo!",
+  "pad": 0.4
  },
  {
   "id": "i8",
