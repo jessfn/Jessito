@@ -135,4 +135,16 @@ for (const [i, [city, desc, sky, bg, skc, fn]] of LOOKS.entries()) {
     const svgS = skinLight(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1500" viewBox="0 0 1024 1500">${defs('e3d')}${ALLDEFS}<g transform="translate(0,${GY - bt})">${rc(P)}</g></svg>`);
     writeFileSync(`build/dia30/spr/lz_${vn}.png`, new Resvg(svgS, { fitTo: { mode: 'width', value: 700 }, ...ropt }).render().asPng()); }
   RESET(); }
+
+const HK0 = (b) => ({ back: '', front: '' });
+{ FINAL(); FIT.on = true; FIT.kind = 'dressA'; FIT.pal = ['#fdeaf1', '#f3bfd2', '#d58aa8']; SHOE.on = true; SHOE.kind = 'pump'; SHOE.pal = ['#ffffff', '#f4dde6', '#d9a8bb'];
+  const bt = SK.ankleL[1] + 118, GY = 1440;
+  const V = { tender: (Q) => { Q.head.rot = 0.05; Q.mouth.smile = 0.45; Q.eyes.wide = 0.1; Q.brows.Lraise = 0.4; Q.brows.Rraise = 0.4; Q.eyes.lookX = 0.5; },
+    tear: (Q) => { Q.head.rot = 0.1; Q.eyes.squint = 0.35; Q.mouth.smile = 0.1; Q.brows.Lraise = 0.7; Q.brows.Rraise = 0.7; Q.brows.Lfrown = 0.25; Q.brows.Rfrown = 0.25; Q.eyes.lookX = 0.6; },
+    hope: (Q) => { Q.head.rot = -0.04; Q.mouth.smile = 0.8; Q.eyes.squint = 0.25; Q.eyes.lookX = 0.5; } };
+  for (const [vn, vf] of Object.entries(V)) { const P = dp(); P.noseStyle = 'D'; P.noseK = 1.35; P.hairOv = { ...HM['MILÁN'][0] }; P.hair.t = 1; P.skirt.t = 1; P.mouth.open = 0; vf(P);
+    const hk = HK0(bt);
+    const svgS = skinLight(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1500" viewBox="0 0 1024 1500">${defs('e3d')}${ALLDEFS}<g transform="translate(0,${GY - bt})">${HK0(bt).back}${rc(P)}${HK0(bt).front}</g></svg>`);
+    writeFileSync(`build/dia30/spr/vis_${vn}.png`, new Resvg(svgS, { fitTo: { mode: 'width', value: 700 }, ...ropt }).render().asPng()); }
+  RESET(); }
 console.log("ok");
