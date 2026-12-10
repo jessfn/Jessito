@@ -107,4 +107,16 @@ _[CAMBIO: la máscara y la capucha caen en cámara lenta, su rostro aparece, Wil
 **ORGANIZADORA (correo):** Te invitamos a nuestra gran gala, no solo por tu belleza, sino porque eres una persona que luchó, que cayó, y aun así perdonó. Queremos que desfiles como la mejor modelo de la noche.
 **LAZY (voz de la narradora):** Lloré. Mari me abrazó. Por fin mi sueño se iba a cumplir.
 **LAZY (voz de la narradora):** Subí a la pasarela. Las luces. Los aplausos. Y supe que había valido la pena cada paso.
+
+## Escena 10 · EL MONTAJE FINAL (sin voz, instrumental electro pulsante)
+*Después de "Subí a la pasarela…" y antes del agradecimiento final.*
+
+- Música: electro pulsante, bajo sintético con latido de 4 tiempos que acelera, arpegios brillantes, drops con cortes al ritmo; sin una sola palabra.
+- Cortes rápidos al beat, con transiciones de luz, destellos y flashes de cámaras. Lazy con **vestuarios distintos** en cada plano.
+- Flashbacks fugaces de la serie (cada uno de 1 a 2 segundos, con filtro cálido): su primer día en la escuela del Día 1, la peluquería, la clínica, el vestido rojo, el bosque, el vestido negro y dorado, y Will niño de espaldas con la flor.
+- Pasarelas en distintos lugares del mundo (cartel de ciudad y luces propias de cada una): París (Torre Eiffel al fondo), Nueva York (taxis y rascacielos), Tokio (neón y lluvia), Dubái (rascacielos dorados), Río de Janeiro (Cristo Redentor al atardecer), Milán (galería clásica), Londres (puente y niebla), Hollywood (alfombra roja y reflectores).
+- Cambios de look rápidos: gala dorada, vestido de plata cromada, abrigo de invierno en la nieve, traje rojo, vestido de gala negro, look de playa, alta costura blanca.
+- Mari y la familia aplaudiendo entre los cortes; destellos de cámaras; portada de revista con Lazy.
+- Último plano: Lazy en la punta de la pasarela, mira a cámara, sonríe; la música baja a una nota larga y entra la voz con el agradecimiento final.
+
 **LAZY (voz de la narradora):** Gracias por acompañarme estos treinta días. Comparte este video con quien necesite creer que perdonar también es ser fuerte.
