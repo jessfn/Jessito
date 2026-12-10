@@ -1,7 +1,7 @@
 // ================= DIA 29 — "LA AZOTEA" =================
 import { MSK as MSK29, ik2 as mik2 } from './rig2d/m_character.mjs'; 
 SPEAK.O = { col: '#9affc0', name: 'OFICIAL' };
-const DEFS29 = `<defs>
+const DEFS29 = `<radialGradient id="doorLight" cx="0.5" cy="0" r="1.1"><stop offset="0" stop-color="#ffe3a0" stop-opacity="0.85"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient><defs>
 <filter id="mdk29"><feColorMatrix values="0.2 0 0 0 0  0 0.2 0 0 0  0 0 0.3 0 0  0 0 0 1 0"/></filter>
 <filter id="sep29"><feColorMatrix values="0.50 0.62 0.15 0 0.02  0.40 0.52 0.12 0 0.0  0.28 0.36 0.10 0 0  0 0 0 1 0"/></filter>
 <linearGradient id="skyR29" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04050c"/><stop offset="0.55" stop-color="#0e1730"/><stop offset="0.85" stop-color="#1d2a4a"/><stop offset="1" stop-color="#2a2a44"/></linearGradient>
@@ -82,6 +82,9 @@ const LZX = 330, MX = 800, MG = 1710, MSCL = 0.62;
 const ropeSag = (x1, y1, x2, y2, t, tens = 1) => { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + 30 * (1 - 0.7 * tens) + Math.sin(t * 18) * 2 * tens; return `M${f(x1)},${f(y1)} Q${f(mx)},${f(my)} ${f(x2)},${f(y2)}`; };
 const ropeSvg = (d, w = 15) => `<path d="${d}" stroke="#1d130a" stroke-width="${w + 7}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#b08a50" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#5a4020" stroke-width="${w}" fill="none" stroke-dasharray="4 10"/>`;
 const roofFg = (t, ta) => `${wetFloor(ta)}<rect x="-20" y="1648" width="${W + 40}" height="22" fill="url(#ledgeG)"/><path d="M-20,1648 H${W + 20}" stroke="#aab6d0" stroke-width="4" opacity="0.5"/><g><rect x="842" y="1100" width="26" height="560" fill="#2a303e" stroke="#05060a" stroke-width="6"/><rect x="820" y="1640" width="70" height="30" fill="#1a1e2a" stroke="#05060a" stroke-width="5"/><circle cx="855" cy="1130" r="22" fill="#3a4152" stroke="#05060a" stroke-width="5"/></g>`;
+// Mari = misma altura que Lazy (medida: extra() a s2 llega 1229px de alto vs 930 de Lazy; MKR la iguala y apoya los pies en 'ground')
+const MKR = 0.757;
+const mariAt = (drawer, x, props, flip = 1, ground = LY) => `${shadowE(x, ground, 300 * LS)}<g transform="translate(${f(x)},${f(ground - 306 * MKR - 790 * s2 * MKR)}) scale(${f4(flip * s2 * MKR)},${f4(s2 * MKR)})">${drawer({ t: props.t, part: 'body', hands: 'none', blink: blinkOf(props.t, props.seed ?? 0.5), ...props })}</g>`;
 const mariPos = (t) => { if (t < T.d1A - 0.2) return null; const u = clamp((t - T.d1A) / (T.d4A - T.d1A + 1.2)); return { x: lerp(1010, 452, ease(u)), run: u < 1 }; };
 function roofWorld(t, ta, o = {}) { const mp = mariPos(t); const hug = t >= T.d4A + 1.2; const rope = ropeSag(LZX + 40, 1090, 848, 1130, ta, 1); const knifeUp = t >= T.e3A - 0.5;
   const ropeY = (x) => lerp(1090, 1130, (x - (LZX + 40)) / (848 - LZX - 40)) + 18;
@@ -93,7 +96,7 @@ function roofWorld(t, ta, o = {}) { const mp = mariPos(t); const hug = t >= T.d4
   const talkM = MOUTHW('M', t);
   let mari = '';
   if (mp) { const arms = hug ? { armL: { x: -70, y: 300 }, armR: { x: -150, y: 330 } } : { armL: { x: -120, y: 440 }, armR: { x: 120, y: 440 } };
-    mari = `<g transform="rotate(${hug ? -4 : 0} ${f(mp.x)} ${LY})">${extra(drawMariFront, mp.x, { t: ta, mood: hug ? 'cry' : (t < T.d3A ? 'scream' : 'worry'), mouthOpen: talkM, ...arms, ph: mp.run ? ta * 9 : 0, amp: mp.run ? 0.5 : 0, look: 0, bob: mp.run ? -10 * Math.abs(Math.sin(ta * 9)) : undefined }, s2, 1)}</g>`; }
+    mari = `<g transform="rotate(${hug ? -4 : 0} ${f(mp.x)} ${LY})">${mariAt(drawMariFront, mp.x, { t: ta, mood: hug ? 'cry' : (t < T.d3A ? 'scream' : 'worry'), mouthOpen: talkM, ...arms, ph: mp.run ? ta * 9 : 0, amp: mp.run ? 0.5 : 0, look: 0, bob: mp.run ? -10 * Math.abs(Math.sin(ta * 9)) : undefined }, 1, LY)}</g>`; }
   const mFace = t < T.d1A ? -0.4 : 0;
   const mx = o.mx ?? MX; const fig = mFig(mx, MG, MSCL, ta, { yaw: -0.2, armR: knifeUp ? mHand : null, knife: knifeUp ? { ang: 8 } : null, glow: 1 + 0.35 * Math.sin(ta * 5), sway: 4 * Math.sin(ta * 2), clip: t >= T.e1A && t < T.e3A ? 'defeat' : 'idle', ct: t >= T.e1A && t < T.e3A ? clamp((t - T.e1A) / (T.e3A - T.e1A)) * 0.5 : ta, down: t >= T.e1A && t < T.e3A ? 8 : 0 });
   const hugOver = hug ? `<g transform="translate(${f((LZX + 452) / 2)},0)"></g>` : '';
@@ -106,14 +109,22 @@ const edgeDown = (t, u) => { let o = `<rect width="${W}" height="${H}" fill="#04
   return `<g transform="translate(540,960) scale(${f4(zz)}) translate(-540,-960)">${o}</g>`; };
 
 // ---------- RECUERDO de Mari (camara de seguridad, sepia) ----------
-const memDoor = (t, u) => { let o = `<rect width="${W}" height="${H}" fill="#0d1018"/><rect x="60" y="260" width="960" height="1500" fill="#1a2030"/>${Array.from({ length: 10 }, (_, i) => `<rect x="${100 + (i % 5) * 180}" y="${340 + Math.floor(i / 5) * 160}" width="110" height="100" fill="#ffd48a" opacity="0.5"/>`).join('')}<rect x="300" y="900" width="480" height="800" fill="#05070c" stroke="#2a3040" stroke-width="12"/><rect x="316" y="916" width="448" height="780" fill="#e8d4a0" opacity="0.5"/><path d="M540,916 V1696" stroke="#2a3040" stroke-width="10"/><rect y="1700" width="${W}" height="220" fill="#07080d"/>${rainLayer(t, 120, 0.4, 70, 0.2, 61, 2.2)}`;
-  const x = lerp(-150, 540, ease(u)); o += `<g transform="translate(${f(x)},1690) scale(0.9)">${drawMariRun(t, { speed: 3.2, fear: 1, lean: 12 })}</g>`; return o; };
+const memDoor = (t, u) => { const op = ease(clamp((u - 0.12) / 0.38)), th = op * 1.25, cs = Math.cos(th), sn = Math.sin(th);
+  const DX0 = 330, DX1 = 790, DT = 760, DB = 1700, hinge = DX1, wid = DX1 - DX0;
+  let o = `<rect width="${W}" height="${H}" fill="#0b0e16"/><rect x="40" y="300" width="1000" height="1420" fill="#161c2a"/>${Array.from({ length: 6 }, (_, i) => `<rect x="${60 + i * 170}" y="320" width="14" height="1380" fill="#0e1320" fill-opacity="0.7"/>`).join('')}<rect y="1700" width="${W}" height="220" fill="#0a0c12"/>`;
+  o += `<rect x="${DX0 - 26}" y="${DT - 26}" width="${wid + 52}" height="${DB - DT + 26}" fill="#2a3040" stroke="#05060a" stroke-width="8"/><rect x="${DX0}" y="${DT}" width="${wid}" height="${DB - DT}" fill="#e8c27a" fill-opacity="${f4(0.15 + 0.8 * op)}"/><rect x="${DX0}" y="${DT}" width="${wid}" height="${DB - DT}" fill="#05070c" fill-opacity="${f4(1 - op * 0.75)}"/>`;
+  const lightK = op; o += `<polygon points="${DX0},${DB} ${DX1},${DB} ${DX1 + 360},1920 ${DX0 - 360},1920" fill="url(#doorLight)" opacity="${f4(0.9 * lightK)}"/><polygon points="${DX0 + 40},${DT + 40} ${DX1 - 40},${DT + 40} ${DX1 + 160},${DB - 60} ${DX0 - 160},${DB - 60}" fill="#ffe3a0" opacity="${f4(0.1 * lightK)}"/>`;
+  const sx = lerp(540, 250, ease(clamp((u - 0.42) / 0.5))), st = clamp((u - 0.38) / 0.1);
+  if (u > 0.36) { o += `<g opacity="${f4(st)}"><polygon points="${f(sx - 70)},1700 ${f(sx + 70)},1700 ${f(sx + 420)},1900 ${f(sx + 150)},1920" fill="#000" opacity="0.5"/>${mariAt(drawMariFront, sx, { t, mood: 'scream', mouthOpen: 0, armL: { x: -90, y: 330 }, armR: { x: -40, y: 260 }, look: -0.5, ph: t * 8, amp: 0.45, bob: -9 * Math.abs(Math.sin(t * 8)) }, 1, 1700)}</g>`; }
+  const lx = hinge - wid * cs, tl = DT - 120 * sn, bl = DB + 130 * sn;
+  o += `<polygon points="${hinge},${DT} ${f(lx)},${f(tl)} ${f(lx)},${f(bl)} ${hinge},${DB}" fill="#7a4e2a" stroke="#05060a" stroke-width="8"/><polygon points="${hinge - 10},${DT + 40} ${f(lx + 20)},${f(tl + 70)} ${f(lx + 20)},${f(bl - 90)} ${hinge - 10},${DB - 40}" fill="#8d5e36" opacity="0.6"/><circle cx="${f(lx + 28)}" cy="${f((tl + bl) / 2)}" r="${f(10 * cs + 4)}" fill="#d9b24a" stroke="#05060a" stroke-width="3"/>`;
+  o += rainLayer(t, 120, 0.3, 70, 0.2, 61, 2.2).slice(0, 0); return o; };
 const memHall = (t, u) => { let o = hallBg(t); const x = lerp(560, 520, u);
   const carry = (xx, yy, sc) => `<g transform="translate(${f(xx)},${f(yy)}) scale(${sc})" opacity="0.95"><g filter="url(#mdk29)"><path d="M-70,0 Q-90,-300 0,-340 Q90,-300 70,0Z" fill="#05050a"/><ellipse cx="0" cy="-380" rx="46" ry="52" fill="#05050a"/><path d="M-150,-250 Q-40,-340 100,-210 Q40,-130 -150,-250Z" fill="#2a2a3a"/><ellipse cx="-166" cy="-250" rx="30" ry="34" fill="#2a2a3a"/></g></g>`;
   o += carry(lerp(540, 540, u), lerp(1020, 960, u), lerp(1.0, 0.7, u));
   o += `<g transform="translate(150,1700) scale(1.5)"><rect x="-60" y="-1000" width="120" height="1000" fill="#2a2a32" stroke="#05060a" stroke-width="6"/></g>`;
-  o += `<g transform="translate(240,0)">${extra(drawMariFront, 0, { t, mood: 'shock', mouthOpen: 0, armL: { x: -120, y: 300 }, armR: { x: -60, y: 220 }, look: 0.4 }, s2 * 0.0 + 1.0, 1, 1790)}</g>`; return o; };
-const memEyes = (t) => `<rect width="${W}" height="${H}" fill="#0a0c14"/><g transform="translate(540,820) scale(2.0)">${drawMariFront({ mood: 'scream', t, part: 'body', mouthOpen: 0, blink: blinkOf(t, 0.3), armL: { x: -60, y: 190 }, armR: { x: -40, y: 160 }, look: 0.6, hands: 'none' })}</g><ellipse cx="540" cy="1000" rx="700" ry="600" fill="#fff" opacity="${f4(0.05 + 0.04 * Math.sin(t * 9))}"/>`;
+  o += `<g transform="translate(240,0)">${mariAt(drawMariFront, 0, { t, mood: 'shock', mouthOpen: 0, armL: { x: -120, y: 300 }, armR: { x: -60, y: 220 }, look: 0.4 }, 1, 1700)}</g>`; return o; };
+const memEyes = (t, u) => `<rect width="${W}" height="${H}" fill="#0a0c14"/><rect x="60" y="300" width="960" height="1400" fill="#121826"/>${mariAt(drawMariFront, 420, { t, mood: 'scream', mouthOpen: 0, armL: { x: -60, y: 200 }, armR: { x: -40, y: 170 }, look: lerp(0.2, 0.7, u) }, 1, 1700)}<rect x="430" y="740" width="170" height="960" fill="#222a3a" stroke="#05060a" stroke-width="6"/><ellipse cx="540" cy="1000" rx="700" ry="600" fill="#fff" opacity="${f4(0.05 + 0.04 * Math.sin(t * 9))}"/>`;
 const memPhone = (t, u) => `<rect width="${W}" height="${H}" fill="#0a0c14"/><ellipse cx="540" cy="900" rx="720" ry="720" fill="#7ac0ff" opacity="0.14"/><g transform="translate(540,1000) rotate(${f(-4 + Math.sin(t * 11) * 1.4)}) scale(2.3)"><rect x="-70" y="-130" width="140" height="260" rx="22" fill="#08090e" stroke="#2a2c38" stroke-width="8"/><rect x="-60" y="-118" width="120" height="236" rx="14" fill="#0e1c34"/><text x="0" y="-60" font-family="Inter" font-weight="800" font-size="20" text-anchor="middle" fill="#fff">Llamando…</text><text x="0" y="-20" font-family="Anton" font-size="44" text-anchor="middle" fill="#7ac0ff">911</text><circle cx="0" cy="62" r="22" fill="#ff3a3a"/><path d="M-9,66 Q0,54 9,66" stroke="#fff" stroke-width="4" fill="none"/></g><g transform="translate(260,1500)"><path d="M-80,260 Q-50,60 0,0 L120,20 Q80,200 40,260Z" fill="#e0b090" stroke="#05060a" stroke-width="6"/></g>`;
 const memStairs = (t, u) => { let o = `<rect width="${W}" height="${H}" fill="#0a0c14"/>`; for (let i = 0; i < 9; i++) { const k = i / 9, s = 1 - k * 0.8; o += `<rect x="${f(540 - 460 * s)}" y="${f(960 - 640 * s)}" width="${f(920 * s)}" height="${f(1280 * s)}" fill="none" stroke="#2a3040" stroke-width="${f(10 * s + 2)}"/>`; o += `<path d="M${f(540 - 460 * s)},${f(960 - 640 * s + 1280 * s * ((k * 3) % 1))} h${f(920 * s)}" stroke="#4a5262" stroke-width="${f(6 * s + 1)}" opacity="0.6"/>`; }
   const py = lerp(1560, 1060, u); o += `<g transform="translate(540,${f(py)}) scale(${f(1.2 - 0.3 * u)})"><path d="M-40,0 L-40,-260 L40,-260 L40,0Z" fill="#1a1e2a"/><ellipse cx="0" cy="-300" rx="48" ry="54" fill="#e0b090" stroke="#05060a" stroke-width="5"/><path d="M-50,-330 Q0,-380 50,-330 L52,-280 Q0,-300 -52,-280Z" fill="#2a1a10"/></g>`; o += `<rect width="${W}" height="${H}" fill="#05060a" opacity="${f4(0.3)}"/>`; return o; };
@@ -171,12 +182,12 @@ S_(T.c7A, T.c8A, 'roofTwo', [1.4, 640, 1000], [1.15, 560, 1060]);
 S_(T.c8A, T.c9A, 'roofLz', [2.5, LX, FACE], [3.0, LX, FACE - 10], { sh: 3 });
 S_(T.c9A, T.c9A + 3.4, 'roofRope', [1.7, 560, 1100], [2.1, 600, 1120], { sh: 2 }); S_(T.c9A + 3.4, T.c9A + 7.4, 'roofTwo', [1.3, 620, 1050], [1.1, 560, 1000]); S_(T.c9A + 7.4, T.b1A, 'roofMlow', [2.0, MX, 970], [2.6, MX, 930], { sh: 2 });
 // recuerdo de Mari
-S_(T.b1A, T.b2A, 'memDoor', [1.0, 540, 960], [1.2, 540, 1000], { sh: 3 }); S_(T.b2A, T.b2A + 3.6, 'memHall', [1.0, 540, 960], [1.2, 540, 940], { sh: 3 }); S_(T.b2A + 3.6, T.b3A, 'memEyes', [1.0, 540, 1000], [1.15, 540, 1000], { sh: 5 });
+S_(T.b1A, T.b2A, 'memDoor', [1.0, 540, 960], [1.2, 540, 1000], { sh: 3 }); S_(T.b2A, T.b2A + 3.6, 'memHall', [1.0, 540, 960], [1.2, 540, 940], { sh: 3 }); S_(T.b2A + 3.6, T.b3A, 'memEyes', [1.35, 470, 1000], [1.7, 470, 940], { sh: 5 });
 S_(T.b3A, T.b3A + 2.9, 'memPhone', [1.0, 540, 1000], [1.15, 540, 1000], { sh: 3 }); S_(T.b3A + 2.9, T.c10A, 'memStairs', [1.0, 540, 960], [1.2, 540, 960], { sh: 3 });
 S_(T.c10A, T.c10A + 3.6, 'roofRope', [1.9, 540, 1110], [1.5, 600, 1100], { sh: 4 }); S_(T.c10A + 3.6, T.c11A, 'roofLz', [2.2, LX, FACE - 10], [2.5, LX, FACE - 10], { sh: 2 });
 S_(T.c11A, T.d1A, 'roofMlow', [2.0, MX, 960], [2.8, MX, 900], { sh: 1 });
 S_(T.d1A, T.d2A, 'roofDoor', [1.5, 920, 1150], [1.3, 880, 1150], { sh: 3 }); S_(T.d2A, T.d3A, 'roofMari', [1.8, 900, 1150], [1.5, 780, 1150], { sh: 2 }); S_(T.d3A, T.d4A, 'roofMlow', [1.9, MX, 980], [1.6, MX, 1000], { sh: 1 });
-S_(T.d4A, T.d4A + 4.2, 'roofTwo', [1.3, 520, 1060], [1.9, 400, 1000]); S_(T.d4A + 4.2, T.d5A, 'roofTwoHug', [1.9, 400, 1020], [2.3, 400, 1000], { sh: 1 });
+S_(T.d4A, T.d4A + 4.6, 'roofHugFar', [1, 540, 960], [1, 540, 960], { sh: 0 }); S_(T.d4A + 4.6, T.d5A, 'roofTwoHug', [1.9, 400, 1020], [2.3, 400, 1000], { sh: 1 });
 S_(T.d5A, T.d6A, 'roofMlow', [2.1, MX, 980], [2.5, MX, 960], { sh: 2 }); S_(T.d6A, T.d7A, 'roofTwoHug', [1.8, 400, 1000], [2.4, 400, 980], { sh: 1 }); S_(T.d7A, T.e1A, 'roofLz2', [1.9, 400, FACE - 10], [2.4, 400, FACE - 20], { sh: 1 });
 S_(T.e1A, T.e3A, 'roofMcry', [2.2, MX, 960], [2.8, MX, 920], { sh: 1 });
 S_(T.e3A, T.e3A + 2.6, 'roofRope', [1.6, 640, 1130], [2.1, 650, 1120], { sh: 1 }); S_(T.e3A + 2.6, T.e3A + 4.4, 'roofTwoHug', [2.2, 400, 1020], [2.6, 400, 1000]); S_(T.e3A + 4.4, T.crashA, 'knifeCU', [2.4, 650, 1090], [3.2, 650, 1110]);
@@ -211,12 +222,17 @@ function drawShot(S, t, ta, u) { let bg = '', fg = '', fx = '', tn = null; const
     fg = `${sofaBg(500, 1340)}<g transform="rotate(${f(-4 - 22 * k)} 760 1500)">${extra(drawSusan, 700, { t, mood: 'worry', mouthOpen: tk, blink: clamp(k * 1.6), armL: { x: -110, y: 440 }, armR: { x: 110, y: 440 } }, s2 * 0.95, 1, 1560)}</g><g transform="rotate(${f(5 + 26 * k)} 940 1500)">${extra(drawDad, 960, { t, mood: 'calm', mouthOpen: 0, blink: 1, armL: { x: -110, y: 440 }, armR: { x: 110, y: 440 } }, s2 * 0.95, 1, 1560)}</g>${sofaFront(500, 1340)}`; fx = gasLayer(t, 1.0, 800) + `<rect width="${W}" height="${H}" fill="#000" opacity="${f4(0.3 * k)}"/>`; tn = '#0a2a14'; }
   else if (id === 'lazyFall') { const k = ease(clamp((u - 0.35) / 0.4)); bg = livingBg(t, { lamp: 0.3 }); fg = `<g transform="rotate(${f(-82 * k)} 540 ${LY}) translate(${f(60 * k)},0)">${lazyAt(540)}</g>`; fx = gasLayer(t, 1.1, 700) + `<rect width="${W}" height="${H}" fill="#000" opacity="${f4(0.45 * k)}"/>`; tn = '#0a2a14'; }
   else if (id === 'doorM') { bg = hallBg(t); const op = clamp(u * 3); fg = `<g opacity="${f4(op)}">${mFig(540, 1360, 0.62 + 0.1 * u, t, { yaw: 0 })}</g><g transform="translate(160,1660) rotate(-86 0 0)" opacity="0.95">${extra(drawOfficer, 0, { t, mood: 'serious', mouthOpen: 0, blink: 1, armL: { x: -110, y: 440 }, armR: { x: 110, y: 440 } }, s2 * 0.9, 1, 0)}</g>`; fx = gasLayer(t, 0.9, 1300) + beam(540, 1000, 90, 1200, 220, 'rayW', 0.25) + `<rect width="${W}" height="${H}" fill="#000" opacity="${f4(0.6 * clamp((u - 0.7) / 0.3))}"/>`; tn = '#0a2a14'; }
+  else if (id === 'roofHugFar') { const rw = roofWorld(t, ta); const k = lerp(0.64, 0.8, ease(u)), Y0 = lerp(1130, 1200, ease(u));
+    const inner = `<g transform="translate(540,${f(Y0)}) scale(${f4(k)}) translate(-470,-1330)">${rw.bg}${rw.fg}</g>`;
+    bg = `<defs><radialGradient id="hugG" cx="0.5" cy="${f4(Y0 / H)}" r="0.5"><stop offset="0.55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="hugM" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#hugG)"/></mask><linearGradient id="hugFl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1020"/><stop offset="1" stop-color="#04050a"/></linearGradient></defs>${roofBack(ta)}<rect y="${f(Y0 + 330 * k)}" width="${W}" height="${f(H - Y0 - 330 * k)}" fill="url(#hugFl)"/><g mask="url(#hugM)">${inner}</g>`;
+    fx = rain(150, 60) + flare(300, 900, 0.8, 0.1 + 0.06 * Math.sin(ta * 6)); tn = '#0a1230'; }
+  else if (process.env.LINEUP && id.startsWith('roof')) { bg = `<rect width="${W}" height="${H}" fill="#808080"/>`; fg = lazyAt(260) + extra(drawMariFront, 800, { t: ta, mood: 'happy', mouthOpen: 0, armL: { x: -150, y: 520 }, armR: { x: 150, y: 520 }, look: 0 }, s2 * (+process.env.MK || 1), 1, 1000); }
   else if (id.startsWith('roof') || id === 'knifeCU') { const rw = roofWorld(t, ta); bg = rw.bg; fg = rw.fg; fx = rain(150, 60) + flare(900, 1300, 0.8, 0.12 + 0.08 * Math.sin(ta * 6)) + `<ellipse cx="${LZX}" cy="1150" rx="560" ry="620" fill="url(#glowB)" opacity="0.16"/>`; tn = '#0a1230';
     if (id === 'knifeCU') { fx += `<ellipse cx="${f(rw.mHand[0])}" cy="${f(rw.mHand[1] - 30)}" rx="190" ry="90" fill="#fff" opacity="${f4(0.18 + 0.15 * Math.sin(ta * 6))}"/>`; } }
   else if (id === 'edgeDown') { bg = edgeDown(t, u); fx = rain(80, 30); tn = '#0a1230'; }
   else if (id === 'memDoor') { bg = cctv(t, memDoor(t, u)); fx = ''; tn = null; }
   else if (id === 'memHall') { bg = cctv(t, memHall(t, u)); tn = null; }
-  else if (id === 'memEyes') { bg = cctv(t, memEyes(t)); tn = null; }
+  else if (id === 'memEyes') { bg = cctv(t, memEyes(t, u)); tn = null; }
   else if (id === 'memPhone') { bg = cctv(t, memPhone(t, u)); tn = null; }
   else if (id === 'memStairs') { bg = cctv(t, memStairs(t, u)); tn = null; }
   else if (id === 'crash') { const k = clamp((t - T.crashA) / 0.8); bg = crashShot(t, k); fx = `<rect width="${W}" height="${H}" fill="#fff" opacity="${f4(0.95 * Math.max(0, 1 - (t - T.crashA) / 0.35))}"/>${rain(120, 40)}`; tn = null; }
@@ -263,6 +279,7 @@ function frame(t) {
   return png;
 }
 if (process.argv[2] === 'preview') {
+  writeFileSync(path.join(B, 'shots.json'), JSON.stringify(SHOTS.map((x) => ({ a: x.a, b: x.b, id: x.id }))));
   for (const s of process.argv.slice(3)) writeFileSync(path.join(B, `p_${s}.png`), frame(parseFloat(s)));
   console.log('preview ok', 'DUR', DUR.toFixed(2), 'frames', Math.round(DUR * FPS));
 } else {

@@ -24,6 +24,12 @@ SFX = [
  ('whoosh_slow', 'slow cinematic whoosh pass-by, deep, trailer', 2.5),
  ('breath_scared', 'woman holding her breath and shaky exhale, fearful, close microphone', 3),
  ('phone_buzz2', 'smartphone vibration buzzing quickly twice on a wall, then silence', 2),
+ ('riser_short', 'short cinematic riser swelling upward over two seconds into an abrupt stop, tension build, trailer', 3),
+ ('riser_long', 'long cinematic tension riser, rising pitch noise and strings swell over five seconds, builds to peak then cuts off', 5),
+ ('rev_cymbal', 'reverse cymbal swell building up to a hit, cinematic transition', 3),
+ ('hit_boom', 'single massive cinematic impact boom with deep sub bass and short tail, trailer hit', 3),
+ ('whoosh_fast', 'fast cinematic whoosh transition pass, airy, short', 1.5),
+ ('sig_loss', 'analog video signal lost: harsh digital static burst with electronic screech then abrupt dead silence, camera cut glitch', 3),
 ]
 MUS = [
  ('intro29', 'dark suspense instrumental, low sub drone, slow pulsing beat, distant tolling bell, creeping strings, ominous trailer opening, rain, no vocals', 9000),
@@ -35,6 +41,16 @@ MUS = [
  ('sad29', 'devastating emotional score, solo cello and slow piano, trembling strings, tragedy and farewell, tears, cinematic sadness, no vocals', 28000),
  ('climax29', 'extreme tension climax, rising riser with heartbeat and strings screech building to a sudden drop into total silence, cinematic trailer, no vocals', 16000),
  ('end29', 'mysterious cliffhanger outro, pulsing synth bass, heartbeat, ticking, dark ambient glitchy textures that break up, intriguing modern thriller, no vocals', 14000),
+ ('m_intro', 'dark cold-open suspense cue, starts with a single low sub drone and a slow heartbeat pulse, creeping strings slowly rising in intensity over nine seconds, ends on a held ominous swell building to an impact, no vocals', 9000),
+ ('m_hall', 'tense thriller underscore for a police stakeout in a dim corridor: starts quiet with a steady ticking synth pulse and low bass, gradually adds tight percussion and urgent low string ostinato, medium intensity throughout, slightly rising at the end, no vocals', 36000),
+ ('m_gas', 'eerie slow horror ambient: starts with a very low detuned drone and soft hissing textures, a distant muffled heartbeat, strings tremolo creeping in, music slowly distorts and sinks into drowsy blackout, low intensity rising to dread then fading to dark, no vocals', 22000),
+ ('m_carry', 'heavy menacing cue: slow deep taiko and war-drum beats like heavy footsteps carrying a body up stairs, low brass drone, tempo and intensity rising steadily, ends in a dark suspended chord, no vocals', 9000),
+ ('m_roofA', 'storm night rooftop interrogation cinematic score: begins ominous and slow with low drones and distant thunder-like percussion, builds into relentless percussive beats, pounding drums, staccato tense strings and low brass, intensity rising in waves across the cue, dark and threatening, no vocals', 60000),
+ ('m_mem', 'sepia security-camera flashback: fragile music box melody over muted detuned strings and a faint tape wobble, nostalgic and sad but unsettling, soft and slow, intensity low with a growing unease near the end, no vocals', 19000),
+ ('m_roofB', 'rooftop suspense escalating: driving percussive beats, rising ostinato strings, ticking and brass hits, storm, starts tense and climbs steadily toward a desperate peak at the end, no vocals', 29000),
+ ('m_sad', 'devastating emotional film score: solo piano and cello, trembling strings, a sad tender theme of two friends apologizing and crying, tragic, starts soft and slowly swells, then thins out to a single held note, no percussion, no vocals', 31000),
+ ('m_police', 'sudden cinematic tension after a loud impact: dissonant string stabs and a pulsing synth bass, adrenaline, then everything abruptly stops, no vocals', 6000),
+ ('m_outro', 'dark ambient outro cliffhanger pad: low evolving drone with distant heartbeat and subtle metallic textures, mysterious, soft and slowly pulsing, no melody, no vocals', 14000),
 ]
 which = sys.argv[1]
 if which == 'sfx':
