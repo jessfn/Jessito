@@ -99,7 +99,7 @@
  {
   "id": "c1",
   "who": "N",
-  "text": "Desperté con el viento golpeándome la cara. Estaba en la azotea, amarrada, con la espalda sobre el borde. Abajo, solo oscuridad y luces lejanas.",
+  "text": "Desperté con el viento golpeándome la cara y la lluvia empapándome. Estaba en la azotea, amarrada, con la espalda sobre el borde. Abajo, solo oscuridad.",
   "pad": 0.4
  },
  {
@@ -124,8 +124,47 @@
  {
   "id": "c5",
   "who": "D",
-  "text": "Claro que no lo sabes. Tú nunca lo supiste. Y todo esto empezó por ti.",
+  "text": "Claro que no lo sabes. Tú nunca lo supiste. Para ti no fue nada. Para mí lo fue todo.",
   "pad": 0.3,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "c6",
+  "who": "N",
+  "text": "¿Qué fue lo que pasó? Dime, por favor. ¿Dónde fue?",
+  "pad": 0.2
+ },
+ {
+  "id": "c7",
+  "who": "D",
+  "text": "¿Sabes cuántas noches pasé llorando por tu culpa? ¿Cuántas veces me hundí mientras tú sonreías frente a una cámara?",
+  "pad": 0.25,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "c8",
+  "who": "N",
+  "text": "No entiendo. Te juro que no entiendo. Dime la verdad.",
+  "pad": 0.2
+ },
+ {
+  "id": "c9",
+  "who": "D",
+  "text": "Dante me lo contó todo. Él siempre supo dónde estabas. Y cuando lo supe, entendí que no podía permitir que fueras feliz, viviendo tu sueño como modelo, mientras yo seguía destruida por dentro.",
+  "pad": 0.25,
+  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
+ },
+ {
+  "id": "c10",
+  "who": "N",
+  "text": "La lluvia caía cada vez más fuerte. La cuerda crujía bajo el viento. Sentí que cada segundo era el último.",
+  "pad": 0.3
+ },
+ {
+  "id": "c11",
+  "who": "D",
+  "text": "Mírate. Tan tranquila. Tan perfecta. Pues ahora vas a sentir lo que yo sentí.",
+  "pad": 0.25,
   "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
  },
  {
@@ -180,13 +219,6 @@
   "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
  },
  {
-  "id": "e2",
-  "who": "D",
-  "text": "No podía permitir que fueras feliz, viviendo tu sueño como modelo, mientras yo seguía roto por dentro. Cuando lo supe todo, cuando Dante me lo contó, supe dónde encontrarte.",
-  "pad": 0.25,
-  "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
- },
- {
   "id": "e3",
   "who": "N",
   "text": "Vi cómo levantaba el cuchillo hacia la cuerda. Mari y yo cerramos los ojos.",
@@ -207,7 +239,7 @@
  {
   "id": "f1",
   "who": "N",
-  "text": "¿Quién es M? ¿Qué es lo que no recordamos? Comenta quién crees que es, comparte este video y sígueme para el día treinta.",
+  "text": "¿Quién es M? ¿Qué es lo que no recordamos? Comenta quién crees que es, comparte este video y sígueme para el día treinta: el gran final.",
   "pad": 0.5
  }
 ]
