@@ -120,3 +120,10 @@ _[CAMBIO: la máscara y la capucha caen en cámara lenta, su rostro aparece, Wil
 - Último plano: Lazy en la punta de la pasarela, mira a cámara, sonríe; la música baja a una nota larga y entra la voz con el agradecimiento final.
 
 **LAZY (voz de la narradora):** Gracias por acompañarme estos treinta días. Comparte este video con quien necesite creer que perdonar también es ser fuerte.
+
+## Escena 11 · EL REBOBINADO Y EL ESPECIAL (final)
+*Después del agradecimiento.*
+
+- Sin voz: la imagen se REBOBINA como una cinta de video (efecto VHS: reversa rápida, líneas de seguimiento, ruido, tinte de color); pasan al revés destellos de la serie, desde la pasarela hasta el Día 1, con sonido de rebobinado y un zumbido de cinta.
+- La cinta se detiene en negro. Aparece sobre fondo oscuro el texto: "FALTA EL ESPECIAL" y debajo "EL ÚLTIMO DÍA · MUY PRONTO". Después, las invitaciones: "Comparte este video" y "Sígueme". Sin traslape de letras.
+- Corte con un golpe de música y un glitch corto.
