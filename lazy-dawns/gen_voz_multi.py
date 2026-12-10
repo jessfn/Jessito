@@ -54,9 +54,9 @@ for L in lines:
     cache = f"{out}/lines/{L['id']}.json"
     if os.path.exists(cache) and os.path.exists(f"{out}/lines/{L['id']}.mp3"):
         c = json.load(open(cache))
-        if c['text'] == L['text'] and c['who'] == L['who']:
+        if c['text'] == L['text'] and c['who'] == L['who'] and c.get('vs') == L.get('vs'):
             L['words'] = c['words']; L['dur'] = c['dur']; print(L['id'], 'cache'); continue
-    body = json.dumps({"text": L['text'], "model_id": "eleven_v4", "language_code": "es", "voice_settings": VS[L['who']]})
+    body = json.dumps({"text": L['text'], "model_id": "eleven_v4", "language_code": "es", "voice_settings": {**VS[L['who']], **L.get('vs', {})}})
     for k in range(6):
         r = subprocess.run(["curl", "-sS", "-X", "POST", f"https://api.elevenlabs.io/v1/text-to-speech/{VOICES[L['who']]}/with-timestamps", "-H", "Content-Type: application/json", "-d", body], capture_output=True, text=True)
         try: d = json.loads(r.stdout)
@@ -66,7 +66,11 @@ for L in lines:
     else: print('FALLO', L['id'], r.stdout[:200]); sys.exit(1)
     open(f"{out}/lines/{L['id']}.mp3", 'wb').write(base64.b64decode(d['audio_base64']))
     a = d['alignment']; words = []; cur = ''; s = e = None
+    inb = False
     for c, x, y in zip(a['characters'], a['character_start_times_seconds'], a['character_end_times_seconds']):
+        if c == '[': inb = True; continue
+        if c == ']': inb = False; continue
+        if inb: continue
         if c in ' \n':
             if cur: words.append([cur, s, e]); cur = ''
         else:
@@ -79,7 +83,7 @@ for L in lines:
         words = [[w_, s_ / TEMPO, e_ / TEMPO] for w_, s_, e_ in words]
     L['words'] = words
     L['dur'] = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f"{out}/lines/{L['id']}.mp3"]).decode())
-    json.dump({'text': L['text'], 'who': L['who'], 'words': L['words'], 'dur': L['dur']}, open(cache, 'w'), ensure_ascii=False)
+    json.dump({'vs': L.get('vs'), 'text': L['text'], 'who': L['who'], 'words': L['words'], 'dur': L['dur']}, open(cache, 'w'), ensure_ascii=False)
     print(L['id'], L['who'], round(L['dur'], 2))
 t = 0.0
 for L in lines:

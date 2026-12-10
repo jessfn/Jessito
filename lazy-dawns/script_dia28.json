@@ -2,104 +2,172 @@
  {
   "id": "i1",
   "who": "D",
-  "text": "Una foto. Solo una foto. Y todo puede venirse abajo.",
+  "text": "[whispers] Una foto. [sighs] Solo una foto. [low, menacing] Y todo puede venirse abajo.",
   "pad": 0.6,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.65
+  },
   "fx": "asetrate=44100*0.8,aresample=44100,atempo=1.25,aecho=0.8:0.7:70|140:0.4|0.25,highpass=f=80"
  },
  {
   "id": "l1",
   "who": "N",
-  "text": "Día veintiocho. Habían pasado dos días desde el incendio. Ya no tenía casa, ni ropa, ni nada.",
-  "pad": 3.2
+  "text": "[somber] Día veintiocho. [sighs] Habían pasado dos días desde el incendio. Ya no tenía casa, ni ropa... ni nada.",
+  "pad": 4.3,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.5
+  }
  },
  {
   "id": "l2",
   "who": "N",
-  "text": "Entre los escombros, los bomberos encontraron una fotografía quemada.",
-  "pad": 0.15
+  "text": "[hushed] Entre los escombros, los bomberos encontraron... una fotografía quemada.",
+  "pad": 0.2,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.5
+  }
  },
  {
   "id": "l3",
   "who": "N",
-  "text": "Solo se veían unos pies pequeños, tachados con una gran X. No se sabía de quién eran.",
-  "pad": 0.15
+  "text": "[tense whisper] Solo se veían unos pies pequeños, tachados con una gran X. [pause] No se sabía de quién eran.",
+  "pad": 0.15,
+  "vs": {
+   "stability": 0.28,
+   "style": 0.6
+  }
  },
  {
   "id": "l4",
   "who": "P",
-  "text": "Lazy, ¿reconoce esta fotografía?",
-  "pad": 0.2
+  "text": "[firm, calm] Lazy, ¿reconoce esta fotografía?",
+  "pad": 0.35,
+  "vs": {
+   "stability": 0.35,
+   "style": 0.5
+  }
  },
  {
   "id": "l5",
   "who": "S",
-  "text": "No, no es nuestra. Esa familia no es la nuestra.",
-  "pad": 0.15
+  "text": "[trembling, worried] No... no es nuestra. [voice breaking] Esa familia no es la nuestra.",
+  "pad": 0.3,
+  "vs": {
+   "stability": 0.22,
+   "style": 0.65
+  }
  },
  {
   "id": "l6",
   "who": "A",
-  "text": "Entonces esta foto no la dejaron a propósito. Se le cayó a quien provocó el incendio.",
-  "pad": 0.15
+  "text": "[grave, low] Entonces esta foto no la dejaron a propósito. [pause] Se le cayó a quien provocó el incendio.",
+  "pad": 0.3,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.55
+  }
  },
  {
   "id": "l7",
   "who": "P",
-  "text": "Exacto. Y si miramos con atención, el hombre de la foto es Dante.",
-  "pad": 0.15
+  "text": "[urgent] Exacto. [beat] Y si miramos con atención... el hombre de la foto es Dante.",
+  "pad": 0.3,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.55
+  }
  },
  {
   "id": "l8",
   "who": "N",
-  "text": "Dante, el aliado de M. Posaba junto a una mujer, como en una foto de familia, y junto a esos pies tachados.",
-  "pad": 0.15
+  "text": "[ominous whisper] Dante, el aliado de M. Posaba junto a una mujer, como en una foto de familia, y junto a esos pies tachados.",
+  "pad": 0.35,
+  "vs": {
+   "stability": 0.28,
+   "style": 0.6
+  }
  },
  {
   "id": "l9",
   "who": "P",
-  "text": "No sabemos de quién son esos pies. Pero Dante es el camino para llegar hasta M.",
-  "pad": 0.15
+  "text": "[serious] No sabemos de quién son esos pies. [firm] Pero Dante es el camino para llegar hasta M.",
+  "pad": 0.3,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.55
+  }
  },
  {
   "id": "l10",
   "who": "N",
-  "text": "La policía lo buscó durante semanas. Dante había desaparecido.",
-  "pad": 0.2
+  "text": "[weary] La policía lo buscó durante semanas. [sighs] Dante había desaparecido.",
+  "pad": 0.7,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.5
+  }
  },
  {
   "id": "l11",
   "who": "Y",
-  "text": "Lazy, déjalo en manos de la policía. Es peligroso. No quiero que te pase nada.",
-  "pad": 0.15
+  "text": "[worried, tender] Lazy, déjalo en manos de la policía. [softly] Es peligroso. [voice cracking] No quiero que te pase nada.",
+  "pad": 0.5,
+  "vs": {
+   "stability": 0.25,
+   "style": 0.65
+  }
  },
  {
   "id": "l12",
   "who": "N",
-  "text": "Pero yo necesitaba saber la verdad.",
-  "pad": 0.15
+  "text": "[determined] Pero yo necesitaba saber la verdad.",
+  "pad": 0.25,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.55
+  }
  },
  {
   "id": "l13",
   "who": "P",
-  "text": "Lazy, lo encontramos. Estaba atado, en una habitación de hotel, a oscuras. Está sucio y asustado, pero quiere hablar.",
-  "pad": 0.25
+  "text": "[urgent, breathless] Lazy, lo encontramos. [serious] Estaba atado, en una habitación de hotel, a oscuras. [softly] Está sucio y asustado... pero quiere hablar.",
+  "pad": 1.8,
+  "vs": {
+   "stability": 0.25,
+   "style": 0.65
+  }
  },
  {
   "id": "l14",
   "who": "P",
-  "text": "Dice que M lo traicionó. Y que está dispuesto a decirnos quién es.",
-  "pad": 0.15
+  "text": "[grave] Dice que M lo traicionó. [pause] Y que está dispuesto a decirnos quién es.",
+  "pad": 0.3,
+  "vs": {
+   "stability": 0.28,
+   "style": 0.6
+  }
  },
  {
   "id": "l15",
   "who": "N",
-  "text": "Mi corazón se detuvo. Mañana, por fin, lo sabría todo. ¿Dirá Dante la verdad, o mentirá?",
-  "pad": 0.25
+  "text": "[breathless, shaky] Mi corazón se detuvo. [whispers] Mañana, por fin, lo sabría todo. [fearful] ¿Dirá Dante la verdad... o mentirá?",
+  "pad": 0.6,
+  "vs": {
+   "stability": 0.25,
+   "style": 0.65
+  }
  },
  {
   "id": "l16",
   "who": "N",
-  "text": "Comenta tu elección, comparte este video y sígueme para el día veintinueve.",
-  "pad": 0.3
+  "text": "[warm but urgent] Comenta tu elección, comparte este video y sígueme para el día veintinueve.",
+  "pad": 0.45,
+  "vs": {
+   "stability": 0.35,
+   "style": 0.45
+  }
  }
 ]
