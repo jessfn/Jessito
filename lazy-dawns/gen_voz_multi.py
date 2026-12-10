@@ -25,8 +25,12 @@ VOICES = {'N': 'cgSgspJ2msm6clMCkdW9',   # Narrador: Jessica (FIJA, no cambiar)
           'P': 'SAz9YHcvj6GT2YYXdXww',   # Detective (nueva): River
           'A': 'pqHfZKP75CvOlQylNhV4',   # Papa de Lazy (nuevo): Bill
           'O': 'cjVigY5qzO86Huf0OWal',   # Oficial de policia (nuevo): Eric
+          'E2': 'ThT5KcBeYPX3keUQqHPh', 'R2': 'EXAVITQu4vr4xnSDxMaL', 'DM': 'XrExE9yKIg1WjnnlVkGX', 'WN': 'TX3LPaxmHKxFdv7VOQHJ', 'NI': 'pFZP5JQG7iQjIQuC4Bku',
+          'J2': 'CwhRBWXzGAHq8TQ4Fs17', 'PS': 'N2lVS1w4EtoT3dr4eOWO', 'G2': 'MF3mGyEYCl7XYWbV9V6O',
           'U': 'piTKgcLEGmPE4e6mEKli'}  # Nuria: Nicole  # Kai (colorista): Will   # Greta (modista): Charlotte  # Isa (esteticista): Elli  # Mei (recepcion): Matilda (calida)   # Nina (maquilladora): Sarah
-VS = {'O': dict(stability=0.4, similarity_boost=0.75, style=0.35, use_speaker_boost=True),
+_v=dict(stability=0.35, similarity_boost=0.8, style=0.45, use_speaker_boost=True)
+VS = {k: _v for k in ['E2','R2','DM','WN','NI','J2','PS','G2']}
+VS.update({'O': dict(stability=0.4, similarity_boost=0.75, style=0.35, use_speaker_boost=True),
       'P': dict(stability=0.5, similarity_boost=0.75, style=0.2, use_speaker_boost=True),
       'A': dict(stability=0.5, similarity_boost=0.75, style=0.2, use_speaker_boost=True),
       'N': dict(stability=0.5, similarity_boost=0.75, style=0.0, use_speaker_boost=True),
@@ -50,7 +54,7 @@ VS = {'O': dict(stability=0.4, similarity_boost=0.75, style=0.35, use_speaker_bo
       'F': dict(stability=0.4, similarity_boost=0.8, style=0.4, use_speaker_boost=True),
       'X': dict(stability=0.35, similarity_boost=0.8, style=0.4, use_speaker_boost=True),
       'J': dict(stability=0.4, similarity_boost=0.8, style=0.4, use_speaker_boost=True),
-      'W': dict(stability=0.45, similarity_boost=0.8, style=0.2, use_speaker_boost=True)}
+      'W': dict(stability=0.45, similarity_boost=0.8, style=0.2, use_speaker_boost=True)})
 lines = json.load(open(script)); os.makedirs(out + '/lines', exist_ok=True)
 for L in lines:
     cache = f"{out}/lines/{L['id']}.json"
@@ -97,7 +101,7 @@ json.dump({'lines': lines, 'total': total}, open(out + '/lines.json', 'w'), ensu
 inp = []; fc = []; labs = []
 for i, L in enumerate(lines):
     inp += ['-i', f"{out}/lines/{L['id']}.mp3"]; ms = int(L['start'] * 1000)
-    gain = {'N': 1.0, 'M': 1.0, 'D': 1.1, 'V': 1.05, 'E': 1.0, 'S': 1.05, 'K': 1.05, 'B': 1.05, 'T': 1.05, 'C': 1.05, 'W': 1.05, 'R': 1.05, 'I': 1.05, 'G': 1.05, 'Z': 1.05, 'Y': 1.05, 'Q': 1.05, 'U': 1.05, 'X': 1.05, 'J': 1.05, 'F': 1.05, 'H': 1.05, 'P': 1.05, 'A': 1.05, 'O': 1.05}[L['who']]
+    gain = {'N': 1.0, 'M': 1.0, 'D': 1.1, 'V': 1.05, 'E': 1.0, 'S': 1.05, 'K': 1.05, 'B': 1.05, 'T': 1.05, 'C': 1.05, 'W': 1.05, 'R': 1.05, 'I': 1.05, 'G': 1.05, 'Z': 1.05, 'Y': 1.05, 'Q': 1.05, 'U': 1.05, 'X': 1.05, 'J': 1.05, 'F': 1.05, 'H': 1.05, 'P': 1.05, 'A': 1.05, 'O': 1.05}.get(L['who'], 1.05)
     fx = (',' + L['fx']) if L.get('fx') else ''
     fc.append(f"[{i}:a]loudnorm=I=-17:TP=-1.5:LRA=7,aresample=44100{fx},pan=stereo|c0=c0|c1=c0,volume={gain},adelay={ms}|{ms}[v{i}]"); labs.append(f"[v{i}]")
 fc.append(''.join(labs) + f"amix=inputs={len(labs)}:normalize=0:duration=longest,apad=whole_dur={total}[a]")
