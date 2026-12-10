@@ -21,12 +21,12 @@
  {
   "id": "l3",
   "who": "N",
-  "text": "Solo se veía a un niño, tachado con una gran X. No se sabía quién era.",
+  "text": "Solo se veían unos pies pequeños, como de un niño, tachados con una gran X. No se sabía quién era.",
   "pad": 0.15
  },
  {
   "id": "l4",
-  "who": "R",
+  "who": "P",
   "text": "Lazy, ¿reconoce esta fotografía?",
   "pad": 0.2
  },
@@ -38,26 +38,26 @@
  },
  {
   "id": "l6",
-  "who": "C",
-  "text": "Entonces quien la dejó entre las cenizas quería que alguien la encontrara.",
+  "who": "A",
+  "text": "Entonces esta foto no la dejaron a propósito. Se le cayó a quien provocó el incendio.",
   "pad": 0.15
  },
  {
   "id": "l7",
-  "who": "R",
+  "who": "P",
   "text": "Exacto. Y si miramos con atención, el hombre de la foto es Dante.",
   "pad": 0.15
  },
  {
   "id": "l8",
   "who": "N",
-  "text": "Dante, el aliado de M. Posaba junto a una mujer, como en una foto de familia, y junto a ese niño tachado.",
+  "text": "Dante, el aliado de M. Posaba junto a una mujer, como en una foto de familia, y junto a esos pies tachados.",
   "pad": 0.15
  },
  {
   "id": "l9",
-  "who": "R",
-  "text": "No sabemos si ese niño es una niña o un niño. Pero Dante es el camino para llegar hasta M.",
+  "who": "P",
+  "text": "No sabemos de quién son esos pies, si de una niña o de un niño. Pero Dante es el camino para llegar hasta M.",
   "pad": 0.15
  },
  {
@@ -80,13 +80,13 @@
  },
  {
   "id": "l13",
-  "who": "R",
+  "who": "P",
   "text": "Lazy, lo encontramos. Estaba atado, en una habitación de hotel, a oscuras. Está sucio y asustado, pero quiere hablar.",
   "pad": 0.25
  },
  {
   "id": "l14",
-  "who": "R",
+  "who": "P",
   "text": "Dice que M lo traicionó. Y que está dispuesto a decirnos quién es.",
   "pad": 0.15
  },

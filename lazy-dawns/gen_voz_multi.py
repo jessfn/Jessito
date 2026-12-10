@@ -22,8 +22,12 @@ VOICES = {'N': 'cgSgspJ2msm6clMCkdW9',   # Narrador: Jessica (FIJA, no cambiar)
           'F': 'jsCqWAovK2LkecY7zXl4',   # Bruna (lash artist): Freya
           'X': 'iP95p4xoKVk53GoZ742B',   # Dustin: Chris (joven moderno)
           'J': 'AZnzlk1XvdvUeBnXmlld',   # Yaz (manicurista): Domi
+          'P': 'SAz9YHcvj6GT2YYXdXww',   # Detective (nueva): River
+          'A': 'pqHfZKP75CvOlQylNhV4',   # Papa de Lazy (nuevo): Bill
           'U': 'piTKgcLEGmPE4e6mEKli'}  # Nuria: Nicole  # Kai (colorista): Will   # Greta (modista): Charlotte  # Isa (esteticista): Elli  # Mei (recepcion): Matilda (calida)   # Nina (maquilladora): Sarah
-VS = {'N': dict(stability=0.5, similarity_boost=0.75, style=0.0, use_speaker_boost=True),
+VS = {'P': dict(stability=0.5, similarity_boost=0.75, style=0.2, use_speaker_boost=True),
+      'A': dict(stability=0.5, similarity_boost=0.75, style=0.2, use_speaker_boost=True),
+      'N': dict(stability=0.5, similarity_boost=0.75, style=0.0, use_speaker_boost=True),
       'M': dict(stability=0.4, similarity_boost=0.75, style=0.3, use_speaker_boost=True),
       'D': dict(stability=0.55, similarity_boost=0.75, style=0.15, use_speaker_boost=True),
       'V': dict(stability=0.4, similarity_boost=0.75, style=0.35, use_speaker_boost=True),
@@ -87,7 +91,7 @@ json.dump({'lines': lines, 'total': total}, open(out + '/lines.json', 'w'), ensu
 inp = []; fc = []; labs = []
 for i, L in enumerate(lines):
     inp += ['-i', f"{out}/lines/{L['id']}.mp3"]; ms = int(L['start'] * 1000)
-    gain = {'N': 1.0, 'M': 1.0, 'D': 1.1, 'V': 1.05, 'E': 1.0, 'S': 1.05, 'K': 1.05, 'B': 1.05, 'T': 1.05, 'C': 1.05, 'W': 1.05, 'R': 1.05, 'I': 1.05, 'G': 1.05, 'Z': 1.05, 'Y': 1.05, 'Q': 1.05, 'U': 1.05, 'X': 1.05, 'J': 1.05, 'F': 1.05, 'H': 1.05}[L['who']]
+    gain = {'N': 1.0, 'M': 1.0, 'D': 1.1, 'V': 1.05, 'E': 1.0, 'S': 1.05, 'K': 1.05, 'B': 1.05, 'T': 1.05, 'C': 1.05, 'W': 1.05, 'R': 1.05, 'I': 1.05, 'G': 1.05, 'Z': 1.05, 'Y': 1.05, 'Q': 1.05, 'U': 1.05, 'X': 1.05, 'J': 1.05, 'F': 1.05, 'H': 1.05, 'P': 1.05, 'A': 1.05}[L['who']]
     fx = (',' + L['fx']) if L.get('fx') else ''
     fc.append(f"[{i}:a]loudnorm=I=-17:TP=-1.5:LRA=7,aresample=44100{fx},pan=stereo|c0=c0|c1=c0,volume={gain},adelay={ms}|{ms}[v{i}]"); labs.append(f"[v{i}]")
 fc.append(''.join(labs) + f"amix=inputs={len(labs)}:normalize=0:duration=longest,apad=whole_dur={total}[a]")
