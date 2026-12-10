@@ -41,12 +41,13 @@ const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return 
 const DATA = JSON.parse(readFileSync(path.join(B, 'lines.json'), 'utf8'));
 const L = Object.fromEntries(DATA.lines.map((l) => [l.id, l]));
 const w = (id, word, n = 0) => { const r = L[id].words.filter((x) => nm(x[0]) === nm(word))[n]; if (!r) throw new Error('palabra no encontrada ' + id + ' ' + word); return r[1]; };
-const DUR = L.f1.end + 1.7;
 const T = Object.fromEntries(Object.keys(L).map((k) => [k + 'A', L[k].start]));
 Object.assign(T, { slateA: L.i1.end + 0.15 });
 T.slateEnd = T.slateA + 3.7; T.homeA = 9999; T.closeA = 9999; T.openA = 9999; T.walks = [[0, 0.01]];
-T.crashA = w('e4', 'estruendo') - 0.12; T.vote = L.f1.start; T.glitchA = L.f1.end + 0.1; T.cta1 = w('f1', 'Comenta'); T.cta2 = w('f1', 'comparte'); T.cta3 = w('f1', 'sígueme');
-T.scenes = [T.slateEnd, T.a2A, T.a3A, T.a4A, T.a5A, T.a6A, T.a7A, T.a8A, T.a9A, T.a10A, T.a11A, T.a12A, T.c1A, T.c2A, T.c3A, T.c4A, T.c5A, T.c6A, T.c7A, T.c8A, T.c9A, T.b1A, T.b2A, T.b3A, T.c10A, T.c11A, T.d1A, T.d2A, T.d3A, T.d4A, T.d5A, T.d6A, T.d7A, T.e1A, T.e3A, T.e4A, T.e5A, T.f1A];
+T.crashA = w('e4', 'estruendo') - 0.12; T.g0 = L.f0.end - 0.6; T.g1 = L.f0.end + 1.0; T.glitchA = T.g0 + 0.9; T.vote = L.f0.end + 1.9;
+T.cta1 = T.vote + 3.4; T.cta2 = T.vote + 4.8; T.cta3 = T.vote + 6.2;
+const DUR = T.vote + 10.5;
+T.scenes = [T.slateEnd, T.a2A, T.a3A, T.a4A, T.a5A, T.a6A, T.a7A, T.a8A, T.a9A, T.a10A, T.a11A, T.a12A, T.c1A, T.c2A, T.c3A, T.c4A, T.c5A, T.c6A, T.c7A, T.c8A, T.c9A, T.b1A, T.b2A, T.b3A, T.c10A, T.c11A, T.d1A, T.d2A, T.d3A, T.d4A, T.d5A, T.d6A, T.d7A, T.e1A, T.e3A, T.e4A, T.e5A, T.f0A];
 writeFileSync(path.join(B, 'timeline.json'), JSON.stringify({ T, DUR }));
 const pose = makeDirector({ L, T, DUR });
 const FULL = JSON.parse(JSON.stringify(LOOK));

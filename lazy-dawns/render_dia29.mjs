@@ -41,12 +41,13 @@ const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return 
 const DATA = JSON.parse(readFileSync(path.join(B, 'lines.json'), 'utf8'));
 const L = Object.fromEntries(DATA.lines.map((l) => [l.id, l]));
 const w = (id, word, n = 0) => { const r = L[id].words.filter((x) => nm(x[0]) === nm(word))[n]; if (!r) throw new Error('palabra no encontrada ' + id + ' ' + word); return r[1]; };
-const DUR = L.f1.end + 1.7;
 const T = Object.fromEntries(Object.keys(L).map((k) => [k + 'A', L[k].start]));
 Object.assign(T, { slateA: L.i1.end + 0.15 });
 T.slateEnd = T.slateA + 3.7; T.homeA = 9999; T.closeA = 9999; T.openA = 9999; T.walks = [[0, 0.01]];
-T.crashA = w('e4', 'estruendo') - 0.12; T.vote = L.f1.start; T.glitchA = L.f1.end + 0.1; T.cta1 = w('f1', 'Comenta'); T.cta2 = w('f1', 'comparte'); T.cta3 = w('f1', 'sígueme');
-T.scenes = [T.slateEnd, T.a2A, T.a3A, T.a4A, T.a5A, T.a6A, T.a7A, T.a8A, T.a9A, T.a10A, T.a11A, T.a12A, T.c1A, T.c2A, T.c3A, T.c4A, T.c5A, T.c6A, T.c7A, T.c8A, T.c9A, T.b1A, T.b2A, T.b3A, T.c10A, T.c11A, T.d1A, T.d2A, T.d3A, T.d4A, T.d5A, T.d6A, T.d7A, T.e1A, T.e3A, T.e4A, T.e5A, T.f1A];
+T.crashA = w('e4', 'estruendo') - 0.12; T.g0 = L.f0.end - 0.6; T.g1 = L.f0.end + 1.0; T.glitchA = T.g0 + 0.9; T.vote = L.f0.end + 1.9;
+T.cta1 = T.vote + 3.4; T.cta2 = T.vote + 4.8; T.cta3 = T.vote + 6.2;
+const DUR = T.vote + 10.5;
+T.scenes = [T.slateEnd, T.a2A, T.a3A, T.a4A, T.a5A, T.a6A, T.a7A, T.a8A, T.a9A, T.a10A, T.a11A, T.a12A, T.c1A, T.c2A, T.c3A, T.c4A, T.c5A, T.c6A, T.c7A, T.c8A, T.c9A, T.b1A, T.b2A, T.b3A, T.c10A, T.c11A, T.d1A, T.d2A, T.d3A, T.d4A, T.d5A, T.d6A, T.d7A, T.e1A, T.e3A, T.e4A, T.e5A, T.f0A];
 writeFileSync(path.join(B, 'timeline.json'), JSON.stringify({ T, DUR }));
 const pose = makeDirector({ L, T, DUR });
 const FULL = JSON.parse(JSON.stringify(LOOK));
@@ -591,19 +592,24 @@ const crashShot = (t, u) => { const rb = Math.sin(t * 9) > 0; let o = roofBack(t
   return o; };
 
 // ---------- tarjeta final ----------
-const endBg29 = (t, k) => `<defs><radialGradient id="ec29" cx="0.5" cy="0.4" r="0.85"><stop offset="0" stop-color="#1a0c24"/><stop offset="0.6" stop-color="#0a0612"/><stop offset="1" stop-color="#03030a"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#ec29)" opacity="${k}"/><g opacity="${k}">${beam(-40, 1960, -68 + 8 * Math.sin(t * 1.3), 2300, 240, 'rayC', 0.26)}${beam(1120, 1960, -112 - 8 * Math.sin(t * 1.1), 2300, 240, 'rayRd', 0.2)}${rainLayer(t, 80, 0.2, 80, 0.2, 77, 2)}<g transform="translate(540,420) scale(0.8)" opacity="0.5">${mFig(0, 640, 0.5, t, { eyeGlow: false })}</g>${Array.from({ length: 9 }, (_, i) => `<text x="${f(rnd(i + 70) * 960 + 60)}" y="${f(((t * (50 + i * 11) + rnd(i) * 2200) % 2300) - 100)}" font-family="Anton" font-size="${f(80 + rnd(i + 3) * 120)}" fill="#c4162a" opacity="0.14" transform="rotate(${f(Math.sin(t * 0.7 + i) * 18)})">?</text>`).join('')}</g>`;
-function endCard(t) { const k = clamp((t - T.vote) / 0.6); if (k <= 0) return ''; let s = endBg29(t, k);
-  const hd = (txt, y, fs, col) => `<text x="540" y="${y - 24 * (1 - ease(k))}" font-family="Anton" font-size="${fitFs(txt, 900, fs)}" text-anchor="middle" fill="${col}" stroke="${OUT}" stroke-width="14" paint-order="stroke" opacity="${k}" letter-spacing="2">${txt}</text>`;
-  s += hd('¿QUIÉN ES', 640, 120, '#fff') + hd('M?', 800, 260, '#ff3a4a');
-  s += `<text x="540" y="1000" font-family="Anton" font-size="${fitFs('COMENTA TU RESPUESTA', 880, 64)}" text-anchor="middle" fill="#ffe14d" stroke="${OUT}" stroke-width="10" paint-order="stroke" opacity="${f4(k * (0.7 + 0.3 * Math.sin(t * 5)))}">COMENTA TU RESPUESTA</text>`;
+const endBg29 = (t, k) => `<defs><radialGradient id="ec29" cx="0.5" cy="0.4" r="0.85"><stop offset="0" stop-color="#1a0c24"/><stop offset="0.6" stop-color="#0a0612"/><stop offset="1" stop-color="#03030a"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#ec29)" opacity="${k}"/><defs><filter id="bl3" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="40"/></filter></defs><g opacity="${k}">${beam(-40, 1960, -68 + 8 * Math.sin(t * 1.3), 2300, 240, 'rayC', 0.26)}${beam(1120, 1960, -112 - 8 * Math.sin(t * 1.1), 2300, 240, 'rayRd', 0.2)}${rainLayer(t, 80, 0.2, 80, 0.2, 77, 2)}</g>`;
+function endCard(t) { const k = clamp((t - T.vote) / 1.0); if (k <= 0) return ''; let s = endBg29(t, k);
+  const e = (x0, d = 0.5) => clamp((t - x0) / d);
+  const txt = (str, y, fs, col, w, sw, a, extra = '') => { const sz = fitFs(str, w, fs); return `<text x="540" y="${f(y + 18 * (1 - ease(a)))}" font-family="Anton" font-size="${sz}" text-anchor="middle" fill="${col}" stroke="${OUT}" stroke-width="${sw}" paint-order="stroke" opacity="${f4(a)}" ${extra}>${str}</text>`; };
+  const c0 = e(T.vote + 0.5, 0.8), c1d = e(T.vote + 2.0, 0.6);
+  const pulse = 0.82 + 0.18 * Math.sin(t * 3.2);
+  s += `<g opacity="${f4(c0)}"><ellipse cx="540" cy="560" rx="520" ry="150" fill="#c4162a" opacity="${f4(0.22 * pulse)}" filter="url(#bl3)"/></g>`;
+  s += txt('CONTINUARÁ…', 590, 170, '#ffffff', 920, 16, c0, 'letter-spacing="3"');
+  s += `<rect x="${f(540 - 300 * ease(c1d))}" y="690" width="${f(600 * ease(c1d))}" height="5" fill="#ff3a4a" opacity="${f4(c1d)}"/>`;
+  s += txt('DÍA 30 · EL GRAN FINAL', 820, 84, '#ffe14d', 900, 12, c1d, 'letter-spacing="2"');
   const c1 = pop(t, T.cta1, 0.3), c2 = pop(t, T.cta2, 0.3), c3 = pop(t, T.cta3, 0.3);
   const chat = `<path d="M-352,-18 h60 a10,10 0 0 1 10,10 v22 a10,10 0 0 1 -10,10 h-34 l-16,14 v-14 h-10 a10,10 0 0 1 -10,-10 v-22 a10,10 0 0 1 10,-10Z" fill="#fff" stroke="${OUT}" stroke-width="5" transform="translate(0,-4)"/>`;
   const share = `<g transform="translate(-338,0)"><circle r="32" fill="#1fd0a0" stroke="${OUT}" stroke-width="5"/><circle cx="-11" cy="0" r="6.5" fill="#fff"/><circle cx="10" cy="-12" r="6.5" fill="#fff"/><circle cx="10" cy="12" r="6.5" fill="#fff"/><path d="M-11,0 L10,-12 M-11,0 L10,12" stroke="#fff" stroke-width="3.6"/></g>`;
   const fol = `<circle cx="-338" cy="0" r="30" fill="#ff4d8d" stroke="${OUT}" stroke-width="5"/><path d="M-338,-14 v28 M-352,0 h28" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`;
-  if (c1 > 0) s += cta(1260, '#ffe14d', chat, 'COMENTA QUIÉN ES M', c1);
-  if (c2 > 0) s += cta(1380, '#7dffcf', share, 'COMPARTE ESTE VIDEO', c2 * (1 + 0.04 * Math.sin(t * 8) * clamp((t - T.cta2) / 0.6)));
-  if (c3 > 0) s += cta(1500, '#fff', fol, 'SÍGUEME: EL GRAN FINAL', c3);
-  const ex = clamp((t - T.cta2) / 0.5); if (ex > 0) { const pu = 1 + 0.06 * Math.sin(t * 7); s += `<g opacity="${ex.toFixed(2)}">${[0, 1, 2].map((i) => { const ph = ((t * 0.7 + i / 3) % 1); return `<circle cx="540" cy="1740" r="${f(80 + ph * 150)}" fill="none" stroke="#7dffcf" stroke-width="${f(8 * (1 - ph) + 1)}" opacity="${(0.7 * (1 - ph)).toFixed(2)}"/>`; }).join('')}<g transform="translate(540,1740) scale(${pu.toFixed(3)})"><circle r="74" fill="#1fd0a0" stroke="${OUT}" stroke-width="8"/><circle cx="-22" cy="0" r="12" fill="#fff"/><circle cx="20" cy="-24" r="12" fill="#fff"/><circle cx="20" cy="24" r="12" fill="#fff"/><path d="M-22,0 L20,-24 M-22,0 L20,24" stroke="#fff" stroke-width="7"/></g></g>`; }
+  if (c1 > 0) s += cta(1100, '#ffe14d', chat, 'Comenta quién crees que es M', c1);
+  if (c2 > 0) s += cta(1250, '#7dffcf', share, 'Comparte este video', c2 * (1 + 0.04 * Math.sin(t * 8) * clamp((t - T.cta2) / 0.6)));
+  if (c3 > 0) s += cta(1400, '#fff', fol, 'Sígueme', c3);
+  const ex = clamp((t - T.cta2) / 0.5); if (ex > 0) { const pu = 1 + 0.06 * Math.sin(t * 7); s += `<g opacity="${ex.toFixed(2)}">${[0, 1, 2].map((i) => { const ph = ((t * 0.7 + i / 3) % 1); return `<circle cx="540" cy="1680" r="${f(80 + ph * 120)}" fill="none" stroke="#7dffcf" stroke-width="${f(8 * (1 - ph) + 1)}" opacity="${(0.7 * (1 - ph)).toFixed(2)}"/>`; }).join('')}<g transform="translate(540,1680) scale(${pu.toFixed(3)})"><circle r="74" fill="#1fd0a0" stroke="${OUT}" stroke-width="8"/><circle cx="-22" cy="0" r="12" fill="#fff"/><circle cx="20" cy="-24" r="12" fill="#fff"/><circle cx="20" cy="24" r="12" fill="#fff"/><path d="M-22,0 L20,-24 M-22,0 L20,24" stroke="#fff" stroke-width="7"/></g></g>`; }
   return s; }
 
 // ---------- lista de planos ----------
@@ -639,8 +645,8 @@ S_(T.d4A, T.d4A + 4.2, 'roofTwo', [1.3, 520, 1060], [1.9, 400, 1000]); S_(T.d4A 
 S_(T.d5A, T.d6A, 'roofMlow', [2.1, MX, 980], [2.5, MX, 960], { sh: 2 }); S_(T.d6A, T.d7A, 'roofTwoHug', [1.8, 400, 1000], [2.4, 400, 980], { sh: 1 }); S_(T.d7A, T.e1A, 'roofLz2', [1.9, 400, FACE - 10], [2.4, 400, FACE - 20], { sh: 1 });
 S_(T.e1A, T.e3A, 'roofMcry', [2.2, MX, 960], [2.8, MX, 920], { sh: 1 });
 S_(T.e3A, T.e3A + 2.6, 'roofRope', [1.6, 640, 1130], [2.1, 650, 1120], { sh: 1 }); S_(T.e3A + 2.6, T.e3A + 4.4, 'roofTwoHug', [2.2, 400, 1020], [2.6, 400, 1000]); S_(T.e3A + 4.4, T.crashA, 'knifeCU', [2.4, 650, 1090], [3.2, 650, 1110]);
-S_(T.crashA, T.e5A, 'crash', [1.0, 700, 1100], [1.3, 740, 1120], { sh: 14 }); S_(T.e5A, T.f1A, 'police', [1.2, 700, 1120], [1.5, 640, 1100], { sh: 8 });
-S_(T.f1A, DUR + 2, 'endcard', [1, 540, 960], [1, 540, 960]);
+S_(T.crashA, T.e5A, 'crash', [1.0, 700, 1100], [1.3, 740, 1120], { sh: 14 }); S_(T.e5A, T.f0A, 'police', [1.2, 700, 1120], [1.5, 640, 1100], { sh: 8 }); S_(T.f0A, T.g1, 'roofMlow', [2.1, MX, 980], [2.9, MX, 930], { sh: 3 });
+S_(T.g1, DUR + 2, 'endcard', [1, 540, 960], [1, 540, 960]);
 const shotAt = (t) => SHOTS.find((s) => t >= s.a && t < s.b) || SHOTS[SHOTS.length - 1];
 const TRANS = SHOTS.filter((s) => s.a > 0.5 && s.id !== 'endcard').map((s) => [s.a, 'cut2', 0.14]);
 function camAt(t) { const s = shotAt(t); const u = clamp((t - s.a) / Math.max(0.01, s.b - s.a)); const e = smooth(u);
@@ -684,7 +690,8 @@ function drawShot(S, t, ta, u) { let bg = '', fg = '', fx = '', tn = null; const
   return { bg, fg, fx, tn }; }
 
 // ---------- glitch final: camara cortada ----------
-function glitchPass(png, t) { const g0 = T.glitchA - 0.9, k = clamp((t - g0) / (DUR - g0)); const dark = clamp((t - (DUR - 0.28)) / 0.2);
+const blackFrame = (t) => { const seed = Math.floor(t * 60); const R = (i) => rnd(seed * 7 + i); return new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#000"/><image href="${grainPng}" width="${W}" height="${H}" x="${f(R(1) * 200 - 100)}" y="${f(R(2) * 200 - 100)}" opacity="0.12"/></svg>`, ropt).render().asPng(); };
+function glitchPass(png, t) { const g0 = T.g0, k = clamp((t - g0) / (T.g1 - g0)); const dark = clamp((t - (T.g1 - 0.3)) / 0.25);
   const ib = 'data:image/png;base64,' + Buffer.from(png).toString('base64'); const seed = Math.floor(t * 60); const R = (i) => rnd(seed * 13 + i);
   const strips = Array.from({ length: Math.round(4 + 14 * k) }, (_, i) => { const y = Math.floor(R(i) * (H - 120)), hh = 14 + Math.floor(R(i + 40) * (60 + 150 * k)), dx = (R(i + 80) - 0.5) * (80 + 520 * k); return `<g clip-path="url(#gcl${i})"><image href="${ib}" width="${W}" height="${H}" x="${f(dx)}"/></g><clipPath id="gcl${i}"><rect x="0" y="${y}" width="${W}" height="${hh}"/></clipPath>`; }).join('');
   const sp = 10 + 40 * k;
@@ -697,6 +704,7 @@ function glitchPass(png, t) { const g0 = T.glitchA - 0.9, k = clamp((t - g0) / (
     <rect width="${W}" height="${H}" fill="#000" opacity="${f4(dark)}"/></svg>`; }
 
 function frame(t) {
+  if (t >= T.g1 && t < T.vote) return blackFrame(t);
   const inSlate = t >= T.slateA && t < T.slateEnd; const S = shotAt(t); const ta = slowT(t); const cam = camAt(t);
   const needLazy = !inSlate && (S.id.startsWith('roof') || S.id === 'knifeCU' || ['livDet', 'livDet2', 'livDet3', 'livLazy', 'lazyHear', 'lazyDizzy', 'mist', 'lazyFall'].includes(S.id));
   const lzInner = needLazy ? lazySvg(t, { yaw: undefined }) : '';
@@ -706,7 +714,7 @@ function frame(t) {
   const par = (f2) => `translate(540,960) scale(${1 + (cam.z - 1) * f2}) translate(${-(540 + (cam.x - 540) * f2)},${-(960 + (cam.y - 960) * f2)})`;
   const worldInner = `<g transform="rotate(${f4(cam.roll)} 540 960)"><g transform="${par(0.85)}">${r.bg}</g><g transform="translate(540,960) scale(${cam.z}) translate(${-cam.x},${-cam.y})">${r.fg}</g></g>`;
   const tr = transitionAt(t); const world0 = tr.on ? `<g transform="translate(540,960) scale(${tr.sc}) translate(-540,-960)">${worldInner}</g><rect width="${W}" height="${H}" fill="#fff" opacity="${tr.fl}"/>` : worldInner;
-  const lg = lightning(t) * 0.7; const hasCap = t < T.vote && !inSlate;
+  const lg = lightning(t) * 0.7; const hasCap = t < T.g1 && !inSlate;
   const isMem = S.id.startsWith('mem'); const quiet = t >= T.e3A + 4.4 && t < T.crashA;
   const vk = ['roofMlow', 'roofMcry', 'doorM', 'vent', 'lazyDizzy', 'boilEyes', 'knifeCU'].includes(S.id) ? 1.0 : 0.8;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${charDefs}${worldAlldefs()}${MDEFS}${FDEFS}${DEFS25}${DEFS28}${DEFS29}${DADDEF}<defs><g id="lzSrc">${lzInner}</g></defs>
@@ -716,7 +724,7 @@ function frame(t) {
     ${hasCap ? captions(t) : ''}${t >= T.vote ? endCard(t) : ''}
     <image href="${grainPng}" width="${W}" height="${H}"/></svg>`;
   let png = new Resvg(svg, ropt).render().asPng();
-  if (t >= T.glitchA - 0.9) png = new Resvg(glitchPass(png, t), ropt).render().asPng();
+  if (t >= T.g0 && t < T.g1 + 0.05) png = new Resvg(glitchPass(png, t), ropt).render().asPng();
   return png;
 }
 if (process.argv[2] === 'preview') {
