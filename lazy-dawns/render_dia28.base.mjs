@@ -47,7 +47,7 @@ const T = { slateA: L.i1.end + 0.2, l1A: L.l1.start, l2A: L.l2.start, l3A: L.l3.
   uncovA: w('l2', 'fotografía') - 0.5, xA: w('l3', 'gran') - 0.05, xEnd: w('l3', 'X') + 0.2, notA: w('l3', 'sabía') - 0.1,
   danteA: w('l7', 'Dante') - 0.1, circA: w('l7', 'Dante') - 0.9, heardA: w('l4', 'reconoce') - 0.2,
   stringA: w('l8', 'aliado') - 0.2, womanA: w('l8', 'mujer') - 0.1, feetA: w('l8', 'pies') - 0.3,
-  falseA: w('l6', 'cayó') - 0.2, phoneA: L.l12.end + 0.25, hotelA: w('l13', 'atado') - 0.9, kickA: w('l13', 'atado') - 0.15, revealA: w('l13', 'sucio') - 0.2,
+  falseA: w('l6', 'cayó') - 0.2, phoneA: L.l12.end + 0.25, hotelA: w('l13', 'Estaba') - 0.1, corrA: w('l13', 'hotel'), kickA: w('l13', 'oscuras') + 0.3, revealA: w('l13', 'sucio') - 0.15,
   betrayA: w('l14', 'traicionó') - 0.1, heartA: w('l15', 'detuvo') - 0.15, askA: w('l15', 'Dirá') - 0.3,
   vote: w('l15', 'Dirá') - 0.3, optA: w('l15', 'verdad'), optB: w('l15', 'mentirá'), cta1: w('l16', 'Comenta'), cta2: w('l16', 'comparte'), cta3: w('l16', 'sígueme') };
 T.slateEnd = T.slateA + 3.7; T.homeA = 9999; T.closeA = 9999; T.openA = 9999; T.walks = [[0, 0.01]];
