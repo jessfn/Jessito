@@ -1,6 +1,6 @@
 // Hoja de personajes NIÑOS (Dia 30, flashback de la escuela) + Will adulto de referencia.
 import { Resvg } from '@resvg/resvg-js'; import { writeFileSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { SK, renderCharacter as rc, defaultPose as dp, ALLDEFS, FIT, applyBody, SHOE, NAILS, OUTLN, LOOK } from './rig2d/character.mjs'; import { resetFace } from './face_final.mjs'; import { defs } from './lazy_lib.mjs';
+import { SK, renderCharacter as rc, defaultPose as dp, ALLDEFS, FIT, applyBody, SHOE, NAILS, OUTLN, LOOK, MK, JAW, FACEK } from './rig2d/character.mjs'; import { resetFace } from './face_final.mjs'; import { EYEX } from './rig.mjs'; import { defs } from './lazy_lib.mjs';
 import { drawWill } from './chars17.mjs'; import { drawDustin } from './chars14.mjs'; import { drawMariFront } from './chars20.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)); const FD = path.join(here, '../assets/fonts/');
 const ropt = { font: { fontFiles: ['Anton-Regular.ttf', 'Bungee-Regular.ttf', 'Righteous-Regular.ttf'].map((f) => FD + f), loadSystemFonts: true, defaultFontFamily: 'Inter' } };
@@ -14,13 +14,15 @@ const classroom = `<rect x="0" y="560" width="520" height="220" fill="#3a2a1e"/>
 const ground = (y = 738) => `<ellipse cx="260" cy="${y}" rx="150" ry="16" fill="#000" opacity="0.4"/>`;
 const tiles = [];
 // 1) Lazy nina (rig2d): estilo dia 1, vestido escolar azul, cuerpo reducido
-{ resetFace(); applyBody({ legLen: 0.6, legW: 1.05, armW: 1, armLen: 0.72 }); FIT.on = true; FIT.kind = 'blazerB'; FIT.pal = ['#3a5aa8', '#243e7e', '#142250']; Object.assign(LOOK, { found: 0, swL: 0, swR: 0, liner: 0.25, wing: 0, lash: 0.35, lsL: 0.4, lsR: 0.4, blush: 0.45, contour: 0.1, highlight: 0.3, shadow: 0.2 }); SHOE.on = true; SHOE.kind = 'sneaker'; NAILS.on = false; OUTLN.none = true;
-  const P = dp(); P.eyes.lookX = 0.1; P.mouth.smile = 0.6; P.mouth.open = 0.05; P.hair.t = 1; P.skirt.t = 1; P.hairOv = { hd: 'twin', tv: 'lowb2', len: 0.45, shine: 1, cp: 1, grow: 1 };
+{ resetFace(); applyBody({ legLen: 0.6, legW: 1.5, armW: 1.45, armLen: 0.72, tw: 1.3, hipW: 1.7 }); JAW.w = 1.25; JAW.cheek = 1.5; JAW.noLines = true; JAW.light = 0.3; FIT.on = true; FIT.kind = 'dressA'; FIT.pal = ['#3a5aa8', '#243e7e', '#142250']; SHOE.on = true; SHOE.kind = 'sneaker'; NAILS.on = false; OUTLN.none = true;
+  const LK0 = JSON.parse(JSON.stringify(LOOK)), MK0 = { ...MK }, EY0 = { sx: EYEX.sx, sy: EYEX.sy };
+  Object.assign(LOOK, { found: 0, contour: 0, highlight: 0, blush: 0, shadow: 0, swL: 0, swR: 0, liner: 0, linerL: 0, linerR: 0, lsL: 0.15, lsR: 0.15, lash: 0.2, wing: 0, glitter: 0, sparkle: 0, mole: 0 }); MK.lips = 0; MK.lipColor = '#c98a7a'; EYEX.sx = 1.12; EYEX.sy = 1.2;
+  const P = dp(); P.eyes.lookX = 0.1; P.eyes.wide = 0.35; P.mouth.smile = 0.6; P.mouth.open = 0.05; P.hair.t = 1; P.skirt.t = 1; P.hairOv = { lacio: 'C2', len: 0.18, shine: 1, cp: 1, grow: 1 };
   const bottom = SK.ankleL[1] + 118, cut = 470, s = 0.72, H = cut + (bottom - cut) * s;
   const lz = `<g transform="translate(512,${cut}) scale(${s}) translate(-512,${-cut})">${rc(P)}</g>`; const head = rc(P);
   const id = ++CID; const k = 600 / 600; const body = `<defs><clipPath id="kh${id}"><rect x="0" y="0" width="1024" height="${cut}"/></clipPath><clipPath id="kb${id}"><rect x="0" y="${cut}" width="1024" height="1400"/></clipPath></defs><g clip-path="url(#kh${id})">${head}</g><g clip-path="url(#kb${id})">${lz}</g>`;
-  const vbH = H + 60, vbW = vbH * 520 / 780; tiles.push(['LAZY NIÑA', 'Estilo del Día 1 · uniforme azul, coletas bajas', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${512 - vbW / 2} 0 ${vbW} ${vbH}" width="520" height="780">${defs('e3d')}${ALLDEFS}${bgT('#2a2036', '#4a3a2e').replace(/width="520" height="780"/, `x="0" y="0" width="1024" height="${vbH + 100}"`)}<ellipse cx="512" cy="${H + 10}" rx="${vbW * 0.3}" ry="18" fill="#000" opacity="0.4"/>${body}</svg>`]);
-  FIT.on = false; FIT.pal = null; SHOE.on = false; OUTLN.none = false; applyBody({}); }
+  const vbH = H + 60, vbW = vbH * 520 / 780; tiles.push(['LAZY NIÑA', 'Llenita, sin maquillaje, cabello corto · vestido escolar azul', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${512 - vbW / 2} 0 ${vbW} ${vbH}" width="520" height="780">${defs('e3d')}${ALLDEFS}${bgT('#2a2036', '#4a3a2e').replace(/width="520" height="780"/, `x="0" y="0" width="1024" height="${vbH + 100}"`)}<ellipse cx="512" cy="${H + 10}" rx="${vbW * 0.3}" ry="18" fill="#000" opacity="0.4"/>${body}</svg>`]);
+  FIT.on = false; FIT.pal = null; SHOE.on = false; OUTLN.none = false; applyBody({}); Object.assign(LOOK, LK0); Object.assign(MK, MK0); EYEX.sx = EY0.sx; EYEX.sy = EY0.sy; JAW.w = 1; JAW.cheek = 0; JAW.noLines = false; JAW.light = 0; }
 const sheetTile = (name, d, inner, bg, extra = '') => tiles.push([name, d, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 780" width="520" height="780">${defs('e3d')}${bg}${extra}${inner}</svg>`]);
 // 2) Mari nina
 { const raw = drawMariFront({ mood: 'happy', t: 0, part: 'body', hands: 'none' }); const sc = sub(raw.replace(/<path[^>]*stroke="#a98655"[^>]*\/>/g, ''), [['#22d3ee', '#e8e4f4'], ['#3b4cca', '#26325a'], ['#ff4d8d', '#f4f4f8']]);
