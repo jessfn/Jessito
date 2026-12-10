@@ -344,3 +344,8 @@ Cada voto ofrece 2 opciones del banco de abajo (las que no hayan ganado se recic
 - Votación propuesta: ¿Dante dice la verdad o miente? Día 29 = gran final (grabaciones/cámaras), Día 30 = sueño de la pasarela.
 - Día 28 ajustes: voces NUEVAS para personajes nuevos (detective 'P' = River, papá de Lazy 'A' = Bill). En la foto solo se ven unos pies pequeños tachados con X (no el niño). La foto se le CAYÓ a M (no la dejó a propósito).
 - Día 28: los pies de la foto NO indican género (calzado/medias neutros; sin vestido ni zapatos de niña/niño).
+
+### Día 28 — "La foto" (pipeline)
+- `assemble28.py` genera `render_dia28.mjs` desde `render_dia28.base.mjs` + `r28_p1..p5.mjs` (correr tras cualquier edición, luego `node --check`). `director_d28.mjs`, `chars28.mjs` (detective, papá), `gen_d28_assets.py` (SFX + música), `build_audio_dia28.py`, `resume_dia28.sh`, `prev28.sh` (hojas de contacto). Portada: `node build_cover2.mjs one d28`.
+- resvg: no usar `opacity` en rects diminutos con zoom alto (panic geom.rs); usar `fill-opacity`.
+- Pendientes conocidos: mancha gris en la mejilla de Lazy, poses rígidas de extras, foto/Dante/mujer simplificados, cuarto de hotel algo plano.
