@@ -64,9 +64,9 @@ base = 1 + len(mlabs); labs = []
 for k, (f, t, v, dur) in enumerate(ev):
     inp += ['-i', S + f + '.mp3']; i = base + k; ms = int(max(0, t) * 1000)
     fc.append((f"[{i}:a]atrim=0:{dur:.2f},asetpts=PTS-STARTPTS,afade=t=out:st={max(0.05, dur - 0.15):.2f}:d=0.15,volume={v},adelay={ms}|{ms}[e{k}]") if dur else f"[{i}:a]volume={v},adelay={ms}|{ms}[e{k}]"); labs.append(f"[e{k}]")
-fc.append(''.join(mlabs) + f"amix=inputs={len(mlabs)}:normalize=0:duration=longest,apad=whole_dur={D},volume=0.38[mus]")
-fc.append(''.join(labs) + f"amix=inputs={len(labs)}:normalize=0:duration=longest,apad=whole_dur={D},volume=0.55[sfx0]")
-fc.append("[sfx0]asplit=1[sfxa]"); fc.append("[0:a]asplit=3[vo][vsc][vsc2]"); fc.append("[mus][vsc]sidechaincompress=threshold=0.01:ratio=14:attack=10:release=500[mduck]"); fc.append("[sfxa][vsc2]sidechaincompress=threshold=0.01:ratio=6:attack=10:release=350[sfx]")
-fc.append(f"[vo]acompressor=threshold=0.05:ratio=3:attack=5:release=120:makeup=3,volume=1.9[vo2];[vo2][mduck][sfx]amix=inputs=3:normalize=0:duration=longest,alimiter=limit=0.95,atrim=0:{D},afade=t=out:st={D - 1.2:.2f}:d=1.2[a]")
+fc.append(''.join(mlabs) + f"amix=inputs={len(mlabs)}:normalize=0:duration=longest,apad=whole_dur={D},volume=0.7[mus]")
+fc.append(''.join(labs) + f"amix=inputs={len(labs)}:normalize=0:duration=longest,apad=whole_dur={D},volume=1.0[sfx0]")
+fc.append("[sfx0]asplit=1[sfxa]"); fc.append("[0:a]asplit=3[vo][vsc][vsc2]"); fc.append("[mus][vsc]sidechaincompress=threshold=0.02:ratio=4:attack=15:release=450[mduck]"); fc.append("[sfxa][vsc2]sidechaincompress=threshold=0.02:ratio=2.5:attack=15:release=350[sfx]")
+fc.append(f"[vo]acompressor=threshold=0.05:ratio=3:attack=5:release=120:makeup=3,volume=1.75[vo2];[vo2][mduck][sfx]amix=inputs=3:normalize=0:duration=longest,alimiter=limit=0.95,atrim=0:{D},afade=t=out:st={D - 1.2:.2f}:d=1.2[a]")
 r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + inp + ['-filter_complex', ';'.join(fc), '-map', '[a]', '-ac', '2', '-ar', '48000', 'build/dia28/audio_final.wav'], capture_output=True, text=True)
 print(r.stderr[-1500:] or 'audio ok', len(ev), 'efectos')
