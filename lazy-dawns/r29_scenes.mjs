@@ -255,6 +255,13 @@ function glitchPass(png, t) { const g0 = T.g0, k = clamp((t - g0) / (T.g1 - g0))
     <rect width="${W}" height="${H}" fill="#000" opacity="${f4(dark)}"/></svg>`; }
 
 function frame(t) {
+  if (process.env.COVER29) { const tt = T.d4A + 3.2, ta = tt; const lzInner = lazySvg(tt, { yaw: undefined }); const rw = roofWorld(tt, ta, { mx: 700 });
+    const tear = (x, y, k) => `<path d="M${f(x)},${f(y)} q-7,14 0,22 q7,-8 0,-22Z" fill="#bfe4ff" fill-opacity="0.85" stroke="#fff" stroke-opacity="0.6" stroke-width="2" transform="translate(0,${f(k * 30)})"/>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${charDefs}${worldAlldefs()}${MDEFS}${FDEFS}${DEFS25}${DEFS28}${DEFS29}${DADDEF}<defs><g id="lzSrc">${lzInner}</g></defs>
+      ${roofBack(ta)}<ellipse cx="540" cy="1250" rx="620" ry="560" fill="url(#glowB)" opacity="0.28"/><g transform="translate(0,125)">${roofFg(tt, ta)}</g><g transform="translate(60,125)">${rw.fg}</g>
+      ${rainLayer(ta, 150, 0.4, 62, 0.2, 5, 2.2)}${rainLayer(ta, 60, 0.28, 130, 0.2, 45, 4, '#e0eaff', 2100)}${flare(900, 1300, 0.8, 0.14)}
+      <rect width="${W}" height="${H}" fill="#0a1230" opacity="0.14"/>${vignette28(1.0)}<image href="${grainPng}" width="${W}" height="${H}"/></svg>`;
+    return new Resvg(svg, ropt).render().asPng(); }
   if (t >= T.g1 && t < T.vote) return blackFrame(t);
   const inSlate = t >= T.slateA && t < T.slateEnd; const S = shotAt(t); const ta = slowT(t); const cam = camAt(t);
   const needLazy = !inSlate && (S.id.startsWith('roof') || S.id === 'knifeCU' || ['livDet', 'livDet2', 'livDet3', 'livLazy', 'lazyHear', 'lazyDizzy', 'mist', 'lazyFall'].includes(S.id));
