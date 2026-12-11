@@ -26,21 +26,22 @@ SFX = [
  ('wind_chimes_soft', 'soft magical shimmer chimes sparkle swell, warm', 3),
 ]
 MUS = [
+ ('m_roofA', 'tense rooftop suspense film score in heavy rain: low strings, ominous pulsing sub, sparse piano, building dread, no vocals', 40000),
  ('m_title', 'dark suspense opening, low sub drone and slow heartbeat pulse, camera-recording tension, cinematic trailer, no vocals', 8000),
  ('m_child', 'tender nostalgic film score: gentle music box melody with soft piano and warm strings, innocent childhood, sweet and a little sad, slow, gradually swelling with hope, no vocals', 70000),
  ('m_class', 'emotional cinematic cue: hopeful warm strings and piano, nervous heartbeat, builds anticipation, then a sudden drop to heartbreak, no vocals', 30000),
  ('m_dread', 'dread film score: low trembling strings, rain, ominous pulse, tension building to an abrupt stop, no vocals', 18000),
  ('m_cello', 'lonely sad film score: solo cello and muted piano, rain ambience, grief and loneliness, slow, fragile, slowly building melancholy, no vocals', 42000),
- ('m_tragic', 'tragic cinematic strings and piano, emotional apology scene, aching violin melody, trembling, slowly swelling and fading, heartbreaking, no vocals', 30000),
- ('m_invest', 'quiet investigative suspense underscore, low pulsing synth, sparse piano notes, tape-flicker textures, serious and sad, no vocals', 30000),
+ ('m_tragic', 'tragic cinematic strings and piano, emotional apology scene, aching violin melody, trembling, slowly swelling and fading, heartbreaking, no vocals', 100000),
+ ('m_invest', 'quiet investigative suspense underscore, low pulsing synth, sparse piano notes, tape-flicker textures, serious and sad, no vocals', 76000),
  ('m_jail', 'sad slow piano with soft strings, melancholy farewell, hopeful undertone, very emotional, no vocals', 30000),
- ('m_hope', 'hopeful warm film score: gentle strings and piano slowly lifting, healing and forgiveness, a new beginning, sunrise feeling, building to light triumph, no vocals', 30000),
+ ('m_hope', 'hopeful warm film score: gentle strings and piano slowly lifting, healing and forgiveness, a new beginning, sunrise feeling, building to light triumph, no vocals', 94000),
  ('m_epic1', 'modern epic fashion runway electro-swing house track, 120 BPM, driving four on the floor kick, French accordion flavor, then trap hi-hats and 808 bass for New York, cinematic risers, no vocals', 9000),
  ('m_epic2', 'modern epic runway track 120 BPM: Japanese synthwave arpeggios and J-pop energy, then Arabic scale electronic with darbuka drums and strings for Dubai, big drops, no vocals', 9000),
  ('m_epic3', 'modern epic runway track 120 BPM: Brazilian funk carioca electro beat with samba percussion for Rio, then Italian elegant strings with house bass for Milan, euphoric, no vocals', 9000),
  ('m_epic4', 'modern epic runway track 120 BPM: UK garage shuffle beat with deep bass for London, then triumphant Hollywood brass and big drums for Los Angeles, cinematic, no vocals', 9000),
  ('m_epic5', 'modern epic runway track 120 BPM: icy cinematic synths with sleigh bells for winter, then tropical house with steel drums for the beach, joyful, no vocals', 9000),
- ('m_gala', 'huge triumphant finale: full orchestra with epic electronic drums and soaring choir-like pads, emotional, victorious, 120 BPM, builds to a massive climax, then a gentle resolving end, no vocals', 24000),
+ ('m_gala', 'huge triumphant finale: full orchestra with epic electronic drums and soaring choir-like pads, emotional, victorious, 120 BPM, builds to a massive climax, then a gentle resolving end, no vocals', 36000),
  ('m_end', 'dark ambient cliffhanger outro: low evolving drone, tape rewind textures, mysterious pulse, then abrupt hit, no vocals', 14000),
 ]
 which = sys.argv[1]

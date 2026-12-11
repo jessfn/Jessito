@@ -1,5 +1,5 @@
 import subprocess, os, sys, concurrent.futures as cf
-N=int(subprocess.check_output(['node','r30_main.mjs','info']).decode().split()[1]); CH=300; D='build/dia30/chunks'; os.makedirs(D,exist_ok=True)
+N=int(subprocess.check_output(['node','r30_main.mjs','info']).decode().split()[1]); CH=600; D='build/dia30/chunks'; os.makedirs(D,exist_ok=True)
 def run(a,b,out): return subprocess.run(['node','r30_main.mjs',str(a),str(b),out],capture_output=True).returncode==0
 def job(a):
     b=min(N,a+CH); out=f'{D}/c{a:06d}.mp4'
@@ -7,8 +7,8 @@ def job(a):
     if run(a,b,out+'.tmp.mp4'): os.replace(out+'.tmp.mp4',out); return
     # aislar frames malos: subchunks de 30, luego de 1
     parts=[]
-    for s in range(a,b,30):
-        e=min(b,s+30); p=f'{D}/s{s:06d}.mp4'
+    for s in range(a,b,60):
+        e=min(b,s+60); p=f'{D}/s{s:06d}.mp4'
         if run(s,e,p): parts.append(p); continue
         for k in range(s,e):
             q=f'{D}/f{k:06d}.mp4'
