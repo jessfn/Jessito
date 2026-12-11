@@ -178,7 +178,7 @@ add(E('g6'), E('h3'), 'court', (t, u) => { const bang = clamp((t - (S('h2') - 0.
   const gavel = `<g transform="translate(700,${f(1130 - 40 * gv)}) rotate(${f(-30 + 50 * gv)})"><rect x="-70" y="-24" width="140" height="48" rx="8" fill="#6a3a1c" stroke="#1a100a" stroke-width="5"/><rect x="-6" y="24" width="12" height="150" fill="#5a3216"/></g>`;
   const judge = `${shadow(540, 1180, 200)}${who('judge', 540, 1230, 640, { t, mo: spoke(t, ['J2']), still: 1 })}${robeJ(540, 792, 0.95)}`;
   const stand = `<rect x="20" y="1350" width="320" height="420" fill="#5a3a24" stroke="#1a100a" stroke-width="8"/>`;
-  const aud = [0, 1, 2, 3, 4].map((i) => `<g opacity="0.85"><ellipse cx="${80 + i * 230}" cy="1850" rx="70" ry="60" fill="#07060c"/><circle cx="${80 + i * 230}" cy="1760" r="46" fill="#0a0910"/></g>`).join('');
+  const aud = [0, 1, 2, 3, 4].map((i) => `<g><ellipse cx="${80 + i * 230}" cy="1850" rx="70" ry="60" fill="#07060c"/><circle cx="${80 + i * 230}" cy="1760" r="46" fill="#0a0910"/></g>`).join('');
   return { bg: bgCourt() + flag, fg: `${judge}${bench}${gavel}${who('psy', 190, 1700, 760, { t, mo: spoke(t, ['PS']) })}${stand.replace('y="1350"', 'y="1560"').replace('height="420"', 'height="200"')}${who('will', 880, 1750, 700, { t, still: 1, rot: 3, mood: 'worry' })}<g transform="translate(830,1530)"><rect x="-42" y="0" width="84" height="26" rx="12" fill="#8a96a8" stroke="#2a2f3a" stroke-width="5"/></g>${aud}`, fx: gv > 0.5 ? `<rect width="${W}" height="${H}" fill="#fff" opacity="0.12"/>` : '', cam: autoCam(t, E('g6'), E('h3'), { J2: [540, 720], PS: [190, 960], Y: [880, 1030] }, { wide: [540, 1100], dutch: 0.8, sh: 0.5 }), vig: 1 }; });
 
 export { duo, mFig, POSA, rope, knife, MH, MHAND, LZX, MRX, GYR, LZH, M_HEADX, MS, MX0, willFig };
