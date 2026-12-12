@@ -26,7 +26,7 @@ VOICES = {'L': 'cgSgspJ2msm6clMCkdW9', 'SIL': '',
           'P': 'SAz9YHcvj6GT2YYXdXww',   # Detective (nueva): River
           'A': 'pqHfZKP75CvOlQylNhV4',   # Papa de Lazy (nuevo): Bill
           'O': 'cjVigY5qzO86Huf0OWal',   # Oficial de policia (nuevo): Eric
-          'E2': 'ThT5KcBeYPX3keUQqHPh', 'R2': 'EXAVITQu4vr4xnSDxMaL', 'DM': 'XrExE9yKIg1WjnnlVkGX', 'WN': 'TX3LPaxmHKxFdv7VOQHJ', 'NI': 'pFZP5JQG7iQjIQuC4Bku',
+          'E2': 'ThT5KcBeYPX3keUQqHPh', 'R2': 'Xb7hH8MSUJpSbSDYk0k2', 'DM': 'XrExE9yKIg1WjnnlVkGX', 'WN': 'TX3LPaxmHKxFdv7VOQHJ', 'NI': 'pFZP5JQG7iQjIQuC4Bku',
           'J2': 'CwhRBWXzGAHq8TQ4Fs17', 'PS': 'N2lVS1w4EtoT3dr4eOWO', 'G2': 'MF3mGyEYCl7XYWbV9V6O',
           'U': 'piTKgcLEGmPE4e6mEKli'}  # Nuria: Nicole  # Kai (colorista): Will   # Greta (modista): Charlotte  # Isa (esteticista): Elli  # Mei (recepcion): Matilda (calida)   # Nina (maquilladora): Sarah
 _v=dict(stability=0.35, similarity_boost=0.8, style=0.45, use_speaker_boost=True)
@@ -63,6 +63,12 @@ for L in lines:
     if os.path.exists(cache) and os.path.exists(f"{out}/lines/{L['id']}.mp3"):
         c = json.load(open(cache))
         if c['text'] == L['text'] and c['who'] == L['who'] and c.get('vs') == L.get('vs'):
+            TP = float(os.environ.get('TEMPO', '1')); ct = c.get('tempo', 1.0)
+            if abs(TP - ct) > 1e-6:
+                r_ = TP / ct; src = f"{out}/lines/{L['id']}.mp3"
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-filter:a', f'atempo={r_}', src + '.t.mp3'], check=True); os.replace(src + '.t.mp3', src)
+                c['words'] = [[w_, s_ / r_, e_ / r_] for w_, s_, e_ in c['words']]; c['dur'] = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src]).decode()); c['tempo'] = TP
+                json.dump(c, open(cache, 'w'), ensure_ascii=False); print(L['id'], 'tempo', r_)
             L['words'] = c['words']; L['dur'] = c['dur']; print(L['id'], 'cache'); continue
     body = json.dumps({"text": L['text'], "model_id": "eleven_v4", "language_code": "es", "voice_settings": {**VS[L['who']], **L.get('vs', {})}})
     for k in range(6):
@@ -91,13 +97,19 @@ for L in lines:
         words = [[w_, s_ / TEMPO, e_ / TEMPO] for w_, s_, e_ in words]
     L['words'] = words
     L['dur'] = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f"{out}/lines/{L['id']}.mp3"]).decode())
-    json.dump({'vs': L.get('vs'), 'text': L['text'], 'who': L['who'], 'words': L['words'], 'dur': L['dur']}, open(cache, 'w'), ensure_ascii=False)
+    json.dump({'vs': L.get('vs'), 'text': L['text'], 'who': L['who'], 'words': L['words'], 'dur': L['dur'], 'tempo': TEMPO}, open(cache, 'w'), ensure_ascii=False)
     print(L['id'], L['who'], round(L['dur'], 2))
 t = 0.0
+byid = {}
 for L in lines:
-    t += L.get('pad', 0.3); L['start'] = round(t, 3); L['end'] = round(t + L['dur'], 3); t = L['end']
+    if 'from' in L:
+        ts = byid[L['from']]['end'] + L['off']
+        L['start'] = round(ts, 3); L['end'] = round(ts + L['dur'], 3); byid[L['id']] = L
+        L['words'] = [[w, round(L['start'] + s_, 3), round(L['start'] + e_, 3)] for w, s_, e_ in L['words']]
+        continue
+    t += L.get('pad', 0.3); L['start'] = round(t, 3); L['end'] = round(t + L['dur'], 3); t = L['end']; byid[L['id']] = L
     L['words'] = [[w, round(L['start'] + s, 3), round(L['start'] + e, 3)] for w, s, e in L['words']]
-total = round(t + 1.0, 2)
+total = round(max([t] + [x['end'] for x in lines if 'end' in x]) + 1.0, 2)
 json.dump({'lines': lines, 'total': total}, open(out + '/lines.json', 'w'), ensure_ascii=False)
 # voces mezcladas (cada linea normalizada y colocada en su momento)
 inp = []; fc = []; labs = []; i = -1

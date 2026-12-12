@@ -5,7 +5,7 @@ const { who, spr, add, S, E, W, H, f, f4, clamp, lerp, ease, rnd, motes, beamS, 
 const LZP = spr;
 // --------- posiciones fijas de la azotea (continuidad con el dia 29) ---------
 const LZX = 240, MRX = 372, GYR = 1600, LZH = 720; // Lazy y Mari amarradas, abrazadas
-const MS = 0.6; // escala de M
+const MS = 0.52; // escala de M
 const mScr = (mx, lx, ly) => [mx - 320 * MS + lx * MS, GYR - 1420 * MS + ly * MS];
 const M_HEADX = 700; const MX0 = M_HEADX - (518 - 320) * MS; // mx para que la cabeza quede en x=700
 const MH = mScr(MX0, 518, 310); // centro de la cabeza (mascara)
@@ -43,10 +43,10 @@ const glove = (x, y, ang, curl = 0) => `<g transform="translate(${f(x)},${f(y)})
 const maskSvg = (glow) => `<g><ellipse rx="86" ry="104" fill="#07050a" stroke="#ff3a4a" stroke-width="4"/><path d="M-52,-24 q18,-22 36,-2 M52,-24 q-18,-22 -36,-2" stroke="#ff4a5a" stroke-width="9" fill="none" opacity="${f4(0.35 + 0.65 * glow)}" stroke-linecap="round"/><path d="M-44,34 Q0,76 44,34" stroke="#ff4a5a" stroke-width="8" fill="none" opacity="${f4(0.3 + 0.7 * glow)}" stroke-linecap="round"/><path d="M-70,-40 Q0,-110 70,-40" stroke="#fff" stroke-width="3" fill="none" opacity="0.22"/></g>`;
 const hatSvg = () => `<g><ellipse rx="150" ry="26" fill="#050407" stroke="#ff3a4a" stroke-width="3"/><path d="M-76,0 Q-76,-96 0,-96 Q76,-96 76,0Z" fill="#050407" stroke="#ff3a4a" stroke-width="3"/><rect x="-78" y="-26" width="156" height="14" fill="#a08040"/></g>`;
 const kneeK = (t) => ease(clamp((t - T_KNEE) / 1.7));
-const WILL_H = 800;
+const WILL_H = 740;
 const tears = (t, x, y, k) => [-1, 1].map((sg) => { const ph = (t * 0.8 + (sg > 0 ? 0.4 : 0)) % 1; return `<path d="M${f(x + sg * 38)},${f(y)} q${sg * 4},${f(60 * k)} ${f(sg * 2)},${f(110 * k)}" stroke="#bfe4ff" stroke-width="7" fill="none" stroke-linecap="round" opacity="${f4(0.8 * k)}"/><ellipse cx="${f(x + sg * 38 + sg * 2)}" cy="${f(y + 20 + ph * 150 * k)}" rx="7" ry="10" fill="#d6ecff" opacity="${f4(0.85 * k * (1 - ph))}"/>`; }).join('');
 const TEARY = GYR - 738;
-const willFig = (t, o = {}) => { const k = kneeK(t); const h = WILL_H - 240 * k; const sad = t > T_UN + 0.5; return `${shadow(M_HEADX, GYR, 150 + 20 * k)}${who('will', M_HEADX, GYR + 60 * k, h, { t, still: 1, mo: 0, rot: 2 * k, op: o.op, mood: sad ? 'cry' : 'worry' })}${sad ? tears(t, M_HEADX, TEARY + 60 * k + 240 * k * 0.0, clamp((t - T_UN - 0.8) / 1.5)) : ''}`; };
+const willFig = (t, o = {}) => { const k = kneeK(t); const h = WILL_H; const sad = t > T_UN + 0.5; return `${shadow(M_HEADX, GYR, 150 + 20 * k)}${who('will', M_HEADX, GYR + 40 * k, h, { t, still: 1, mo: 0, rot: 2 * k, sy: 1 - 0.3 * k, op: o.op, mood: sad ? 'cry' : 'worry' })}${sad ? tears(t, M_HEADX, TEARY + 262 * k, clamp((t - T_UN - 0.8) / 1.5)) : ''}`; };
 // punto de caida de la mascara (slow-mo)
 const maskPath = (t) => { const k = clamp((t - (T_UN + 0.35)) / (T_LAND - (T_UN + 0.35))); const e = Math.pow(k, 1.7); const x = lerp(MH[0], MH[0] - 110, ease(k)) + Math.sin(k * 6) * 14 * (1 - k); const y = lerp(MH[1], GYR - 60, e); const rot = lerp(0, -250, ease(k)); return { x, y, rot, k }; };
 const slowT = (t) => (t < T_UN + 0.35 ? t : t < T_LAND ? T_UN + 0.35 + (t - T_UN - 0.35) * 0.18 : T_UN + 0.35 + (T_LAND - T_UN - 0.35) * 0.18 + (t - T_LAND) * 0.9);
@@ -84,8 +84,8 @@ add(S('e1'), S('e3'), 'reveal', (t, u) => { const un = t >= T_UN; const mk = mas
 const WX = (t) => lerp(M_HEADX, 790, ease(clamp((t - (S('e9a') - 2.2)) / 1.6)));
 add(S('e3'), E('e12'), 'roofB', (t, u) => { const tD = S('e9b') + 0.9; const dk = clamp((t - tD) / 2.0); const dx = t >= tD ? lerp(1010, 540, ease(dk)) : -999; const tPol = S('e10') - 1.0; const cop = t >= tPol;
   const mR = clamp((t - S('e3')) / 2.2), mw = clamp((t - S('e3') - 2.0) / 1.0) * clamp(1 - (t - S('e3') - 3.3) / 0.8);
-  const rise = ease(clamp((t - (S('e9a') - 2.4)) / 1.6)); const kk = 1 - rise; const wx = WX(t); const wh = lerp(800, 800 - 240, kk); const wgy = GYR + 60 * kk;
-  const will = `${shadow(wx, GYR, 160)}${who('will', wx, wgy, wh, { t, mo: spoke(t, ['Y']), still: 1, rot: 2 * kk, mood: t > S('e11') - 0.2 ? 'serious' : 'cry' })}${t > S('e9a') - 0.3 ? knife(wx + 130 * (wh / 800), wgy - 330 * (wh / 800), -75, 0.9) : ''}${tears(t, wx, GYR - 738 + 60 * kk, 0.9)}`;
+  const rise = ease(clamp((t - (S('e9a') - 2.4)) / 1.6)); const kk = 1 - rise; const wx = WX(t); const wh = 740; const wgy = GYR + 40 * kk;
+  const will = `${shadow(wx, GYR, 160)}${who('will', wx, wgy, wh, { t, mo: spoke(t, ['Y']), still: 1, rot: 2 * kk, sy: 1 - 0.3 * kk, mood: t > S('e11') - 0.2 ? 'serious' : 'cry' })}${t > S('e9a') - 0.3 ? knife(wx + 130 * (wh / 740), wgy - 330 * (wh / 740), -75, 0.9) : ''}${tears(t, wx, GYR - 738 + 262 * kk, 0.9)}`;
   const dust = dx > -900 ? `${shadow(dx, GYR, 130)}${who('dust', dx, GYR, 740, { t: t * (dk < 1 ? 3 : 1), mo: spoke(t, ['X']), flip: 1 })}` : '';
   const lzn = t > S('e8') - 0.3 ? 'lz_cry.png' : 'lz_sad.png';
   return { bg: bgRoof(t) + doorR(t, Math.min(tD - 0.15, tPol - 0.2) * 0 + (t < tPol - 0.5 ? tD - 0.15 : tPol - 0.2)), fg: `${cop ? cops(t, tPol) : ''}${duo(t, { lz: lzn, mariMo: spoke(t, ['M']) })}${will}${dust}`,

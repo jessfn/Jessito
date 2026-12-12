@@ -1,4 +1,4 @@
-LK = 3.8
+LK = 3.2
 import json, subprocess, os
 d = json.load(open('audio_dia30/lines.json')); L = {l['id']: l for l in d['lines']}; D = d['total'] + 13.0
 S0 = lambda i: L[i]['start']; E0 = lambda i: L[i]['end']
