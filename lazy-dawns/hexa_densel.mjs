@@ -1,7 +1,7 @@
 // Densel (serie HEXA) - personaje nuevo, dibujo 2D propio. Origen = centro de la cabeza.
-const OL = '#1a0f0a', SK = '#c98f66', SKD = '#b17a52', HAIR = '#3b2416', HAIRL = '#5d3b25';
-export function densel({ t = 0, mouth = 0, mood = 'warm', look = 0 }) {
-  const sway = Math.sin(t * 1.3) * 4, bob = Math.sin(t * 2.1) * 3;
+const OL = '#1a0f0a', SK = '#f6d3b8', SKD = '#e3b494', HAIR = '#3b2416', HAIRL = '#5d3b25';
+export function densel({ t = 0, mouth = 0, mood = 'warm', look = 0, part = 'all' }) {
+  const sway = part === 'head' ? 0 : Math.sin(t * 1.3) * 4, bob = part === 'head' ? 0 : Math.sin(t * 2.1) * 3;
   const bl = (() => { const k = (t % 4.1); return k < 0.12 ? Math.abs(Math.cos(k / 0.12 * Math.PI)) * 0.0 + (1 - Math.sin(k / 0.12 * Math.PI)) : 1; })();
   const ey = Math.max(0.08, bl);
   const brow = mood === 'sad' ? 8 : mood === 'warm' ? -2 : 0;
@@ -33,11 +33,12 @@ export function densel({ t = 0, mouth = 0, mood = 'warm', look = 0 }) {
   const eye = (x) => `<g transform="translate(${x},-8)"><g transform="scale(1,${ey})"><ellipse rx="28" ry="27" fill="#fff" stroke="${OL}" stroke-width="6"/><circle cx="${look * 6}" cy="2" r="19" fill="#3a2314"/><circle cx="${look * 6}" cy="2" r="10" fill="#110805"/><circle cx="${look * 6 - 7}" cy="-8" r="6.5" fill="#fff"/><circle cx="${look * 6 + 8}" cy="9" r="3.2" fill="#fff" opacity=".8"/></g><path d="M-33,${-2 * ey - 6} Q0,${-42 * ey - 8} 33,${-2 * ey - 6}" fill="none" stroke="${OL}" stroke-width="9" stroke-linecap="round"/></g>`;
   return `<g transform="translate(${sway},${bob})">
 
-<!-- torso: sudadera verde salvia con capucha caida -->
+${part === 'head' ? '' : `<!-- torso: sudadera verde salvia con capucha caida -->
 <path d="M-250,520 Q-262,300 -170,250 Q-90,222 -60,215 L60,215 Q90,222 170,250 Q262,300 250,520Z" fill="#6c8a7a" stroke="${OL}" stroke-width="9" stroke-linejoin="round"/>
 <path d="M-175,255 Q-150,330 -90,300 Q0,330 90,300 Q150,330 175,255 Q150,215 90,215 L-90,215 Q-150,215 -175,255Z" fill="#587566" stroke="${OL}" stroke-width="8"/>
 <path d="M-40,235 Q0,300 40,235" fill="none" stroke="#e8e2d0" stroke-width="7" stroke-linecap="round"/><circle cx="-40" cy="240" r="6" fill="#e8e2d0"/><circle cx="40" cy="240" r="6" fill="#e8e2d0"/>
 <path d="M-62,340 Q0,372 62,340" fill="none" stroke="#4f6a5b" stroke-width="6" stroke-opacity=".6"/>
+`}
 <!-- cuello -->
 <path d="M-48,120 L-52,225 Q0,262 52,225 L48,120Z" fill="${SKD}" stroke="${OL}" stroke-width="8" stroke-linejoin="round"/>
 <!-- pelo trasero -->
@@ -48,7 +49,7 @@ ${hairBack}
 <path d="M-150,-30 Q-156,-150 0,-158 Q156,-150 150,-30 Q152,70 112,128 Q60,176 0,178 Q-60,176 -112,128 Q-152,70 -150,-30Z" fill="${SK}" stroke="${OL}" stroke-width="9" stroke-linejoin="round"/>
 <path d="M-132,60 Q-100,150 0,160 Q100,150 132,60 Q100,120 0,128 Q-100,120 -132,60Z" fill="${SKD}" fill-opacity=".35"/>
 <!-- cachetes -->
-<ellipse cx="-96" cy="52" rx="30" ry="17" fill="#e4766f" fill-opacity=".5"/><ellipse cx="96" cy="52" rx="30" ry="17" fill="#e4766f" fill-opacity=".5"/>
+<ellipse cx="-96" cy="52" rx="30" ry="17" fill="#f09090" fill-opacity=".55"/><ellipse cx="96" cy="52" rx="30" ry="17" fill="#f09090" fill-opacity=".55"/>
 <!-- cejas -->
 <path d="M-98,${-52 + brow} Q-58,${-74 + brow} -20,${-56 + brow}" fill="none" stroke="${HAIR}" stroke-width="12" stroke-linecap="round"/>
 <path d="M98,${-52 + brow} Q58,${-74 + brow} 20,${-56 + brow}" fill="none" stroke="${HAIR}" stroke-width="12" stroke-linecap="round"/>
