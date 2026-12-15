@@ -1,0 +1,6 @@
+[
+ {"id":"h1","who":"Y","pad":1.2,"text":"[softly] Hola... [warm] me llamo Densel. [gentle laugh] Y sí... antes de que preguntes, el pelo se me enreda solo.","vs":{"stability":0.55,"style":0.25,"similarity_boost":0.8}},
+ {"id":"h2","who":"Y","pad":0.7,"text":"[tenderly] Cada noche subo a este techo, a mirar las luces de la ciudad. [softly] Dicen que si te quedas quieto, la ciudad te cuenta un secreto.","vs":{"stability":0.55,"style":0.25,"similarity_boost":0.8}},
+ {"id":"h3","who":"Y","pad":0.8,"text":"[whispers] Hoy... me contó uno. [sighs] Alguien me está buscando. [tenderly] Y creo... que ya sé quién.","vs":{"stability":0.5,"style":0.3,"similarity_boost":0.8}},
+ {"id":"h4","who":"Y","pad":0.9,"text":"[warmly] ¿Tú qué harías? ¿Le abrirías la puerta... o te quedarías aquí arriba conmigo? [softly] Cuéntame en los comentarios, y comparte este video. Sígueme para el capítulo dos de Hexa.","vs":{"stability":0.55,"style":0.25,"similarity_boost":0.8}}
+]
