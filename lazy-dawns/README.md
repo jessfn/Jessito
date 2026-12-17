@@ -399,3 +399,5 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 ## REGLA DE RITMO (siempre): NUNCA hay silencios muertos ni al inicio, ni en medio ni al final; narración/diálogo continuo, pausas máx ~0.5 s (solo dramáticas con sfx), el video termina 0.5-0.8 s tras la última palabra. Gancho desde el segundo 1. Cada escena con líneas (narrador o personajes) todo el tiempo.
 ## VOZ DE SUE: debe sonar a mujer joven negra afrolatina, moderna (opciones en build/sue3, guía de Voice Design: edad, acento, tono, ritmo, calidad, guidance_scale 10).
 - Voz de Sue DEFINITIVA: Valeria (voz profesional de biblioteca, id 22VndfJPBU7AZORAZZTT), TEMPO ~1.15.
+
+## CANON SUE v3 (cambio): tez blanca, cabello rubio lacio, ojos verdes, vestuario negro de fiesta; voz Valeria. Código: nova/head4.mjs (faceSue2, sueHair2*, estilos 'longB','bobB','halfB'), fig5.mjs outfit 'party1/2/3', hair:'...B'.

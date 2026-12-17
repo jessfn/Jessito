@@ -3,6 +3,7 @@ export const OL = '#1b0f0c';
 export const rn = (n) => { const x = Math.sin(n * 91.3 + 17.7) * 43758.5; return x - Math.floor(x); };
 export const SKIN = {
   lazy: { base: '#e2b48e', lite: '#f1cdac', dark: '#d2a47e', blush: '#e07a7a', lip: ['#a8205a', '#5e0f36'], hair: ['#0c0603', '#2a170c', '#8a5e3a'] },
+  sueB: { base: '#f3d6c0', lite: '#fde9dc', dark: '#e0b698', blush: '#ee8f8a', lip: ['#d23a5a', '#8a1634'], hair: ['#f6e2a6', '#e4c070', '#b8893a'] },
   sue: { base: '#8a5a3c', lite: '#a8744f', dark: '#6e4429', blush: '#c0583c', lip: ['#b0485a', '#6a1c30'], hair: ['#120a05', '#2a170c', '#6a4426'] },
   mari: { base: '#f2c4a2', lite: '#f9dcc4', dark: '#dca482', blush: '#f08a98', lip: ['#e8788f', '#e8788f'], hair: ['#4a1f86', '#6a2fa8', '#a874e8'] } };
 export const DEFS = `<defs>${['lazy', 'mari'].map((k) => { const S = SKIN[k]; return `<linearGradient id="fk_${k}" x1="0" y1="-160" x2="0" y2="175" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${S.lite}"/><stop offset=".4" stop-color="${S.base}"/><stop offset="1" stop-color="${S.dark}"/></linearGradient>
