@@ -1,8 +1,10 @@
 import sys; ARGV=['x']; sys.argv=['x']
-exec(open('comp_e1.py').read().split("if __name__")[0])
+_src=open('comp_e1.py').read().split("if __name__")[0]
+_src='\n'.join(l for l in _src.split('\n') if not any(k in l for k in ("d.rectangle((120,130,960,560)","d.line((120+i,130","'FASHION'","'WEEK'")))
+exec(_src)
 bg=runway(8.4); bg=place(bg,'g',700,540,0.95,True)
 bg=bg.convert('RGBA'); bg=Image.alpha_composite(bg,OVER)
-L=lg(340); bg.alpha_composite(L,(540-L.width//2,-5))
+L=lg(340); bg.alpha_composite(L,(540-L.width//2,70))
 ov=Image.new('RGBA',bg.size,(0,0,0,0)); od=ImageDraw.Draw(ov)
 od.rounded_rectangle((250,1430,830,1680),44,fill=(16,8,36,215),outline=(255,225,77,255),width=5)
 od.rounded_rectangle((350,1405,730,1465),30,fill=(255,60,170,255),outline=(255,255,255,255),width=4)
