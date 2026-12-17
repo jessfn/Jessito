@@ -11,14 +11,14 @@ for x0,col in ((-100,(255,70,190)),(1180,(90,240,255))):
 bg.alpha_composite(ov.filter(ImageFilter.GaussianBlur(50)))
 bokeh(bg,22,[(255,80,180),(80,230,255),(255,230,120)],20,60,200,1500,blur=10,op=90)
 def chara(n,h,flip=False):
-    im=Image.open(n).convert('RGBA'); im=im.crop(im.getbbox()); return fit(im,h)
-Lz=chara('cover_lazy.png',860); Mr=chara('cover_mari.png',860)
+    im=Image.open(n).convert('RGBA'); bb=im.getbbox(); im=im.crop(bb); k=h/im.height; ax=(650-bb[0])*k; return fit(im,h),ax
+(Lz,axL)=chara('cover_lazy.png',860); (Mr,axM)=chara('cover_mari.png',860)
 def light(im,side):
     im=rim(im,(90,240,255),-4,0,5,1.6); im=rim(im,(255,70,190),4,0,5,1.3); return shade_dark(tint_side(im,(255,60,180),0.25,False),0.35,False)
 Lz=light(Lz,0); Mr=light(Mr,1)
 # sombras traseras
 glow=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(glow).ellipse((60,600,1020,1500),fill=(255,70,190,70)); bg.alpha_composite(glow.filter(ImageFilter.GaussianBlur(120)))
-bg.alpha_composite(Lz,(-10,590)); bg.alpha_composite(Mr,(420,620))
+bg.alpha_composite(Lz,(int(350-axL),590)); bg.alpha_composite(Mr,(int(730-axM),620))
 # degradado inferior para el titulo
 g=Image.new('RGBA',(W,H),(0,0,0,0)); gd=ImageDraw.Draw(g)
 for y in range(1120,1720): gd.line((0,y,W,y),fill=(6,3,16,int(240*min(1,(y-1120)/260))))
