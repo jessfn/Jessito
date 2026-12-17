@@ -383,3 +383,6 @@ Cada voto ofrece 2 opciones del banco de abajo (las que no hayan ganado se recic
 - Lazy (modelo) y Mari (trabaja en una empresa grande, su sueño) ya son adultas, mejores amigas, **viven juntas en un departamento**.
 - **Sue** (se pronuncia "Su"): amiga de Lazy, NUEVA. Piel morena, pelo chino texturizado voluminoso (afro rizado), nariz ancha y labios llenos, aretes dorados, lunar junto a la boca; vestuario "fresa": crop top rosa con holán + minifalda blanca plisada + tenis blancos; VOZ fresa, dulce y linda (diseñada en ElevenLabs, ver `build/sue/`). Código: `head3.mjs` (`faceSue`, `sueHairBack/Front`) + `fig5.mjs` (`who:'sue'`). Misma estatura que todos.
 - Capítulo 1 (1:00–1:30): abre con un desfile (Lazy modelando un vestido elegante nuevo en pasarela; look: vestido dorado con abertura, `outfit:'gown'` en fig5) → Lazy y Mari en el departamento (ya pasaron 7 años) → Sue llega, van a salir a una fiesta → antes de salir llama **Will** a Lazy para platicar (gancho).
+
+## CLAQUETA "DÍA N" (elegida: opción A)
+Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño (~72%) centrada: SERIE LAZY · EUPHORIA / TEMPORADA 2 (siempre) / DÍA N / TÍTULO del capítulo (en lugar de "toma"). Día 1 = "Siete años después".
