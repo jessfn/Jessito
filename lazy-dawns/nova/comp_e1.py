@@ -42,7 +42,7 @@ def claq(t):
             for rr,a in ((70,50),(30,130),(10,255)): fd.ellipse((x-rr,y-rr,x+rr,y+rr),fill=(255,255,255,a))
     bg.alpha_composite(fl.filter(ImageFilter.GaussianBlur(5)))
     drop=ease(t/0.55); yoff=(1-drop)*-1100+(math.sin(max(0,t-0.5)*30)*14*math.exp(-(max(0,t-0.5))*6) if t>0.5 else 0)
-    bg.alpha_composite(lg(560).copy() if False else lg(560),(260,int(250+yoff*0.6)))
+    bg.alpha_composite(lg(400),(340,int(300+yoff*0.6)))
     bd=board_img(t); angle=22*(1-ease((t-0.6)/0.5)) if t<2.3 else 22*(1-ease((t-0.6)/0.5))
     if t>=2.3: angle=-1.5*math.exp(-(t-2.3)*18)*math.cos((t-2.3)*40)
     elif t>1.1: angle=14+4*math.sin(t*3)
@@ -145,7 +145,7 @@ def place(base,k,f,x,sc,warm=True,dy=0):
     base=base.convert('RGBA'); cast_shadow(base,im,int(x-350*sc-40*sc),int(FLOOR+dy),0.9,0.16,150,16); base.alpha_composite(im,(int(x-350*sc),int(FLOOR+dy-fr))); return base
 # ---------- cámara ----------
 CAMK=[(0,1,540,960,0),
-(T_CLAQ,1.0,540,960,0),(T_CLAQ,1.0,540,980,1),(T_RUN_END,1.3,540,1020,0),
+(T_CLAQ,1.0,540,960,0),(T_CLAQ,1.0,540,980,1),(T_RUN_END,1.12,540,1000,0),
 (T_RUN_END,1.12,380,1000,1),(ST('a1')+0.2,1.28,420,980,0),
 (ST('a2')-0.05,1.42,300,900,1),(ST('a3')-0.05,1.4,560,900,1),(ST('a4')-0.05,1.42,300,900,1),(ST('a5')-0.05,1.4,560,900,1),(EN('a5')+0.3,1.1,420,990,0),
 (T_DOOR,1.1,420,990,1),(T_SUE,1.05,540,990,0),(ST('s1')-0.05,1.45,700,930,1),(ST('s2')-0.05,1.45,560,920,1),(ST('s3')-0.05,1.45,300,900,1),(EN('s3')+0.3,1.1,540,990,0),
@@ -193,7 +193,7 @@ def frame(f):
     t=f/FPS; z=cx=cy=None
     if t<T_CLAQ: base=claq(t).convert('RGBA')
     elif t<T_RUN_END:
-        base=runway(t); u=(t-T_CLAQ)/(T_RUN_END-T_CLAQ); sc=0.62+0.38*ease(u); bob=math.sin(t*7.5)*9*sc; sway=math.sin(t*3.75)*22*sc
+        base=runway(t); u=(t-T_CLAQ)/(T_RUN_END-T_CLAQ); sc=0.6+0.2*ease(u); bob=math.sin(t*7.5)*9*sc; sway=math.sin(t*3.75)*22*sc
         base=place(base,'g',f,540+sway,sc,True,dy=bob+ (1-ease(u))*-60)
     elif T_INS-0.0>t>=T_BUZZ: base=phone_insert(t).convert('RGBA')
     else:
