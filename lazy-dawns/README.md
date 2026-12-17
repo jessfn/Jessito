@@ -370,3 +370,4 @@ Cada voto ofrece 2 opciones del banco de abajo (las que no hayan ganado se recic
 - Todos los demás personajes son NUEVOS, con diseño bien trabajado, **siempre distintos entre sí** (rostro, pelo, ropa, voz) y **todos con nariz**.
 - **TODOS miden SIEMPRE lo mismo** (misma estatura/esqueleto base, como Lazy y Mari).
 - Las reglas permanentes de arriba (español neutro, 60 fps, gancho final con voto, nunca "encuesta", pedir compartir, texto sin desbordar, etc.) siguen vigentes.
+- **Estilo visual de la temporada 2 (SIEMPRE):** escenas y efectos cinematográficos en cada episodio: cámara con zoom/paneos y planos variados, sombras proyectadas, luces (rim light, rayos, bokeh), filtros de color/grano/viñeta, profundidad de campo; **fondos nuevos de diseño realista y bien trabajado** (nada de fondos planos o reciclados). Herramientas base: `nova/comp2.py` (rim, sombras, bokeh, viñeta, rayos) y las figuras de `nova/fig5.mjs`/`fig6.mjs`.
