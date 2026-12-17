@@ -376,3 +376,10 @@ Cada voto ofrece 2 opciones del banco de abajo (las que no hayan ganado se recic
 - **Nombre de quien habla (SIEMPRE):** cuando alguien hable, mostrar su NOMBRE en una etiqueta (arriba de su cabeza o, si es narrador/voz fuera de cuadro, en una etiqueta arriba al centro), con animación de entrada.
 - **Tarjeta de votación/opciones (SIEMPRE):** misma animación de la serie anterior (fondo oscuro con rayos y brillitos, pregunta con contorno, opciones A/B como pastillas con icono que pop-ean, botones COMENTA / COMPARTE / SÍGUEME con anillos pulsando) pero mejorada (brillos, destellos, confeti). Implementada para la T2 en `nova/comp_intro.py` (`vote_card`).
 - **Layout de texto (SIEMPRE):** el NOMBRE de quien habla va en una etiqueta ARRIBA de los subtítulos; subtítulos pequeños (≈46 px) en la zona media-baja segura (no pegados al borde inferior); nunca se traslapan letras ni etiquetas; todo dentro de la zona segura.
+
+---
+## TEMPORADA 2 = "EUPHORIA" (votaron SÍ)
+- La temporada 2 se llama **Euphoria** (la serie sigue siendo de Lazy). Han pasado **7 años** desde todo lo de la T1.
+- Lazy (modelo) y Mari (trabaja en una empresa grande, su sueño) ya son adultas, mejores amigas, **viven juntas en un departamento**.
+- **Sue** (se pronuncia "Su"): amiga de Lazy, NUEVA. Piel morena, pelo chino texturizado voluminoso (afro rizado), nariz ancha y labios llenos, aretes dorados, lunar junto a la boca; vestido azul eléctrico con cinturón claro. Código: `head3.mjs` (`faceSue`, `sueHairBack/Front`) + `fig5.mjs` (`who:'sue'`). Misma estatura que todos.
+- Capítulo 1 (1:00–1:30): abre con un desfile (Lazy modelando un vestido elegante nuevo en pasarela; look: vestido dorado con abertura, `outfit:'gown'` en fig5) → Lazy y Mari en el departamento (ya pasaron 7 años) → Sue llega, van a salir a una fiesta → antes de salir llama **Will** a Lazy para platicar (gancho).
