@@ -36,7 +36,7 @@ export function figure5(who, { t = 0, mouth = 0, mood = 'warm', look = 0, p = {}
   const arm = (side, a1, a2) => { const sh = [side * 96, -1236 + br], el = seg(sh[0], sh[1], a1, 230, side), wr = seg(el[0], el[1], a2, 205, side); let s = taper(sh, el, 46, 36, SK, SD) + taper(el, wr, 36, 26, SK, SD); if (isL) s += ''; else { const e2 = seg(sh[0], sh[1], a1, 140, side); s += taper(sh, e2, 54, 46, '#d6142b', '#7a0a1a'); } return s + hand(wr, a2, side, S, OUTF[who].nail); };
   const HT = `translate(0,${-1425 - br}) rotate(${K.tilt} 0 150) scale(0.82)`;
   const hairB = `<g transform="${HT}">${isL ? lazyHairBack(t) : mariHairBack(t)}</g>`;
-  const head = `<g transform="${HT}">${face(who, { t, mouth, mood, look, blink: bl }).replace(/<path d="M-2\d,1[23]\d L-3\d,2\d\d[^>]*\/>/, '')}${isL ? lazyHairFront(t) : mariHairFront(t)}</g>`;
+  const head = `<g transform="${HT}">${face(who, { t, mouth, mood, look, blink: bl }).replace(/<path d="M-[23]\d,1[23]\d L-3\d,2\d\d[^>]*\/>/, '')}${isL ? lazyHairFront(t) : mariHairFront(t)}</g>`;
   const cast = `<ellipse cx="0" cy="12" rx="190" ry="20" fill="#000" fill-opacity=".32"/>`;
   return cast + hairB + legs + torso + lower + neck + upper + arm(-1, K.aL1, K.aL2) + arm(1, K.aR1, K.aR2) + sneaker(-40, -40, -1) + sneaker(40, -40, 1) + head;
 }
