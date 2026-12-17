@@ -57,7 +57,9 @@ VS.update({'O': dict(stability=0.4, similarity_boost=0.75, style=0.35, use_speak
       'J': dict(stability=0.4, similarity_boost=0.8, style=0.4, use_speaker_boost=True),
       'W': dict(stability=0.45, similarity_boost=0.8, style=0.2, use_speaker_boost=True)})
 lines = json.load(open(script)); os.makedirs(out + '/lines', exist_ok=True)
+DEF_TEMPO = os.environ.get('TEMPO', '1')
 for L in lines:
+    os.environ['TEMPO'] = str(L['tempo']) if 'tempo' in L else DEF_TEMPO
     if L['who'] == 'SIL': L['words'] = []; L['dur'] = L['sil']; continue
     cache = f"{out}/lines/{L['id']}.json"
     if os.path.exists(cache) and os.path.exists(f"{out}/lines/{L['id']}.mp3"):

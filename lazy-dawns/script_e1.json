@@ -1,0 +1,81 @@
+[
+ {
+  "id": "n1",
+  "who": "N",
+  "text": "Lazy siempre soñó con este momento. Ahora, la pasarela es suya.",
+  "pad": 6.5
+ },
+ {
+  "id": "a1",
+  "who": "M",
+  "text": "¡Ya llegó la estrella! ¿Cómo te fue?",
+  "pad": 5.0
+ },
+ {
+  "id": "a2",
+  "who": "K",
+  "text": "Cansada, pero feliz. Mari, ya van siete años desde todo aquello.",
+  "pad": 0.3
+ },
+ {
+  "id": "a3",
+  "who": "M",
+  "text": "Siete años… y míranos. Tú modelando, yo en la empresa de mis sueños.",
+  "pad": 0.3
+ },
+ {
+  "id": "a4",
+  "who": "K",
+  "text": "Y viviendo juntas. Mejores amigas, como siempre.",
+  "pad": 0.3
+ },
+ {
+  "id": "a5",
+  "who": "M",
+  "text": "¡Siempre! Oye, hoy hay fiesta, y Sue ya viene por nosotras.",
+  "pad": 0.3
+ },
+ {
+  "id": "s1",
+  "who": "SU",
+  "text": "Hola, chicas. Qué bonitas se ven. Yo ya estoy lista, vámonos que se nos hace tarde.",
+  "pad": 3.0,
+  "tempo": 1.25
+ },
+ {
+  "id": "s2",
+  "who": "M",
+  "text": "Tranquila, dame un minuto, solo me pongo los zapatos.",
+  "pad": 0.35
+ },
+ {
+  "id": "s3",
+  "who": "K",
+  "text": "Yo agarro mi bolsa y mi celular, y salimos.",
+  "pad": 0.25
+ },
+ {
+  "id": "c1",
+  "who": "M",
+  "text": "¿Quién es?",
+  "pad": 3.4
+ },
+ {
+  "id": "c2",
+  "who": "K",
+  "text": "Es… Will.",
+  "pad": 0.9
+ },
+ {
+  "id": "n2",
+  "who": "N",
+  "text": "Siete años después, Will quiere hablar con Lazy. ¿Debería contestar?",
+  "pad": 2.2
+ },
+ {
+  "id": "n3",
+  "who": "N",
+  "text": "A, contesta la llamada. B, la ignora y se va a la fiesta. Comenta A o B, comparte este video con tus amigas, y sígueme para el día dos.",
+  "pad": 1.0
+ }
+]
