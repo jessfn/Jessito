@@ -2,7 +2,7 @@ exec(open('_e1_head.py').read())
 import functools
 BY={l['id']:l for l in DATA['lines']}; ST=lambda i:BY[i]['start']; EN=lambda i:BY[i]['end']
 T_CLAQ=3.6; T_RUN_END=ST('a1')-0.2; T_DOOR=38.7; T_SUE=39.2; T_BUZZ=53.4; T_INS=55.15; CARD0=66.3
-logoI=Image.open('../logo_lazydawns.png').convert('RGBA'); logoI=logoI.crop(logoI.getbbox())
+logoI=Image.open('../logo_lazydawns_euphoria.png').convert('RGBA')
 def lg(w): return logoI.resize((w,int(logoI.height*w/logoI.width)),Image.LANCZOS)
 def sparkle_layer(t,n,seed,cols,speed=30):
     sp=lay(W,H); d=ImageDraw.Draw(sp); r_=random.Random(seed)
@@ -42,7 +42,7 @@ def claq(t):
             for rr,a in ((70,50),(30,130),(10,255)): fd.ellipse((x-rr,y-rr,x+rr,y+rr),fill=(255,255,255,a))
     bg.alpha_composite(fl.filter(ImageFilter.GaussianBlur(5)))
     drop=ease(t/0.55); yoff=(1-drop)*-1100+(math.sin(max(0,t-0.5)*30)*14*math.exp(-(max(0,t-0.5))*6) if t>0.5 else 0)
-    bg.alpha_composite(lg(400),(340,int(300+yoff*0.6)))
+    bg.alpha_composite(lg(560),(260,int(230+yoff*0.6)))
     bd=board_img(t); angle=22*(1-ease((t-0.6)/0.5)) if t<2.3 else 22*(1-ease((t-0.6)/0.5))
     if t>=2.3: angle=-1.5*math.exp(-(t-2.3)*18)*math.cos((t-2.3)*40)
     elif t>1.1: angle=14+4*math.sin(t*3)

@@ -390,3 +390,7 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 
 ## VOZ DE SUE (definitiva): estilo Rue de Euphoria, ronca/tranquila (r0), hablar más rápido (TEMPO ~1.2). Clave 'SU' en gen_voz_multi.py.
 ## REGLA DE OBJETOS: cuando se mencione/use un objeto (celular, bolsa, vaso, etc.) debe aparecer dibujado y en la mano/escena de TODOS los personajes que lo tengan, y mantenerse coherente en escenas y movimientos futuros (siempre visible en la mano al hablar por teléfono, etc.).
+
+## LOGO TEMPORADA 2 (elegido): nova/logo_final.py -> logo_lazydawns_euphoria.png (Lazy rosa glitter, Dawns morado glitter, corona dorada, resplandor violeta y destellos). Usarlo en claqueta, portadas y cierres de toda la temporada 2.
+
+## REGLA DE VOTACIÓN (siempre): las elecciones/opciones A-B, la pregunta y los botones NUNCA se encima; layout profesional con apilado vertical automático (nova/vote_layout.py: mide cajas visibles y verifica con check()), todo dentro de zona segura, mostrar opciones de diseño cuando se pida.
