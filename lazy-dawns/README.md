@@ -402,3 +402,8 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 
 ## CANON SUE v3 (cambio): tez blanca, cabello rubio lacio, ojos verdes, vestuario negro de fiesta; voz Valeria. Código: nova/head4.mjs (faceSue2, sueHair2*, estilos 'longB','bobB','halfB'), fig5.mjs outfit 'party1/2/3', hair:'...B'.
 - SUE FINAL (canon): bob rubio con flequillo cortina, outfit party1 (corset satén negro + mini con vuelo, tacones negros, collar dorado), hair:'bobB'; nariz pequeña, pestañas largas rizadas, ojos verdes.
+
+## Regla de portadas (todos los días)
+- Logo Lazy Dawns (euphoria, sin fondo) pequeño (~340 px de ancho), centrado arriba, a ~190 px del borde superior (nova/cover_e1.py).
+- Panel moderno abajo (rectángulo oscuro redondeado, borde dorado, x 250–830, y 1430–1680): pastilla rosa "TEMPORADA 2" arriba y "DÍA N" grande amarillo dentro.
+- Sin letreros extra (nada de Fashion Week) en la portada; fondo + personaje principal del día.
