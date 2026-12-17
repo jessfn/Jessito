@@ -1,7 +1,7 @@
 import json, subprocess
 d=json.load(open('audio_t2intro/lines.json')); D=d['total']; S='build/t2intro/sfx/'; M='build/t2intro/music/'
 MUS=[('m_warm',0.0,41.0,0.8,1.2,0.75,4),('m_susp',40.2,D-40.2,0.4,1.2,0.9,0)]
-EV=[('rec_beep',0.15,0.7,2.0),('glitch',0.0,0.8,1.5),('glitch',1.0,0.6,1.0),('room_tone',0.0,0.35,40.6),('lights_off',40.3,0.9,2.0),('phone_buzz',40.9,0.9,2.0),('glitch',47.0,0.7,1.2),('riser',47.5,0.7,4.5),('hit',54.6,1.0,2.5),('glitch',54.6,0.7,1.5),('phone_buzz',43.3,0.5,1.2)]
+EV=[('rec_beep',0.15,0.7,2.0),('glitch',0.0,0.8,1.5),('glitch',1.0,0.6,1.0),('room_tone',0.0,0.35,40.6),('lights_off',40.3,0.9,2.0),('phone_buzz',40.9,0.9,2.0),('glitch',47.0,0.7,1.2),('riser',47.0,0.7,4.0),('hit',50.9,1.0,2.5),('glitch',50.9,0.6,1.0),('phone_buzz',43.3,0.5,1.2)]
 inp=['-i','audio_t2intro/voces.wav']; fc=[]; ml=[]
 for k,(f,st,du,fi,fo,v,ss) in enumerate(MUS):
     inp+=['-i',M+f+'.mp3']; i=k+1; ms=int(st*1000)
