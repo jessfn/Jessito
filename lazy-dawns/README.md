@@ -395,3 +395,6 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 
 ## REGLA DE VOTACIÓN (siempre): las elecciones/opciones A-B, la pregunta y los botones NUNCA se encima; layout profesional con apilado vertical automático (nova/vote_layout.py: mide cajas visibles y verifica con check()), todo dentro de zona segura, mostrar opciones de diseño cuando se pida.
 - TARJETA DE VOTACIÓN ELEGIDA (siempre): opción 2 de nova/vote_layout.py = A y B como dos tarjetas grandes lado a lado (letra en círculo + texto balanceado), pregunta arriba en 3 líneas, insignia "TEMPORADA 2 · EUPHORIA · DÍA N", y 3 botones apilados debajo (COMENTA / COMPARTE / SÍGUEME PARA EL DÍA N+1). Sin empalmes.
+
+## REGLA DE RITMO (siempre): NUNCA hay silencios muertos ni al inicio, ni en medio ni al final; narración/diálogo continuo, pausas máx ~0.5 s (solo dramáticas con sfx), el video termina 0.5-0.8 s tras la última palabra. Gancho desde el segundo 1. Cada escena con líneas (narrador o personajes) todo el tiempo.
+## VOZ DE SUE: debe sonar a mujer joven negra afrolatina, moderna (opciones en build/sue3, guía de Voice Design: edad, acento, tono, ritmo, calidad, guidance_scale 10).
