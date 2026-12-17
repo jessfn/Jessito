@@ -40,3 +40,4 @@ export function figure5(who, { t = 0, mouth = 0, mood = 'warm', look = 0, p = {}
   const cast = `<ellipse cx="0" cy="12" rx="190" ry="20" fill="#000" fill-opacity=".32"/>`;
   return cast + hairB + legs + torso + lower + neck + upper + arm(-1, K.aL1, K.aL2) + arm(1, K.aR1, K.aR2) + sneaker(-40, -40, -1) + sneaker(40, -40, 1) + head;
 }
+export { P, taper, hand, sneaker, seg, OL };
