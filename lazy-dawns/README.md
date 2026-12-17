@@ -394,3 +394,4 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 ## LOGO TEMPORADA 2 (elegido): nova/logo_final.py -> logo_lazydawns_euphoria.png (Lazy rosa glitter, Dawns morado glitter, corona dorada, resplandor violeta y destellos). Usarlo en claqueta, portadas y cierres de toda la temporada 2.
 
 ## REGLA DE VOTACIÓN (siempre): las elecciones/opciones A-B, la pregunta y los botones NUNCA se encima; layout profesional con apilado vertical automático (nova/vote_layout.py: mide cajas visibles y verifica con check()), todo dentro de zona segura, mostrar opciones de diseño cuando se pida.
+- TARJETA DE VOTACIÓN ELEGIDA (siempre): opción 2 de nova/vote_layout.py = A y B como dos tarjetas grandes lado a lado (letra en círculo + texto balanceado), pregunta arriba en 3 líneas, insignia "TEMPORADA 2 · EUPHORIA · DÍA N", y 3 botones apilados debajo (COMENTA / COMPARTE / SÍGUEME PARA EL DÍA N+1). Sin empalmes.

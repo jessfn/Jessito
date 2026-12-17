@@ -1,4 +1,4 @@
-exec(open('_e1_head.py').read())
+exec(open('_e1_head.py').read()); import vote_layout as VL
 import functools
 BY={l['id']:l for l in DATA['lines']}; ST=lambda i:BY[i]['start']; EN=lambda i:BY[i]['end']
 T_CLAQ=3.6; T_RUN_END=ST('a1')-0.2; T_DOOR=38.7; T_SUE=39.2; T_BUZZ=53.4; T_INS=55.15; CARD0=66.3
@@ -188,6 +188,8 @@ def phone_insert(t):
     for i in range(3):
         u=((t*1.4+i/3)%1); R=300+u*340; rd.ellipse((540-R,880-R,540+R,880+R),outline=(130,170,255,int(170*(1-u))),width=6)
     bg.alpha_composite(rg); return bg.convert('RGB')
+VL.TON=dict(q=[0.15,0.45,0.75],A=0.26,B=2.33,c=[4.9,6.3,8.0])
+def vote_final(t): return VL.vote2(t-CARD0,2,VL.Q,VL.A_,VL.B_,VL.CT,0.0)[0]
 OVER2=OVER
 def frame(f):
     t=f/FPS; z=cx=cy=None
@@ -225,7 +227,7 @@ def frame(f):
         if who:
             b2=base.convert('RGBA'); chip2(b2,t,who,Ls); base=b2.convert('RGB')
     if t>=CARD0:
-        u=ease((t-CARD0)/0.25); base=Image.blend(base,vote_card(t),u)
+        u=ease((t-CARD0)/0.25); base=Image.blend(base,vote_final(t),u)
         if t<CARD0+0.25: base=Image.blend(base,Image.new('RGB',(W,H),(255,255,255)),0.5*(1-u))
     d=ImageDraw.Draw(base)
     c=words_at(t)
