@@ -1,0 +1,14 @@
+import { Resvg } from '@resvg/resvg-js'; import { writeFileSync } from 'node:fs';
+import { SK, JAW, SKINL, renderCharacter as rc, defaultPose as dp, ALLDEFS, FIT, applyBody, SHOE, NAILS, OUTLN, LOOK } from '../../rig2d/character.mjs'; import { applyFaceD } from '../../face_final.mjs'; import { RIMK } from '../../rig.mjs'; import { defs } from '../../lazy_lib.mjs'; import { drawMariFront } from '../../chars20.mjs'; import { puff } from './puff.mjs';
+applyFaceD(); LOOK.shade='pale'; LOOK.found=0.45; LOOK.foundCol='#f2cfb4'; RIMK.k=0; JAW.light=0.1; JAW.d=0.15; LOOK.contour=0.18; LOOK.highlight=0.5; LOOK.cols={...LOOK.cols,contour:'#b9795f',blush:'#f27f86',hl:'#fff3ea'};
+applyBody({ legLen: 0.8, legW: 1.12, armW: 1.1, armLen: 0.88 }); NAILS.on=true; NAILS.style='red'; OUTLN.none=true; SKINL.k=0.2; SHOE.on=true; SHOE.kind='sneaker'; SHOE.pal=['#ffffff','#e8e4f0','#b8b0cc']; FIT.on=true; FIT.kind='dressA'; FIT.pal=['#ffd23f','#f5a31a','#c76a0a'];
+const P=dp(); P.hairOv={hd:'rn',tight:2,u:0,uamp:0,lbase:-60,part:0,over:true,len:0.02,shine:0,cp:1,grow:0.05}; P.mouth.smile=0.75; P.eyes.wide=0.1;
+const h=puff({cy:215}); const K=1.6;
+const lz=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 -120 944 1650" width="${944*K}" height="${1650*K}">${defs('e3d')}${ALLDEFS}<defs>${h.defs}</defs>${h.back}${rc(P)}${h.front}</svg>`;
+writeFileSync('build/nuevo/lazy_full.png', new Resvg(lz).render().asPng());
+const bones=[['hips','chest'],['chest','neck'],['neck','head'],['shoulderL','elbowL'],['elbowL','wristL'],['shoulderR','elbowR'],['elbowR','wristR'],['hipL','kneeL'],['kneeL','ankleL'],['hipR','kneeR'],['kneeR','ankleR'],['shoulderL','shoulderR'],['hipL','hipR']];
+const bs=bones.map(([a,b])=>`<line x1="${SK[a][0]}" y1="${SK[a][1]}" x2="${SK[b][0]}" y2="${SK[b][1]}" stroke="#35e0ff" stroke-width="9" stroke-linecap="round"/>`).join('')+Object.values(SK).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#35e0ff" stroke-width="6"/>`).join('');
+writeFileSync('build/nuevo/lazy_bones.png', new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 -120 944 1650" width="${944*K}" height="${1650*K}">${bs}</svg>`).render().asPng());
+const mr=drawMariFront({mood:'happy',t:0,part:'body',hands:'none',armL:{x:-100,y:330},armR:{x:100,y:330}});
+writeFileSync('build/nuevo/mari_full.png', new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -160 600 1300" width="720" height="1560">${defs('e3d')}${mr}</svg>`).render().asPng());
+console.log('ok');
