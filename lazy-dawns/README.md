@@ -387,3 +387,6 @@ Cada voto ofrece 2 opciones del banco de abajo (las que no hayan ganado se recic
 ## CLAQUETA "DÍA N" (elegida: opción A)
 Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño (~72%) centrada: SERIE LAZY · EUPHORIA / TEMPORADA 2 (siempre) / DÍA N / TÍTULO del capítulo (en lugar de "toma"). Día 1 = "Siete años después".
 - El fondo de la claqueta SIEMPRE va animado (rayos de luz, destellos, bokeh, claqueta que cierra con golpe) y la animación/ambiente cambia según el capítulo (ej. Día 1: pasarela dorada/luces de moda). Ya no hay Intro: cada capítulo empieza con la claqueta animada. Título "Siete años después" confirmado para el Día 1.
+
+## VOZ DE SUE (definitiva): estilo Rue de Euphoria, ronca/tranquila (r0), hablar más rápido (TEMPO ~1.2). Clave 'SU' en gen_voz_multi.py.
+## REGLA DE OBJETOS: cuando se mencione/use un objeto (celular, bolsa, vaso, etc.) debe aparecer dibujado y en la mano/escena de TODOS los personajes que lo tengan, y mantenerse coherente en escenas y movimientos futuros (siempre visible en la mano al hablar por teléfono, etc.).
