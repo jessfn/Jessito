@@ -1,0 +1,82 @@
+[
+ {
+  "id": "a1",
+  "who": "M",
+  "text": "¿Ya está grabando? A ver... sí, ya se prendió la cámara.",
+  "pad": 1.0
+ },
+ {
+  "id": "a2",
+  "who": "K",
+  "text": "Ay, Mari, espérame, no estoy lista.",
+  "pad": 0.2
+ },
+ {
+  "id": "a3",
+  "who": "K",
+  "text": "Hola a todos... si están viendo este video, es porque ya pasaron siete años desde que todo pasó.",
+  "pad": 0.5
+ },
+ {
+  "id": "a4",
+  "who": "M",
+  "text": "Siete años. Todavía se me enchina la piel de acordarme.",
+  "pad": 0.25
+ },
+ {
+  "id": "a5",
+  "who": "K",
+  "text": "Cambiaron muchas cosas. Yo, mi cabello, mi vida... ¿verdad, Mari?",
+  "pad": 0.35
+ },
+ {
+  "id": "a6",
+  "who": "M",
+  "text": "¿Y mi vestido nuevo, qué? [laughs] Ay, bueno, ya, en serio.",
+  "pad": 0.2
+ },
+ {
+  "id": "a7",
+  "who": "M",
+  "text": "Les queríamos preguntar algo importante.",
+  "pad": 0.35
+ },
+ {
+  "id": "a8",
+  "who": "K",
+  "text": "¿Les gustaría que la historia de Lazy tuviera continuidad? ¿Una segunda temporada?",
+  "pad": 0.25
+ },
+ {
+  "id": "a9",
+  "who": "M",
+  "text": "Comenten sí o no. Nosotras leemos todo.",
+  "pad": 0.25
+ },
+ {
+  "id": "a10",
+  "who": "K",
+  "text": "Mari... Will acaba de escribirme.",
+  "pad": 1.0,
+  "vs": {
+   "stability": 0.55,
+   "style": 0.2
+  }
+ },
+ {
+  "id": "a11",
+  "who": "M",
+  "text": "¿Will? Pero... eso no puede ser.",
+  "pad": 0.5,
+  "vs": {
+   "stability": 0.55,
+   "style": 0.2
+  }
+ },
+ {
+  "id": "n1",
+  "who": "N",
+  "text": "Siete años de silencio... y alguien quiere volver. ¿Quieren saber qué pasó después con Lazy y con Mari? Comenten sí o no, compartan este video y sígueme para el día uno.",
+  "pad": 0.6
+ }
+]
