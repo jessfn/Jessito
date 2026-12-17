@@ -197,6 +197,7 @@ def frame(f):
     elif t<T_RUN_END:
         base=runway(t); u=(t-T_CLAQ)/(T_RUN_END-T_CLAQ); sc=0.6+0.2*ease(u); bob=math.sin(t*7.5)*9*sc; sway=math.sin(t*3.75)*22*sc
         base=place(base,'g',f,540+sway,sc,True,dy=bob+ (1-ease(u))*-60)
+    elif t>=CARD0+0.3: base=Image.new('RGBA',(W,H),(0,0,0,255))
     elif T_INS-0.0>t>=T_BUZZ: base=phone_insert(t).convert('RGBA')
     else:
         dark=0
@@ -214,6 +215,7 @@ def frame(f):
     base=Image.alpha_composite(base.convert('RGBA'),OVER).convert('RGB')
     if t<T_CLAQ or T_BUZZ<=t<T_INS: z,cx,cy=1.0,540,960
     else: z,cx,cy=cam(t)
+    if t>=CARD0-0.01: z,cx,cy=1.0,540,960
     if T_CLAQ<=t<T_CLAQ+0.35:   # entrada: zoom-out suave desde la claqueta
         pass
     sh=0
