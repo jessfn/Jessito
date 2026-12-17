@@ -1,0 +1,38 @@
+// NOVA: cuerpo completo con esqueleto (FK), proporciones estilizadas. Origen = entre los pies (y=0), negativo = arriba.
+import { SKIN, DEFS, face, lazyHairBack, lazyHairFront, mariHairBack, mariHairFront } from './head.mjs';
+export { DEFS };
+const OL = '#1b0f0c', R = (a) => a * Math.PI / 180;
+const seg = (x, y, ang, len, side) => [x + Math.sin(R(ang)) * len * side, y + Math.cos(R(ang)) * len];
+const limb = (pts, w, col, dark, lite) => { const d = 'M' + pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L'); return `<path d="${d}" fill="none" stroke="${OL}" stroke-width="${w + 10}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>${dark ? `<path d="${d}" fill="none" stroke="${dark}" stroke-width="${w * 0.3}" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5" transform="translate(${w * 0.24},0)"/>` : ''}${lite ? `<path d="${d}" fill="none" stroke="${lite}" stroke-width="${w * 0.16}" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55" transform="translate(${-w * 0.22},0)"/>` : ''}`; };
+const hand = (p, ang, side, S, nail) => { const [hx, hy] = seg(p[0], p[1], ang, 20, side), fa = [-24, -8, 8, 24], rot = -ang * side; return `<g transform="translate(${hx.toFixed(1)},${hy.toFixed(1)}) rotate(${rot.toFixed(0)})">${fa.map((a, i) => { const L = 24 + (i === 1 || i === 2 ? 4 : 0); return `<path d="M${a * 0.45},10 L${a * 0.9 + Math.sin(R(a)) * L},${10 + Math.cos(R(a)) * L}" stroke="${OL}" stroke-width="16" stroke-linecap="round"/>`; }).join('')}${fa.map((a, i) => { const L = 24 + (i === 1 || i === 2 ? 4 : 0); return `<path d="M${a * 0.45},10 L${a * 0.9 + Math.sin(R(a)) * L},${10 + Math.cos(R(a)) * L}" stroke="${S.base}" stroke-width="10" stroke-linecap="round"/><circle cx="${a * 0.9 + Math.sin(R(a)) * (L + 2)}" cy="${10 + Math.cos(R(a)) * (L + 2)}" r="3.4" fill="${nail}"/>`; }).join('')}<path d="M${-14 * side},4 L${-28 * side},22" stroke="${OL}" stroke-width="15" stroke-linecap="round"/><path d="M${-14 * side},4 L${-28 * side},22" stroke="${S.base}" stroke-width="9" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="19" ry="21" fill="${S.base}" stroke="${OL}" stroke-width="5"/></g>`; };
+const shoe = (x, y, side, c) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${side},1)"><path d="M-30,-8 Q-34,-36 -12,-40 L16,-40 Q50,-34 56,-6 Q58,14 30,16 L-28,16 Q-40,12 -30,-8Z" fill="${c[0]}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><path d="M-32,8 L54,8" stroke="${c[1]}" stroke-width="9" stroke-linecap="round"/><path d="M-6,-30 l14,3 M0,-22 l14,3" stroke="${OL}" stroke-width="3" stroke-linecap="round"/></g>`;
+export const OUTFIT = {
+  lazy: { top: '#f2b632', topD: '#c98a12', topL: '#ffe08a', bottom: '#efe4d0', bottomD: '#cdbfa5', belt: '#d9a31f', shoe: ['#ffffff', '#ff7aa8'], nail: '#d7263d', sleeve: true, jeans: false },
+  mari: { top: '#14c7d6', topD: '#0b8e9d', topL: '#8cf1f7', bottom: '#3d63c9', bottomD: '#2a4694', belt: '#e8f4ff', shoe: ['#ffffff', '#ff4fa0'], nail: '#ff4fa0', sleeve: true, jeans: true },
+};
+export function figure(who, { t = 0, mouth = 0, mood = 'warm', look = 0, p = {}, blink, hips = 0, bones = false } = {}) {
+  const S = SKIN[who], O = OUTFIT[who], isL = who === 'lazy'; const P = { aR1: 14, aR2: 10, aL1: 14, aL2: 10, lean: 0, tilt: 0, kneeL: 3, kneeR: 3, ...p };
+  const br = Math.sin(t * 2.2) * 2.5; const bl = blink ?? (() => { const k = t % 4.3; return k < 0.14 ? Math.sin(k / 0.14 * Math.PI) : 0; })();
+  const hipY = -392 + br * 0.3, hx = hips, sw = 60, shY = -628 + br * 0.5;
+  const leg = (side) => { const th = side * 3 + (side > 0 ? P.kneeR : P.kneeL) * 0, k = seg(side * 40 + hx, hipY + 8, th + (side > 0 ? P.kneeR : P.kneeL) * 0.0, 196, 1), a = seg(k[0], k[1], -th * 0.5 + (side > 0 ? P.kneeR : P.kneeL), 190, 1); return { k, a: [a[0], Math.min(a[1], -22)] }; };
+  const lg = leg(-1), rg = leg(1);
+  const legW = O.jeans ? 64 : 80, legC = O.bottom;
+  const leggg = (g, side) => limb([[side * 40 + hx, hipY + 8], g.k, g.a], legW, legC, O.bottomD, null);
+  // torso (cintura marcada)
+  const waist = -490, bust = -574;
+  const torsoSkin = `<path d="M${-sw + 6},${shY + 6} Q${-sw - 4},${bust} -52,${waist} Q-70,${hipY - 20} -78,${hipY} L78,${hipY} Q70,${hipY - 20} 52,${waist} Q${sw + 4},${bust} ${sw - 6},${shY + 6} Q0,${shY - 10} ${-sw + 6},${shY + 6}Z" fill="${S.base}" stroke="${OL}" stroke-width="7" stroke-linejoin="round"/>`;
+  const top = `<path d="M${-sw + 2},${shY + 4} Q${-sw - 8},${bust - 6} -56,${bust + 44} Q0,${bust + 62} 56,${bust + 44} Q${sw + 8},${bust - 6} ${sw - 2},${shY + 4} Q0,${shY - 12} ${-sw + 2},${shY + 4}Z" fill="${O.top}" stroke="${OL}" stroke-width="7" stroke-linejoin="round"/><path d="M-30,${shY + 6} Q0,${shY + 48} 30,${shY + 6}" fill="none" stroke="${S.base}" stroke-width="8"/><path d="M-40,${bust} Q-20,${bust + 24} -4,${bust + 22} M40,${bust} Q20,${bust + 24} 4,${bust + 22}" stroke="${O.topD}" stroke-width="5" fill="none" stroke-linecap="round" stroke-opacity=".6"/><path d="M-50,${shY + 20} Q-56,${bust} -46,${bust + 30}" stroke="${O.topL}" stroke-width="6" fill="none" stroke-linecap="round" stroke-opacity=".6"/>`;
+  const pants = `<path d="M-58,${waist} Q0,${waist - 12} 58,${waist} Q84,${hipY - 48} 80,${hipY + 6} Q0,${hipY + 44} -80,${hipY + 6} Q-84,${hipY - 48} -58,${waist}Z" fill="${O.bottom}" stroke="${OL}" stroke-width="7" stroke-linejoin="round"/><path d="M-56,${waist + 8} Q0,${waist - 4} 56,${waist + 8}" fill="none" stroke="${O.belt}" stroke-width="16" stroke-linecap="round"/><rect x="-13" y="${waist - 2}" width="26" height="16" rx="4" fill="#fff6c8" stroke="${OL}" stroke-width="4"/>`;
+  const arm = (side, a1, a2) => { const sh = [side * (sw - 2), shY + 14], el = seg(sh[0], sh[1], a1, 142, side), wr = seg(el[0], el[1], a2, 128, side), sl = seg(sh[0], sh[1], a1, 62, side); return `${limb([sh, el, wr], 34, S.base, S.dark, S.lite)}${limb([sh, sl], 42, O.top, O.topD, O.topL)}${hand(wr, a2, side, S, O.nail)}`; };
+  const hs = 0.6, tilt = P.tilt || 0; const hc = shY - 112;
+  const HT = `translate(0,${hc}) rotate(${tilt} 0 ${108}) scale(${hs})`;
+  const hairB = `<g transform="${HT}">${isL ? lazyHairBack(t) : mariHairBack(t)}</g>`;
+  const head = `<g transform="${HT}">${face(who, { t, mouth, mood, look, blink: bl })}${isL ? lazyHairFront(t) : mariHairFront(t)}</g>`;
+  const lean = P.lean || 0;
+  const J = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="#fff" stroke="#35e0ff" stroke-width="5"/>`, B = (a, b) => `<path d="M${a[0].toFixed(1)},${a[1].toFixed(1)} L${b[0].toFixed(1)},${b[1].toFixed(1)}" stroke="#35e0ff" stroke-width="7" stroke-linecap="round"/>`;
+  const sk = (side, a1, a2) => { const sh = [side * (sw - 2), shY + 14], el = seg(sh[0], sh[1], a1, 142, side), wr = seg(el[0], el[1], a2, 128, side); return B(sh, el) + B(el, wr) + J(...sh) + J(...el) + J(...wr); };
+  const boneArms = bones ? `${sk(-1, P.aL1, P.aL2)}${sk(1, P.aR1, P.aR2)}${B([-sw, shY + 14], [sw, shY + 14])}${B([0, shY + 14], [hx, hipY])}${J(hx, hipY)}${J(0, shY + 14)}${J(0, hc)}` : '';
+  const boneLegs = bones ? [[-1, lg], [1, rg]].map(([sd, g]) => B([sd * 40 + hx, hipY + 8], g.k) + B(g.k, g.a) + J(sd * 40 + hx, hipY + 8) + J(...g.k) + J(...g.a)).join('') + B([-40 + hx, hipY + 8], [40 + hx, hipY + 8]) : '';
+  const bodyG = `<g transform="rotate(${lean} ${hx} ${hipY})">${hairB}${arm(-1, P.aL1, P.aL2)}${torsoSkin}${top}${pants}${head}${arm(1, P.aR1, P.aR2)}${boneArms}</g>`;
+  return `<ellipse cx="0" cy="10" rx="170" ry="22" fill="#000" fill-opacity=".32"/>${leggg(lg, -1)}${leggg(rg, 1)}${shoe(lg.a[0] - 4, lg.a[1] + 22, -1, O.shoe)}${shoe(rg.a[0] + 4, rg.a[1] + 22, 1, O.shoe)}${bodyG}${boneLegs}`;
+}
