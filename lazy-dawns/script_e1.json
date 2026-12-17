@@ -1,52 +1,70 @@
 [
  {
+  "id": "n0",
+  "who": "N",
+  "text": "Siete años pasaron… y todo cambió.",
+  "pad": 0.8
+ },
+ {
   "id": "n1",
   "who": "N",
   "text": "Lazy siempre soñó con este momento. Ahora, la pasarela es suya.",
-  "pad": 6.5
+  "pad": 0.15
+ },
+ {
+  "id": "n1b",
+  "who": "N",
+  "text": "Las luces, las cámaras, la ciudad entera mirándola… y ella sin un solo nervio.",
+  "pad": 0.2
  },
  {
   "id": "a1",
   "who": "M",
   "text": "¡Ya llegó la estrella! ¿Cómo te fue?",
-  "pad": 5.0
+  "pad": 0.35
  },
  {
   "id": "a2",
   "who": "K",
-  "text": "Cansada, pero feliz. Mari, ya van siete años desde todo aquello.",
-  "pad": 0.3
+  "text": "Me aplaudieron de pie, ¿puedes creerlo? Cansada, pero feliz. Mari, ya van siete años desde todo aquello.",
+  "pad": 0.25
  },
  {
   "id": "a3",
   "who": "M",
   "text": "Siete años… y míranos. Tú modelando, yo en la empresa de mis sueños.",
-  "pad": 0.3
+  "pad": 0.25
  },
  {
   "id": "a4",
   "who": "K",
   "text": "Y viviendo juntas. Mejores amigas, como siempre.",
-  "pad": 0.3
+  "pad": 0.25
  },
  {
   "id": "a5",
   "who": "M",
   "text": "¡Siempre! Oye, hoy hay fiesta, y Sue ya viene por nosotras.",
-  "pad": 0.3
+  "pad": 0.25
+ },
+ {
+  "id": "d1",
+  "who": "M",
+  "text": "¡Ese es el timbre! Ya llegó.",
+  "pad": 0.7
  },
  {
   "id": "s1",
   "who": "SU",
   "text": "Hola, chicas. Qué bonitas se ven. Yo ya estoy lista, vámonos que se nos hace tarde.",
-  "pad": 3.0,
-  "tempo": 1.25
+  "pad": 0.6,
+  "tempo": 1.15
  },
  {
   "id": "s2",
   "who": "M",
   "text": "Tranquila, dame un minuto, solo me pongo los zapatos.",
-  "pad": 0.35
+  "pad": 0.25
  },
  {
   "id": "s3",
@@ -55,27 +73,34 @@
   "pad": 0.25
  },
  {
+  "id": "s4",
+  "who": "SU",
+  "text": "Oye, Lazy… creo que te está sonando el celular.",
+  "pad": 0.6,
+  "tempo": 1.15
+ },
+ {
   "id": "c1",
   "who": "M",
   "text": "¿Quién es?",
-  "pad": 3.4
+  "pad": 0.3
  },
  {
   "id": "c2",
   "who": "K",
   "text": "Es… Will.",
-  "pad": 0.9
+  "pad": 0.35
  },
  {
   "id": "n2",
   "who": "N",
   "text": "Siete años después, Will quiere hablar con Lazy. ¿Debería contestar?",
-  "pad": 2.2
+  "pad": 0.5
  },
  {
   "id": "n3",
   "who": "N",
   "text": "A, contesta la llamada. B, la ignora y se va a la fiesta. Comenta A o B, comparte este video con tus amigas, y sígueme para el día dos.",
-  "pad": 1.0
+  "pad": 0.35
  }
 ]

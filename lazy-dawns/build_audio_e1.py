@@ -1,7 +1,9 @@
 import json, subprocess
 d=json.load(open('audio_e1/lines.json')); D=d['total']; S='build/e1/sfx/'; M='build/e1/music/'
-MUS=[('m_runway',2.3,15.0,0.8,1.5,0.8,0),('m_home',15.4,38.2,1.2,1.5,0.55,0),('m_susp',52.6,D-52.6,1.0,1.2,0.85,0)]
-EV=[('clap',2.3,2.0,1.5),('glitch',0.0,0.7,1.0),('crowd',3.3,0.9,10),('heels',3.8,0.9,8),('glitch',15.95,0.9,0.8),('door',16.0,1.0,3),('room',16.5,0.35,36),('doorbell',38.7,1.4,2),('door',39.3,1.0,3),('glitch',T:=53.4,1.0,0.8),('buzz',53.4,1.6,3),('ring',55.15,0.7,4),('hit',57.0,1.8,2),('riser',61.1,1.6,3),('hit',66.3,2.2,2),('glitch',66.3,1.0,0.8)]
+BY={l['id']:l for l in d['lines']}; ST=lambda i:BY[i]['start']; EN=lambda i:BY[i]['end']
+RE=ST('a1')-0.2; DO=EN('a5')+0.05; SU_=ST('d1'); BZ=ST('s4')-0.3; CD=ST('n3')-0.25
+MUS=[('m_runway',2.3,RE-1.8,0.8,1.5,0.8,0),('m_home',RE-0.6,BZ-RE+0.9,1.2,1.2,0.55,0),('m_susp',BZ-0.4,D-BZ+0.4,1.0,1.2,0.85,0)]
+EV=[('clap',2.3,2.0,1.5),('glitch',0.0,0.7,1.0),('crowd',3.8,0.9,10),('heels',4.0,0.9,8),('glitch',RE-0.05,0.9,0.8),('door',RE,1.0,3),('room',RE+0.5,0.35,min(36,D-RE-1)),('doorbell',DO,1.4,2),('door',SU_,1.0,3),('buzz',BZ,1.6,3),('ring',BZ+1.7,0.7,4),('glitch',BZ,1.0,0.8),('hit',ST('c2'),1.8,2),('riser',ST('n2'),1.6,3),('hit',CD,2.2,2),('glitch',CD,1.0,0.8)]
 inp=['-i','audio_e1/voces.wav']; fc=[]; ml=[]
 for k,(f,st,du,fi,fo,v,ss) in enumerate(MUS):
     inp+=['-i',M+f+'.mp3']; i=k+1; ms=int(st*1000)

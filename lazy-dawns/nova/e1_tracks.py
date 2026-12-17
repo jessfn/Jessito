@@ -23,16 +23,17 @@ def emo(Lst,t,df='neutral'):
         if a<=t<b: return e
     return df
 S=lambda i:by[i]['start']; En=lambda i:by[i]['end']
-L_emo=E((16,S('a2'),'neutral'),(S('a2'),S('a3'),'happy'),(S('a3'),S('s1'),'happy'),(S('s1'),S('s3'),'happy'),(S('s3'),54.2,'happy'),(54.2,S('c1'),'surprise'),(S('c1'),S('c2'),'worried'),(S('c2'),68,'serious'))
-M_emo=E((16,S('a1')+2.3,'happy'),(S('a1')+2.3,S('a5'),'happy'),(S('a5'),S('s1'),'happy'),(S('s1'),S('s2'),'surprise'),(S('s2'),S('c1')-1.5,'happy'),(S('c1')-1.5,S('c1'),'worried'),(S('c1'),S('c2'),'worried'),(S('c2'),68,'worried'))
-S_emo=E((39,S('s1'),'happy'),(S('s1'),S('s1')+2.0,'happy'),(S('s1')+2.0,S('s3'),'neutral'),(S('s3'),54.2,'neutral'),(54.2,68,'surprise'))
+T_APT=S('a1')-0.2; T_SUE=S('d1'); T_BUZZ=S('s4')-0.3
+L_emo=E((T_APT,S('a2'),'neutral'),(S('a2'),S('a3'),'happy'),(S('a3'),S('s1'),'happy'),(S('s1'),S('s3'),'happy'),(S('s3'),T_BUZZ+0.6,'happy'),(T_BUZZ+0.6,S('c1'),'surprise'),(S('c1'),S('c2'),'worried'),(S('c2'),999,'serious'))
+M_emo=E((T_APT,S('a1')+2.3,'happy'),(S('a1')+2.3,S('a5'),'happy'),(S('a5'),S('s1'),'happy'),(S('s1'),S('s2'),'surprise'),(S('s2'),S('c1')-1.5,'happy'),(S('c1')-1.5,S('c1'),'worried'),(S('c1'),S('c2'),'worried'),(S('c2'),999,'worried'))
+S_emo=E((T_SUE-0.3,S('s1'),'happy'),(S('s1'),S('s1')+2.0,'happy'),(S('s1')+2.0,S('s3'),'neutral'),(S('s3'),S('s4'),'neutral'),(S('s4'),T_BUZZ+1.0,'neutral'),(T_BUZZ+1.0,999,'surprise'))
 tr=[]
 for f in range(N):
     t=f/FPS; ml,mm,ms=mouth['l'][f],mouth['m'][f],mouth['s'][f]; w=t*2*math.pi
     # --- Lazy pasarela
     g=dict(t=t,mouth=0.0,wide=.5,emo='serious',outfit='gown',p=dict(aL1=12+9*math.sin(w*0.9),aL2=6,aR1=12-9*math.sin(w*0.9),aR2=6,tilt=1.5*math.sin(w*0.45)))
     # --- Lazy normal
-    buzz=t>=53.6; bag=t>=S('s3')-0.2
+    buzz=t>=T_BUZZ+0.3; bag=t>=S('s3')-0.2
     laR1,laR2=(14,-38)
     if buzz: laR1,laR2=(34,-118)
     lz=dict(t=t,mouth=float(ml),wide=float(wide['l'][f]),emo=emo(L_emo,t),phone=dict(side=1,screen='#4a6cf0',call=buzz),bag=bag,
@@ -40,7 +41,7 @@ for f in range(N):
     if t>=S('c1')-0.3: lz['look']=0.5
     mr=dict(t=t,mouth=float(mm),wide=float(wide['m'][f]),emo=emo(M_emo,t),phone=dict(side=1,screen='#e85a9a'),
         p=dict(aL1=9+12*mm*math.sin(t*4.4),aL2=3+8*mm*math.sin(t*3.9),aR1=14+4*math.sin(t*1.1),aR2=-38,tilt=-3+2.5*math.sin(t*1.3+1)+3*mm*math.sin(t*3.1)))
-    sp=dict(t=t,mouth=float(ms),wide=float(wide['s'][f]),emo=emo(S_emo,t),phone=dict(side=1,screen='#f2b8d8'),
+    sp=dict(t=t,outfit='party1',hair='bobB',mouth=float(ms),wide=float(wide['s'][f]),emo=emo(S_emo,t),phone=dict(side=1,screen='#f2b8d8'),
         p=dict(aL1=10+16*ms*math.sin(t*4.6),aL2=4+10*ms*math.sin(t*3.8),aR1=14+3*math.sin(t*1.2),aR2=-38,tilt=-3+2*math.sin(t*1.2)+3*ms*math.sin(t*3.0)))
     tr.append(dict(g=g,l=lz,m=mr,s=sp))
 json.dump(tr,open('../build/e1/tracks.json','w')); print(N,'frames')

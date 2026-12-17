@@ -1,7 +1,7 @@
 exec(open('_e1_head.py').read()); import vote_layout as VL
 import functools
 BY={l['id']:l for l in DATA['lines']}; ST=lambda i:BY[i]['start']; EN=lambda i:BY[i]['end']
-T_CLAQ=3.6; T_RUN_END=ST('a1')-0.2; T_DOOR=38.7; T_SUE=39.2; T_BUZZ=53.4; T_INS=55.15; CARD0=66.3
+T_CLAQ=4.0; T_RUN_END=ST('a1')-0.2; T_DOOR=EN('a5')+0.05; T_SUE=ST('d1'); T_BUZZ=ST('s4')-0.3; T_INS=T_BUZZ+1.7; CARD0=ST('n3')-0.25
 logoI=Image.open('../logo_lazydawns_euphoria.png').convert('RGBA')
 def lg(w): return logoI.resize((w,int(logoI.height*w/logoI.width)),Image.LANCZOS)
 def sparkle_layer(t,n,seed,cols,speed=30):
@@ -147,9 +147,7 @@ def place(base,k,f,x,sc,warm=True,dy=0):
 CAMK=[(0,1,540,960,0),
 (T_CLAQ,1.0,540,960,0),(T_CLAQ,1.0,540,980,1),(T_RUN_END,1.12,540,1000,0),
 (T_RUN_END,1.12,380,1000,1),(ST('a1')+0.2,1.28,420,980,0),
-(ST('a2')-0.05,1.42,300,900,1),(ST('a3')-0.05,1.4,560,900,1),(ST('a4')-0.05,1.42,300,900,1),(ST('a5')-0.05,1.4,560,900,1),(EN('a5')+0.3,1.1,420,990,0),
-(T_DOOR,1.1,420,990,1),(T_SUE,1.05,540,990,0),(ST('s1')-0.05,1.45,700,930,1),(ST('s2')-0.05,1.45,560,920,1),(ST('s3')-0.05,1.45,300,900,1),(EN('s3')+0.3,1.1,540,990,0),
-(T_BUZZ,1.5,300,860,1),(T_INS,1.0,540,960,1),(ST('c1')-0.05,1.55,560,900,1),(ST('c2')-0.05,1.7,300,830,1),(EN('c2')+0.3,1.7,300,830,0),(ST('n2'),1.7,300,830,1),(CARD0,2.0,300,810,0),(200,2.0,300,810,0)]
+(ST('a2')-0.05,1.42,300,900,1),(ST('a3')-0.05,1.4,560,900,1),(ST('a4')-0.05,1.42,300,900,1),(ST('a5')-0.05,1.4,560,900,1),(EN('a5')+0.05,1.1,420,990,1),(ST('d1')-0.05,1.45,560,900,1),(ST('d1')+0.9,1.05,540,990,0),(ST('s1')-0.05,1.45,700,930,1),(ST('s2')-0.05,1.45,560,920,1),(ST('s3')-0.05,1.45,300,900,1),(ST('s4')-0.05,1.45,700,930,1),(T_BUZZ,1.5,300,860,1),(T_INS,1.0,540,960,1),(ST('c1')-0.05,1.55,560,900,1),(ST('c2')-0.05,1.7,300,830,1),(EN('c2')+0.3,1.7,300,830,0),(ST('n2'),1.7,300,830,1),(CARD0,2.0,300,810,0),(200,2.0,300,810,0)]
 def cam(t):
     ks=CAMK
     for i in range(len(ks)-1):
@@ -188,7 +186,9 @@ def phone_insert(t):
     for i in range(3):
         u=((t*1.4+i/3)%1); R=300+u*340; rd.ellipse((540-R,880-R,540+R,880+R),outline=(130,170,255,int(170*(1-u))),width=6)
     bg.alpha_composite(rg); return bg.convert('RGB')
-VL.TON=dict(q=[0.15,0.45,0.75],A=0.26,B=2.33,c=[4.9,6.3,8.0])
+_w={w[0].strip(',.'):w[1] for w in BY['n3']['words']}; _ws=BY['n3']['words']
+def _wt(k): return [w[1] for w in _ws if w[0].strip(',.')==k][0]-CARD0
+VL.TON=dict(q=[0.1,0.4,0.7],A=_wt('A'),B=_wt('B'),c=[_wt('Comenta'),_wt('comparte'),_wt('sígueme')])
 def vote_final(t): return VL.vote2(t-CARD0,2,VL.Q,VL.A_,VL.B_,VL.CT,0.0)[0]
 OVER2=OVER
 def frame(f):
@@ -203,9 +203,9 @@ def frame(f):
         dark=0
         if t>=ST('c2'): dark=min(0.5,(t-ST('c2'))/3.0)
         base=apt(t)
-        xs={'l':200,'m':535,'s':865}; scl=0.78; k_in=ease((t-16.0)/1.1)
-        xl=-260+(200+260)*k_in if t<17.2 else 200
-        base=place(base,'l',f,xl,scl,True,dy=(math.sin(t*9)*8*(1-k_in) if t<17.2 else 0)); base=place(base,'m',f,xs['m'],scl,True)
+        xs={'l':200,'m':535,'s':865}; scl=0.78; k_in=ease((t-T_RUN_END)/1.1)
+        xl=-260+(200+260)*k_in if t<T_RUN_END+1.2 else 200
+        base=place(base,'l',f,xl,scl,True,dy=(math.sin(t*9)*8*(1-k_in) if t<T_RUN_END+1.2 else 0)); base=place(base,'m',f,xs['m'],scl,True)
         if t>=T_SUE-0.2:
             u=ease((t-T_SUE)/1.3); xs_=1350+(xs['s']-1350)*u; base=place(base,'s',f,xs_,scl,True,dy=(math.sin(t*9)*7*(1-u)))
         if dark>0:
