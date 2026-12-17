@@ -401,3 +401,4 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 - Voz de Sue DEFINITIVA: Valeria (voz profesional de biblioteca, id 22VndfJPBU7AZORAZZTT), TEMPO ~1.15.
 
 ## CANON SUE v3 (cambio): tez blanca, cabello rubio lacio, ojos verdes, vestuario negro de fiesta; voz Valeria. Código: nova/head4.mjs (faceSue2, sueHair2*, estilos 'longB','bobB','halfB'), fig5.mjs outfit 'party1/2/3', hair:'...B'.
+- SUE FINAL (canon): bob rubio con flequillo cortina, outfit party1 (corset satén negro + mini con vuelo, tacones negros, collar dorado), hair:'bobB'; nariz pequeña, pestañas largas rizadas, ojos verdes.
