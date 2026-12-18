@@ -407,3 +407,7 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 - Logo Lazy Dawns (euphoria, sin fondo) pequeño (~340 px de ancho), centrado arriba, a ~190 px del borde superior (nova/cover_e1.py).
 - Panel moderno abajo (rectángulo oscuro redondeado, borde dorado, x 250–830, y 1430–1680): pastilla rosa "TEMPORADA 2" arriba y "DÍA N" grande amarillo dentro.
 - Sin letreros extra (nada de Fashion Week) en la portada; fondo + personaje principal del día.
+
+## Claqueta oficial (todos los días) — aprobada
+- Claqueta 3D neón (nova/slate3d.py): logo pequeño arriba (~190 px), claqueta con grosor/perspectiva, rejilla de fondo, reflejo en el suelo, filas SERIE / TEMPORADA / DÍA N / TÍTULO en celdas sin solaparse, tapa que cierra con clap + destello + brillo.
+- SFX: whoosh, tics por fila, clap + golpe grave, shimmer (build/slate2/sfx4.py). Se renderiza a 1080x1920 60 fps para el video final.
