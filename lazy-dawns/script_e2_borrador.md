@@ -1,28 +1,30 @@
-# Día 2 — "La llamada" (guion v2, ~80 s)
-Will y Dustin YA NO son villanos (buscan redención). Semilla de la futura villana: una mujer misteriosa.
+# Día 2 — "La llamada" (guion v3, ~90 s)
+Will y Dustin ya NO son villanos. Semilla de la futura villana (mujer misteriosa). Nuevo personaje: NONI.
+NONI: chico de cabello negro, tez blanca, gordito, pecas, muy tierno y agraciado.
 
 CLAQUETA (DÍA 2 · "La llamada")
 N   Ustedes eligieron: ¡contestar la llamada! Y lo que Lazy escuchó… no se parece a nada que esperaba.
 N   Bienvenidos al Día 2. Prepárense, porque alguien quiere volver.
-LAZY (contesta, tensa) ¿Will? ¿Qué haces llamándome… después de siete años?
-WILL (teléfono, voz tranquila) Hola, Lazy. Sé que no tengo derecho a llamarte. Solo necesito un minuto.
-LAZY (cautelosa) Un minuto. Habla.
-WILL Mañana por fin salgo. Después de todo este tiempo, mañana soy libre.
-MARI (susurra) ¿Salir? ¿Salir de dónde? Lazy, ponlo en altavoz.
-LAZY (altavoz) Estás en altavoz. Mari y Sue están aquí.
-WILL Qué bueno. Así lo digo una sola vez: perdónenme. Por todo lo que les hice. Estoy cambiado y quiero empezar desde cero.
-SUE (bajito, divertida) Ay, qué telenovela. Yo ya quiero saber cómo termina.
-WILL Dustin también quiere pedirles perdón. Mañana a las seis, en la cafetería de siempre. ¿Vendrían?
-MARI (desconfiada) Las disculpas son fáciles por teléfono, Will.
-LAZY (después, extrañada) Espera… cambié de número hace cinco años. ¿Cómo conseguiste este?
-WILL (pausa corta) Una mujer me lo dio. Fue a verme. Me dijo que las buscara… que ustedes me iban a perdonar.
-SUE (seria de golpe) ¿Una mujer? ¿Cómo se llamaba?
-WILL No quiso decírmelo. Solo dijo: "Díganles que ya es hora." [SFX golpe + corte de llamada]
-N   Will y Dustin ya no eran el peligro. El peligro… era quien los había enviado.
-LAZY (mirando a Mari) Mari… ¿tú sabes quién es?
-MARI (apartando la mirada) No. Pero ya me están dando miedo las coincidencias.
-N   Mañana a las seis, alguien las espera. Y no solo ellos.
-N   Ahora tú decides: ¿Lazy acepta ir a la cafetería, o primero investiga quién es esa mujer?
+LAZY (contesta) ¿Will? ¿Qué haces llamándome… después de siete años?
+WILL (teléfono, tranquilo) Sé que no tengo derecho. Mañana por fin salgo, y quiero pedirles perdón. Empezar desde cero.
+MARI (susurra) ¿Perdón? Lazy, altavoz.
+WILL Dustin también. Mañana a las seis, en la cafetería de siempre. ¿Vendrían?
+LAZY Espera… cambié de número hace cinco años. ¿Cómo conseguiste este?
+WILL Una mujer me lo dio. Dijo: "Díganles que ya es hora." [golpe + se corta]
+SUE (seria) ¿Una mujer? Esto huele raro. Pero primero… ¡la fiesta! ¡Vámonos!
+N   Y así, entre dudas, las tres entraron a la fiesta.
+[ESCENA FIESTA: luces, música]
+NONI (nervioso, choca con Lazy y se le cae el vaso) ¡Ay no, perdón, perdón! ¡Te mojé el vestido! Soy un desastre.
+LAZY (riendo) Tranquilo, ya estaba pensando en cambiarme.
+NONI (rojo, sonriendo) Me llamo Noni. Y juro que normalmente no ataco a las personas con bebidas.
+SUE (a Mari, bajito) Es adorable. Lo adopto.
+MARI (sonriendo, pero mirando al fondo) Noni, ¿conoces a esa mujer de rojo que no nos quita la vista?
+NONI (mira) Mmm… no. Pero llegó preguntando por Lazy.
+LAZY (se le borra la sonrisa) ¿Por mí?
+[SFX riser; la mujer de rojo desaparece entre la gente]
+N   Alguien ya sabía dónde estaba Lazy. Y esa noche, no vino a bailar.
+N   Ahora tú decides: ¿Lazy acepta ir a la cafetería con Will, o primero investiga a la mujer de rojo?
 [Tarjeta de votación: A) ACEPTA IR A LA CAFETERÍA  B) INVESTIGA A LA MUJER — comenta, comparte este video, sígueme para el Día 3]
 
-Notas: sin silencios >0.5 s; ganchos ~1 s (Will llama), ~25 s ("mañana salgo"), ~45 s (¿cómo tienes mi número?), ~60 s (la mujer misteriosa); Sue aporta humor y luego la sospecha.
+Notas: sin silencios >0.5 s; ganchos a ~1 s, ~25 s (Mañana salgo), ~45 s (¿cómo tienes mi número?), ~70 s (la mujer de rojo pregunta por Lazy). Noni aporta ternura y humor.
+Producción: hay que diseñar a NONI (cuerpo y cara, pecas, cabello negro, gordito) y darle voz propia (distinta a todos).
