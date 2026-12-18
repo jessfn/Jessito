@@ -411,3 +411,6 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 ## Claqueta oficial (todos los días) — aprobada
 - Claqueta 3D neón (nova/slate3d.py): logo pequeño arriba (~190 px), claqueta con grosor/perspectiva, rejilla de fondo, reflejo en el suelo, filas SERIE / TEMPORADA / DÍA N / TÍTULO en celdas sin solaparse, tapa que cierra con clap + destello + brillo.
 - SFX: whoosh, tics por fila, clap + golpe grave, shimmer (build/slate2/sfx4.py). Se renderiza a 1080x1920 60 fps para el video final.
+
+## Subtítulos oficiales (todos los capítulos) — opción 2 "Neón"
+- Recuadro translúcido oscuro con borde neón del color del personaje, pestaña con el NOMBRE arriba a la izquierda, texto abajo centrado (nova/sub_opts.py `o2`), palabra activa resaltada en cian. Zona media-baja, sobre el 15% inferior.
