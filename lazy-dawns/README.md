@@ -426,3 +426,7 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 
 ## Tamaño de subtítulos (siempre)
 - Subtítulos y etiqueta del que habla SIEMPRE pequeños: texto ~44 px, etiqueta ~28 px, recuadro bajo (y≈1500–1608), nunca grandes (nova/comp_e2.py `subbox`).
+
+## Voces fijas (REGLA PERMANENTE)
+- Will = voz **'Y'** (ElevenLabs "Will", bIHbv24MWmeRgasZH58o). SIEMPRE usar 'Y' para Will, también en llamadas.
+- Dustin = voz **'X'** (Chris, iP95p4xoKVk53GoZ742B). La 'W' NO es Will.

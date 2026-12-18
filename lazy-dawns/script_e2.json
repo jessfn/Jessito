@@ -19,10 +19,11 @@
  },
  {
   "id": "w1",
-  "who": "W",
+  "who": "Y",
   "text": "Sé que no tengo derecho. Mañana por fin salgo, y quiero pedirles perdón. Empezar desde cero.",
   "pad": 0.3,
-  "fx": "highpass=f=450,lowpass=f=3400,acompressor=threshold=0.05:ratio=4"
+  "fx": "highpass=f=450,lowpass=f=3400,acompressor=threshold=0.05:ratio=4",
+  "tempo": 1.083
  },
  {
   "id": "c1",
@@ -32,23 +33,25 @@
  },
  {
   "id": "w2",
-  "who": "W",
+  "who": "Y",
   "text": "Dustin también. Mañana a las seis, en la cafetería de siempre. ¿Vendrían?",
   "pad": 0.25,
-  "fx": "highpass=f=450,lowpass=f=3400,acompressor=threshold=0.05:ratio=4"
+  "fx": "highpass=f=450,lowpass=f=3400,acompressor=threshold=0.05:ratio=4",
+  "tempo": 1.133
  },
  {
   "id": "c2",
   "who": "K",
   "text": "Espera… cambié de número hace cinco años. ¿Cómo conseguiste este?",
-  "pad": 0.3
+  "pad": 0.509
  },
  {
   "id": "w3",
-  "who": "W",
+  "who": "Y",
   "text": "Una mujer me lo dio. Dijo: Díganles que ya es hora.",
   "pad": 0.3,
-  "fx": "highpass=f=450,lowpass=f=3400,acompressor=threshold=0.05:ratio=4"
+  "fx": "highpass=f=450,lowpass=f=3400,acompressor=threshold=0.05:ratio=4",
+  "tempo": 1.06
  },
  {
   "id": "s1",
