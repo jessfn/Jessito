@@ -423,3 +423,6 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 - Voz: Bobby (ElevenLabs shared voice `AMBVcbDUrtlxvHXHb36e`, clave 'NO' en gen_voz_multi.py), ajustes tiernos: stability 0.3, style 0.7, tempo ~1.08–1.12.
 - Narradora: se queda la voz fija de siempre (Jessica, clave 'N'). No cambiar.
 - Música: siempre instrumentales modernas acordes a cada escena + SFX (regla ya vigente).
+
+## Tamaño de subtítulos (siempre)
+- Subtítulos y etiqueta del que habla SIEMPRE pequeños: texto ~44 px, etiqueta ~28 px, recuadro bajo (y≈1500–1608), nunca grandes (nova/comp_e2.py `subbox`).

@@ -1,0 +1,136 @@
+[
+ {
+  "id": "n0",
+  "who": "N",
+  "text": "Ustedes eligieron: ¡contestar la llamada! Y lo que Lazy escuchó… no se parece a nada que esperaba.",
+  "pad": 0.8
+ },
+ {
+  "id": "n1",
+  "who": "N",
+  "text": "Bienvenidos al Día 2. Prepárense, porque alguien quiere volver.",
+  "pad": 0.25
+ },
+ {
+  "id": "c0",
+  "who": "K",
+  "text": "¿Will? ¿Qué haces llamándome… después de siete años?",
+  "pad": 0.35
+ },
+ {
+  "id": "w1",
+  "who": "W",
+  "text": "Sé que no tengo derecho. Mañana por fin salgo, y quiero pedirles perdón. Empezar desde cero.",
+  "pad": 0.3,
+  "fx": "highpass=f=450,lowpass=f=3400,acompressor=threshold=0.05:ratio=4"
+ },
+ {
+  "id": "c1",
+  "who": "M",
+  "text": "¿Perdón? Lazy, ponlo en altavoz.",
+  "pad": 0.25
+ },
+ {
+  "id": "w2",
+  "who": "W",
+  "text": "Dustin también. Mañana a las seis, en la cafetería de siempre. ¿Vendrían?",
+  "pad": 0.25,
+  "fx": "highpass=f=450,lowpass=f=3400,acompressor=threshold=0.05:ratio=4"
+ },
+ {
+  "id": "c2",
+  "who": "K",
+  "text": "Espera… cambié de número hace cinco años. ¿Cómo conseguiste este?",
+  "pad": 0.3
+ },
+ {
+  "id": "w3",
+  "who": "W",
+  "text": "Una mujer me lo dio. Dijo: Díganles que ya es hora.",
+  "pad": 0.3,
+  "fx": "highpass=f=450,lowpass=f=3400,acompressor=threshold=0.05:ratio=4"
+ },
+ {
+  "id": "s1",
+  "who": "SU",
+  "text": "¿Una mujer? Esto huele raro. Pero primero… ¡la fiesta! ¡Vámonos!",
+  "pad": 0.55,
+  "tempo": 1.15
+ },
+ {
+  "id": "n2",
+  "who": "N",
+  "text": "Y así, entre dudas, las tres entraron a la fiesta.",
+  "pad": 0.3
+ },
+ {
+  "id": "p1",
+  "who": "NO",
+  "text": "¡Ay no, perdón, perdón! ¡Te mojé el vestido! Soy un desastre.",
+  "pad": 0.45,
+  "tempo": 1.1,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.7
+  }
+ },
+ {
+  "id": "p2",
+  "who": "K",
+  "text": "Tranquilo, ya estaba pensando en cambiarme.",
+  "pad": 0.2
+ },
+ {
+  "id": "p3",
+  "who": "NO",
+  "text": "Me llamo Noni. Y juro que normalmente no ataco a las personas con bebidas.",
+  "pad": 0.25,
+  "tempo": 1.1,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.7
+  }
+ },
+ {
+  "id": "p4",
+  "who": "SU",
+  "text": "Es adorable. Lo adopto.",
+  "pad": 0.2,
+  "tempo": 1.15
+ },
+ {
+  "id": "p5",
+  "who": "M",
+  "text": "Noni, ¿conoces a esa mujer de rojo que no nos quita la vista?",
+  "pad": 0.25
+ },
+ {
+  "id": "p6",
+  "who": "NO",
+  "text": "Mmm… no. Pero llegó preguntando por Lazy.",
+  "pad": 0.25,
+  "tempo": 1.1,
+  "vs": {
+   "stability": 0.3,
+   "style": 0.7
+  }
+ },
+ {
+  "id": "p7",
+  "who": "K",
+  "text": "¿Por mí?",
+  "pad": 0.2
+ },
+ {
+  "id": "n3",
+  "who": "N",
+  "text": "Alguien ya sabía dónde estaba Lazy. Y esa noche, no vino a bailar.",
+  "pad": 0.45
+ },
+ {
+  "id": "n4",
+  "who": "N",
+  "text": "Ahora tú decides: ¿Lazy acepta ir a la cafetería con Will, o primero investiga a la mujer de rojo? A, acepta ir a la cafetería. B, investiga a la mujer. Comenta A o B, comparte este video con tus amigas, y sígueme para el día tres.",
+  "pad": 0.35
+ }
+]
