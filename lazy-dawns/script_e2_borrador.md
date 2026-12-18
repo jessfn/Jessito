@@ -10,7 +10,7 @@ LAZY (cautelosa) Un minuto. Habla.
 WILL Mañana por fin salgo. Después de todo este tiempo, mañana soy libre.
 MARI (susurra) ¿Salir? ¿Salir de dónde? Lazy, ponlo en altavoz.
 LAZY (altavoz) Estás en altavoz. Mari y Sue están aquí.
-WILL Qué bueno. Así lo digo una sola vez: perdónenme. A las tres. Por todo lo que les hice. Estoy cambiado y quiero empezar desde cero.
+WILL Qué bueno. Así lo digo una sola vez: perdónenme. Por todo lo que les hice. Estoy cambiado y quiero empezar desde cero.
 SUE (bajito, divertida) Ay, qué telenovela. Yo ya quiero saber cómo termina.
 WILL Dustin también quiere pedirles perdón. Mañana a las seis, en la cafetería de siempre. ¿Vendrían?
 MARI (desconfiada) Las disculpas son fáciles por teléfono, Will.
