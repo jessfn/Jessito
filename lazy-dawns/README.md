@@ -414,3 +414,6 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 
 ## Subtítulos oficiales (todos los capítulos) — opción 2 "Neón"
 - Recuadro translúcido oscuro con borde neón del color del personaje, pestaña con el NOMBRE arriba a la izquierda, texto abajo centrado (nova/sub_opts.py `o2`), palabra activa resaltada en cian. Zona media-baja, sobre el 15% inferior.
+
+## Regla de apertura (todos los capítulos)
+- La primera frase de la narradora SIEMPRE recuerda lo que eligió el público en el capítulo anterior: "Ustedes eligieron: <opción ganadora>…", y enseguida engancha con lo que provoca esa decisión.

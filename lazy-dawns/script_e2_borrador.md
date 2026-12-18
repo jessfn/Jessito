@@ -2,7 +2,7 @@
 Elección del público: CONTESTAR LA LLAMADA.
 Claqueta: DÍA 2 · "La llamada" (narradora abre con gancho durante la claqueta).
 
-N  (claqueta) Anoche Lazy contestó. Y lo que escuchó… cambió la fiesta para siempre.
+N  (claqueta) Ustedes eligieron: ¡contestar la llamada! Y lo que Lazy escuchó… cambió la fiesta para siempre.
 N  Bienvenidos al Día 2. Esto se pone peligroso.
 LAZY (contesta, nerviosa) ¿Will? ¿Por qué me llamas… después de siete años?
 WILL (voz de teléfono, tenso) No cuelgues, Lazy. Escúchame bien. Estoy afuera del edificio.
