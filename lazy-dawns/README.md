@@ -417,3 +417,9 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 
 ## Regla de apertura (todos los capítulos)
 - La primera frase de la narradora SIEMPRE recuerda lo que eligió el público en el capítulo anterior: "Ustedes eligieron: <opción ganadora>…", y enseguida engancha con lo que provoca esa decisión.
+
+## Noni (personaje nuevo, Día 2)
+- Diseño (opción 2): chico gordito, cabello negro ondulado, tez blanca, pecas, lentes cuadrados, sudadera azul marino con capucha, cordones y bolsillo canguro, piernas más cortas (nova/fig7.mjs `figure6('noni',{shirt:'e'})`).
+- Voz: Bobby (ElevenLabs shared voice `AMBVcbDUrtlxvHXHb36e`, clave 'NO' en gen_voz_multi.py), ajustes tiernos: stability 0.3, style 0.7, tempo ~1.08–1.12.
+- Narradora: se queda la voz fija de siempre (Jessica, clave 'N'). No cambiar.
+- Música: siempre instrumentales modernas acordes a cada escena + SFX (regla ya vigente).

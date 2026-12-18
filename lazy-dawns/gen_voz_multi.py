@@ -28,9 +28,9 @@ VOICES = {'L': 'cgSgspJ2msm6clMCkdW9', 'SIL': '',
           'O': 'cjVigY5qzO86Huf0OWal',   # Oficial de policia (nuevo): Eric
           'E2': 'ThT5KcBeYPX3keUQqHPh', 'R2': 'Xb7hH8MSUJpSbSDYk0k2', 'DM': 'XrExE9yKIg1WjnnlVkGX', 'WN': 'TX3LPaxmHKxFdv7VOQHJ', 'NI': 'pFZP5JQG7iQjIQuC4Bku',
           'J2': 'CwhRBWXzGAHq8TQ4Fs17', 'PS': 'N2lVS1w4EtoT3dr4eOWO', 'G2': 'MF3mGyEYCl7XYWbV9V6O',
-          'U': 'piTKgcLEGmPE4e6mEKli', 'SU': '22VndfJPBU7AZORAZZTT'}  # Nuria: Nicole  # Kai (colorista): Will   # Greta (modista): Charlotte  # Isa (esteticista): Elli  # Mei (recepcion): Matilda (calida)   # Nina (maquilladora): Sarah
+          'U': 'piTKgcLEGmPE4e6mEKli', 'SU': '22VndfJPBU7AZORAZZTT', 'NO': 'AMBVcbDUrtlxvHXHb36e'}  # Nuria: Nicole  # Kai (colorista): Will   # Greta (modista): Charlotte  # Isa (esteticista): Elli  # Mei (recepcion): Matilda (calida)   # Nina (maquilladora): Sarah
 _v=dict(stability=0.35, similarity_boost=0.8, style=0.45, use_speaker_boost=True)
-VS = {k: _v for k in ['SU','L', 'SIL', 'E2','R2','DM','WN','NI','J2','PS','G2']}
+VS = {k: _v for k in ['NO','SU','L', 'SIL', 'E2','R2','DM','WN','NI','J2','PS','G2']}
 VS.update({'O': dict(stability=0.4, similarity_boost=0.75, style=0.35, use_speaker_boost=True),
       'P': dict(stability=0.5, similarity_boost=0.75, style=0.2, use_speaker_boost=True),
       'A': dict(stability=0.5, similarity_boost=0.75, style=0.2, use_speaker_boost=True),
