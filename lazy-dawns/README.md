@@ -438,3 +438,9 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 ## Fondos dimensionales (REGLA desde el Día 3)
 - Los fondos se hacen en CAPAS con profundidad: pared/ventana lejana desenfocada, media distancia (barra, muebles), gente de fondo (siluetas con color, en movimiento: sentados que toman café, caminantes), personajes, primer plano desenfocado (plantas, bokeh) y viñeta. La cámara se mueve con paralaje (cada capa a distinta velocidad).
 - Cada escena debe sentirse viva: más gente, objetos y luces según el lugar. Prototipo: `nova/cafe_test.py`.
+
+## Canon visual y voces (REGLA PERMANENTE)
+- **Will es MÁS MORENO** (piel '#9a6842' en `nova/fig7.mjs`, CH.will). Siempre usar ese tono.
+- Voces SIEMPRE las mismas por personaje (nunca cambiar): Lazy 'K', Mari 'M', Sue 'SU', Noni 'NO', Will 'Y', Dustin 'X', Narradora 'N', Hombre de negro 'D' (Brian, grave).
+- Hombre de negro = `figure6('suit')` (traje negro, lentes oscuros).
+- **REGLA:** todo personaje NUEVO debe tener un diseño claramente DISTINTO a los existentes (no reutilizar la cara/peinado de otro). Hombre de negro: señor con canas (pelo gris, bigote, arrugas, lentes oscuros, traje negro), `figure6('suit')`.

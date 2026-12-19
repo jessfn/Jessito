@@ -1,0 +1,111 @@
+[
+ {
+  "id": "n0",
+  "who": "N",
+  "text": "Ustedes eligieron: ¡Lazy va a la cafetería! Pero lo que pasó ahí… nadie lo vio venir.",
+  "pad": 0.5
+ },
+ {
+  "id": "m0",
+  "who": "M",
+  "text": "¿Segura de esto, Lazy? Después de siete años…",
+  "pad": 0.3
+ },
+ {
+  "id": "l0",
+  "who": "K",
+  "text": "No sé si lo perdono. Solo quiero escucharlo.",
+  "pad": 0.2
+ },
+ {
+  "id": "m1",
+  "who": "M",
+  "text": "Yo me siento en la mesa de al lado. Si algo sale raro, me haces una seña.",
+  "pad": 0.2
+ },
+ {
+  "id": "w1",
+  "who": "Y",
+  "text": "Viniste. Pensé que no vendrías.",
+  "pad": 0.5
+ },
+ {
+  "id": "l1",
+  "who": "K",
+  "text": "Tienes cinco minutos.",
+  "pad": 0.2
+ },
+ {
+  "id": "w2",
+  "who": "Y",
+  "text": "Me alcanza. Perdón, Lazy, por todo lo que hice. No te pido que me perdones hoy, solo que me dejes empezar de cero.",
+  "pad": 0.2
+ },
+ {
+  "id": "l2",
+  "who": "K",
+  "text": "Empezar de cero no borra lo que pasó.",
+  "pad": 0.25
+ },
+ {
+  "id": "w3",
+  "who": "Y",
+  "text": "Lo sé. Por eso no voy a prometerte nada con palabras. Voy a demostrártelo.",
+  "pad": 0.2
+ },
+ {
+  "id": "l3",
+  "who": "K",
+  "text": "Está bien. Una oportunidad. Solo una.",
+  "pad": 0.25
+ },
+ {
+  "id": "x1",
+  "who": "X",
+  "text": "Yo también vine a pedirte perdón, Lazy. Fui parte de esto, y no estuvo bien.",
+  "pad": 0.4
+ },
+ {
+  "id": "m2",
+  "who": "M",
+  "text": "No me lo creo… pero se ven sinceros.",
+  "pad": 0.3
+ },
+ {
+  "id": "n1",
+  "who": "N",
+  "text": "Todo parecía arreglarse. Pero alguien los observaba desde la calle.",
+  "pad": 0.35
+ },
+ {
+  "id": "h1",
+  "who": "D",
+  "text": "De parte de la señora de rojo. Los espera a los cuatro, esta noche.",
+  "pad": 0.4
+ },
+ {
+  "id": "l4",
+  "who": "K",
+  "text": "Los espero a los cuatro… esta noche. ¿Quién es ella?",
+  "pad": 0.9
+ },
+ {
+  "id": "m3",
+  "who": "M",
+  "text": "¿Cómo sabía que estábamos aquí?",
+  "pad": 0.25
+ },
+ {
+  "id": "w4",
+  "who": "Y",
+  "text": "No lo sé. Pero no creo que sea casualidad.",
+  "pad": 0.2
+ },
+ {
+  "id": "n2",
+  "who": "N",
+  "text": "Ahora decides tú. ¿Los cuatro van a la cita, o la ignoran? Comenta tu elección, comparte este video y sígueme para el Día 4.",
+  "pad": 0.45,
+  "tempo": 1.05
+ }
+]
