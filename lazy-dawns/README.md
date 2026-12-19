@@ -430,3 +430,7 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 ## Voces fijas (REGLA PERMANENTE)
 - Will = voz **'Y'** (ElevenLabs "Will", bIHbv24MWmeRgasZH58o). SIEMPRE usar 'Y' para Will, también en llamadas.
 - Dustin = voz **'X'** (Chris, iP95p4xoKVk53GoZ742B). La 'W' NO es Will.
+
+## Tarjeta de votación: sin letras (REGLA PERMANENTE, desde el Día 3)
+- Las opciones NO llevan "A" ni "B": solo la frase en palabras (ej. "VAN LOS CUATRO" / "LA IGNORAN"). Aplica también a la narración (no decir "opción A").
+- Votación RÁPIDA siempre (~5 s); claqueta rápida (~2 s) desde el Día 3.
