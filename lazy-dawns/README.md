@@ -434,3 +434,7 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 ## Tarjeta de votación: sin letras (REGLA PERMANENTE, desde el Día 3)
 - Las opciones NO llevan "A" ni "B": solo la frase en palabras (ej. "VAN LOS CUATRO" / "LA IGNORAN"). Aplica también a la narración (no decir "opción A").
 - Votación RÁPIDA siempre (~5 s); claqueta rápida (~2 s) desde el Día 3.
+
+## Fondos dimensionales (REGLA desde el Día 3)
+- Los fondos se hacen en CAPAS con profundidad: pared/ventana lejana desenfocada, media distancia (barra, muebles), gente de fondo (siluetas con color, en movimiento: sentados que toman café, caminantes), personajes, primer plano desenfocado (plantas, bokeh) y viñeta. La cámara se mueve con paralaje (cada capa a distinta velocidad).
+- Cada escena debe sentirse viva: más gente, objetos y luces según el lugar. Prototipo: `nova/cafe_test.py`.
