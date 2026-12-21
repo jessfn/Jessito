@@ -444,3 +444,7 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 - Voces SIEMPRE las mismas por personaje (nunca cambiar): Lazy 'K', Mari 'M', Sue 'SU', Noni 'NO', Will 'Y', Dustin 'X', Narradora 'N', Hombre de negro 'D' (Brian, grave).
 - Hombre de negro = `figure6('suit')` (traje negro, lentes oscuros).
 - **REGLA:** todo personaje NUEVO debe tener un diseño claramente DISTINTO a los existentes (no reutilizar la cara/peinado de otro). Hombre de negro: señor con canas (pelo gris, bigote, arrugas, lentes oscuros, traje negro), `figure6('suit')`.
+
+## Hanna (la mujer de rojo) — CANON
+- Diseño oficial: **opción 3** (pelo cobrizo en bob con fleco, lentes oscuros redondos grandes, gabardina roja con cinturón, labios rojos, collares). Código: `nova/hanna.mjs` → `hanna('C', {...})`.
+- Voz: pendiente de elegir (opciones en `build/hanna/`).
