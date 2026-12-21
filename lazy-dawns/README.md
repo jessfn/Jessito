@@ -447,4 +447,4 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 
 ## Hanna (la mujer de rojo) — CANON
 - Diseño oficial: **opción 3** (pelo cobrizo en bob con fleco, lentes oscuros redondos grandes, gabardina roja con cinturón, labios rojos, collares). Código: `nova/hanna.mjs` → `hanna('C', {...})`.
-- Voz: pendiente de elegir (opciones en `build/hanna/`).
+- **Voz: Ruth (ElevenLabs `uJRya9QW0tEsF3aRjqJR`), clave 'HA' en `gen_voz_multi.py`. SIEMPRE usar esta voz para Hanna (settings: stability 0.55, similarity 0.8, style 0.3).**
