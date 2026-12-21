@@ -459,3 +459,6 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 
 ## REGLA PERMANENTE: emoción en las voces
 Cada línea de voz debe sonar con sentimiento real (gritos, felicidad, suspenso, tristeza, enojo, miedo, susurro). En los guiones, cada línea lleva `"emo"` (grito, feliz, suspenso, triste, enojo, miedo, susurro, calmo); `gen_voz_multi.py` lo traduce a ajustes de voz. Puntuación expresiva (¡! … ?) en el texto; sin etiquetas entre corchetes (se leen en voz alta).
+
+## REGLA PERMANENTE: movimiento humano (desde el Día 6, investigado)
+Todos los personajes se mueven siempre como personas, nunca quietos ni con vaivén mecánico: "moving hold" (respiración suave, cambio de peso cada 4-7 s, parpadeo irregular), ritmo propio por personaje (que no se muevan al unísono), gestos de brazos/manos con la energía del habla y con asimetría, mirada y cabeza hacia quien habla, asentir al escuchar, acción solapada (los brazos siguen un poco después del cuerpo), anticipación antes de gestos grandes. Implementado en `nova/human.py` (usar en todos los `eN_tracks.py`; el compositor aplica `body.json` = desplazamiento y respiración). Fuentes: 12 principios de animación (moving hold, anticipation, secondary action), Adobe Character Animator (Breathe, blink irregular, gaze lidera y la cabeza sigue), sistemas de idle procedural.
