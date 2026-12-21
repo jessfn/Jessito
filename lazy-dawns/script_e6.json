@@ -1,0 +1,261 @@
+[
+ {
+  "id": "n0",
+  "who": "N",
+  "text": "Ustedes eligieron: ¡fue una de ellas! Pero Hanna todavía no sabía cuál… y esa noche lo iba a descubrir.",
+  "emo": "suspenso",
+  "pad": 0.5
+ },
+ {
+  "id": "h00",
+  "who": "HA",
+  "text": "Esta esfera guarda un fragmento del cristal. Si el rayo cayó sobre alguien, reaccionará con esa persona.",
+  "emo": "suspenso",
+  "pad": 0.3
+ },
+ {
+  "id": "m00",
+  "who": "M",
+  "text": "¿Y si reacciona y nos hace daño?",
+  "emo": "miedo",
+  "pad": 0.25
+ },
+ {
+  "id": "h01",
+  "who": "HA",
+  "text": "Hasta ahora, nadie ha salido herido. Hasta ahora.",
+  "emo": "susurro",
+  "pad": 0.3
+ },
+ {
+  "id": "h0",
+  "who": "HA",
+  "text": "Uno por uno. Dustin, tú primero. Toca la esfera.",
+  "emo": "calmo",
+  "pad": 0.3
+ },
+ {
+  "id": "x0",
+  "who": "X",
+  "text": "¿Y si me explota?",
+  "emo": "miedo",
+  "pad": 0.2
+ },
+ {
+  "id": "n1",
+  "who": "N",
+  "text": "Dustin la tocó. Nada.",
+  "emo": "suspenso",
+  "pad": 0.25
+ },
+ {
+  "id": "x00",
+  "who": "X",
+  "text": "¿Eso es todo? Qué decepción.",
+  "emo": "feliz",
+  "pad": 0.25
+ },
+ {
+  "id": "y0",
+  "who": "Y",
+  "text": "Yo no siento nada. Y no pienso fingir.",
+  "emo": "enojo",
+  "pad": 0.3
+ },
+ {
+  "id": "n2",
+  "who": "N",
+  "text": "Will la tocó. Nada. Solo silencio.",
+  "emo": "suspenso",
+  "pad": 0.25
+ },
+ {
+  "id": "y00",
+  "who": "Y",
+  "text": "Si esto es un truco, Hanna, me voy ahora mismo.",
+  "emo": "enojo",
+  "pad": 0.25
+ },
+ {
+  "id": "h02",
+  "who": "HA",
+  "text": "Quédate. Falta lo más importante.",
+  "emo": "suspenso",
+  "pad": 0.25
+ },
+ {
+  "id": "m0",
+  "who": "M",
+  "text": "Ay, no sé… ¿y si me pasa algo?",
+  "emo": "miedo",
+  "pad": 0.3
+ },
+ {
+  "id": "n3",
+  "who": "N",
+  "text": "Mari la tocó. La esfera titiló un instante…",
+  "emo": "suspenso",
+  "pad": 0.25
+ },
+ {
+  "id": "h1",
+  "who": "HA",
+  "text": "¡Otra vez!",
+  "emo": "susurro",
+  "pad": 0.15
+ },
+ {
+  "id": "n4",
+  "who": "N",
+  "text": "Pero se apagó. Falsa alarma.",
+  "emo": "suspenso",
+  "pad": 0.2
+ },
+ {
+  "id": "m1",
+  "who": "M",
+  "text": "¡Uf! Pensé que era yo.",
+  "emo": "feliz",
+  "pad": 0.2
+ },
+ {
+  "id": "n35",
+  "who": "N",
+  "text": "Cuatro intentos. Y ninguna señal clara.",
+  "emo": "suspenso",
+  "pad": 0.3
+ },
+ {
+  "id": "h03",
+  "who": "HA",
+  "text": "Otra vez. Con calma. El rayo no se equivoca.",
+  "emo": "calmo",
+  "pad": 0.3
+ },
+ {
+  "id": "n36",
+  "who": "N",
+  "text": "Dustin, Will y Mari lo intentaron de nuevo. Nada. La esfera seguía dormida.",
+  "emo": "suspenso",
+  "pad": 0.25
+ },
+ {
+  "id": "h2",
+  "who": "HA",
+  "text": "Solo queda una. Lazy.",
+  "emo": "suspenso",
+  "pad": 0.3
+ },
+ {
+  "id": "l0",
+  "who": "K",
+  "text": "¡Esto es absurdo, Hanna! ¿Cristales, rayos, siluetas de luz?",
+  "emo": "enojo",
+  "pad": 0.25
+ },
+ {
+  "id": "l1",
+  "who": "K",
+  "text": "¡Mira, la toco y ya! ¡Esto es tonto!",
+  "emo": "grito",
+  "pad": 0.2
+ },
+ {
+  "id": "n5",
+  "who": "N",
+  "text": "Lazy tocó la esfera… y el mundo se detuvo.",
+  "emo": "susurro",
+  "pad": 0.25
+ },
+ {
+  "id": "m2",
+  "who": "M",
+  "text": "¡Está roja! ¡Mírala!",
+  "emo": "grito",
+  "pad": 0.3
+ },
+ {
+  "id": "x1",
+  "who": "X",
+  "text": "¡Lazy, suéltala!",
+  "emo": "grito",
+  "pad": 0.15
+ },
+ {
+  "id": "l2",
+  "who": "K",
+  "text": "¡No puedo! ¡Siento algo raro en la mano!",
+  "emo": "miedo",
+  "pad": 0.15
+ },
+ {
+  "id": "h3",
+  "who": "HA",
+  "text": "Un rayo… cayó sobre una de ustedes.",
+  "emo": "suspenso",
+  "pad": 0.2
+ },
+ {
+  "id": "y1",
+  "who": "Y",
+  "text": "Fue ella. Todo este tiempo, fue Lazy.",
+  "emo": "suspenso",
+  "pad": 1.6
+ },
+ {
+  "id": "h4",
+  "who": "HA",
+  "text": "Cayó sobre ti esa noche. Y todavía no sabemos qué significa.",
+  "emo": "susurro",
+  "pad": 0.3
+ },
+ {
+  "id": "l3",
+  "who": "K",
+  "text": "¿Qué… qué me hizo?",
+  "emo": "triste",
+  "pad": 0.3
+ },
+ {
+  "id": "x2",
+  "who": "X",
+  "text": "¿Y los otros cuatro rayos?",
+  "emo": "miedo",
+  "pad": 0.4
+ },
+ {
+  "id": "h5",
+  "who": "HA",
+  "text": "Siguen sueltos. Y alguien los está buscando.",
+  "emo": "miedo",
+  "pad": 0.25
+ },
+ {
+  "id": "l4",
+  "who": "K",
+  "text": "¿Quién?",
+  "emo": "grito",
+  "pad": 0.15
+ },
+ {
+  "id": "h6",
+  "who": "HA",
+  "text": "Alguien que no quiere que sepamos la verdad.",
+  "emo": "susurro",
+  "pad": 0.3
+ },
+ {
+  "id": "n55",
+  "who": "N",
+  "text": "Y en la ventana, una sombra los observaba… en silencio.",
+  "emo": "suspenso",
+  "pad": 0.3
+ },
+ {
+  "id": "n6",
+  "who": "N",
+  "text": "Ahora decides tú: ¿Lazy se queda con Hanna para descubrir la verdad… o se va y los demás la siguen? Vota, comenta y comparte este video. Y sígueme para el Día 7.",
+  "emo": "feliz",
+  "pad": 0.4
+ }
+]
