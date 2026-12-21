@@ -58,6 +58,16 @@ VS.update({'HA': dict(stability=0.55, similarity_boost=0.8, style=0.3, use_speak
       'J': dict(stability=0.4, similarity_boost=0.8, style=0.4, use_speaker_boost=True),
       'W': dict(stability=0.45, similarity_boost=0.8, style=0.2, use_speaker_boost=True)})
 lines = json.load(open(script)); os.makedirs(out + '/lines', exist_ok=True)
+EMO = {  # emociones: ajustes de voz (el tono se escucha en cada linea)
+ 'grito':   dict(stability=0.2, style=0.9),
+ 'feliz':   dict(stability=0.3, style=0.75),
+ 'suspenso':dict(stability=0.4, style=0.6),
+ 'triste':  dict(stability=0.3, style=0.8),
+ 'enojo':   dict(stability=0.2, style=0.85),
+ 'miedo':   dict(stability=0.25, style=0.8),
+ 'susurro': dict(stability=0.5, style=0.5),
+ 'calmo':   dict(stability=0.55, style=0.3),
+}
 DEF_TEMPO = os.environ.get('TEMPO', '1')
 for L in lines:
     os.environ['TEMPO'] = str(L['tempo']) if 'tempo' in L else DEF_TEMPO
@@ -65,7 +75,7 @@ for L in lines:
     cache = f"{out}/lines/{L['id']}.json"
     if os.path.exists(cache) and os.path.exists(f"{out}/lines/{L['id']}.mp3"):
         c = json.load(open(cache))
-        if c['text'] == L['text'] and c['who'] == L['who'] and c.get('vs') == L.get('vs'):
+        if c['text'] == L['text'] and c['who'] == L['who'] and c.get('vs') == L.get('vs') and c.get('emo') == L.get('emo'):
             TP = float(os.environ.get('TEMPO', '1')); ct = c.get('tempo', 1.0)
             if abs(TP - ct) > 1e-6:
                 r_ = TP / ct; src = f"{out}/lines/{L['id']}.mp3"
@@ -73,7 +83,7 @@ for L in lines:
                 c['words'] = [[w_, s_ / r_, e_ / r_] for w_, s_, e_ in c['words']]; c['dur'] = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src]).decode()); c['tempo'] = TP
                 json.dump(c, open(cache, 'w'), ensure_ascii=False); print(L['id'], 'tempo', r_)
             L['words'] = c['words']; L['dur'] = c['dur']; print(L['id'], 'cache'); continue
-    body = json.dumps({"text": L['text'], "model_id": "eleven_v4", "language_code": "es", "voice_settings": {**VS[L['who']], **L.get('vs', {})}})
+    body = json.dumps({"text": L['text'], "model_id": "eleven_v4", "language_code": "es", "voice_settings": {**VS[L['who']], **EMO.get(L.get('emo'), {}), **L.get('vs', {})}})
     for k in range(6):
         r = subprocess.run(["curl", "-sS", "-X", "POST", f"https://api.elevenlabs.io/v1/text-to-speech/{VOICES[L['who']]}/with-timestamps", "-H", "Content-Type: application/json", "-d", body], capture_output=True, text=True)
         try: d = json.loads(r.stdout)
@@ -100,7 +110,7 @@ for L in lines:
         words = [[w_, s_ / TEMPO, e_ / TEMPO] for w_, s_, e_ in words]
     L['words'] = words
     L['dur'] = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f"{out}/lines/{L['id']}.mp3"]).decode())
-    json.dump({'vs': L.get('vs'), 'text': L['text'], 'who': L['who'], 'words': L['words'], 'dur': L['dur'], 'tempo': TEMPO}, open(cache, 'w'), ensure_ascii=False)
+    json.dump({'vs': L.get('vs'), 'emo': L.get('emo'), 'text': L['text'], 'who': L['who'], 'words': L['words'], 'dur': L['dur'], 'tempo': TEMPO}, open(cache, 'w'), ensure_ascii=False)
     print(L['id'], L['who'], round(L['dur'], 2))
 t = 0.0
 byid = {}

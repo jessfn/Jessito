@@ -456,3 +456,6 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 
 ## Mari — ojos (CANON desde el Día 5)
 - Ojos realistas oscuros y pequeños: **opción 2 (`R10`)**: café oscuro natural con delineado alado suave. Es el valor por defecto de `MARI_EYE` en `nova/head2.mjs`; los sprites de Mari de episodios nuevos ya lo usan. Siempre usar este diseño.
+
+## REGLA PERMANENTE: emoción en las voces
+Cada línea de voz debe sonar con sentimiento real (gritos, felicidad, suspenso, tristeza, enojo, miedo, susurro). En los guiones, cada línea lleva `"emo"` (grito, feliz, suspenso, triste, enojo, miedo, susurro, calmo); `gen_voz_multi.py` lo traduce a ajustes de voz. Puntuación expresiva (¡! … ?) en el texto; sin etiquetas entre corchetes (se leen en voz alta).
