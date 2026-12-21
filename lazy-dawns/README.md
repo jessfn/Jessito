@@ -446,7 +446,7 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 - **REGLA:** todo personaje NUEVO debe tener un diseño claramente DISTINTO a los existentes (no reutilizar la cara/peinado de otro). Hombre de negro: señor con canas (pelo gris, bigote, arrugas, lentes oscuros, traje negro), `figure6('suit')`.
 
 ## Hanna (la mujer de rojo) — CANON
-- Diseño oficial: **opción 3** (pelo cobrizo en bob con fleco, lentes oscuros redondos grandes, gabardina roja con cinturón, labios rojos, collares). Código: `nova/hanna.mjs` → `hanna('C', {...})`.
+- Diseño oficial: **opción 3 en NEGRO con DORADO** (pelo cobrizo en bob con fleco, lentes oscuros redondos grandes, gabardina/vestido NEGRO con detalles dorados, labios rojos). Se sigue llamando 'la mujer de rojo' en la historia. Código: `nova/hanna.mjs` → `hanna('C', {...})`.
 - **Voz: Ruth (ElevenLabs `uJRya9QW0tEsF3aRjqJR`), clave 'HA' en `gen_voz_multi.py`. SIEMPRE usar esta voz para Hanna (settings: stability 0.55, similarity 0.8, style 0.3).**
 
 ## Efectos de público para Hanna (REGLA PERMANENTE)
