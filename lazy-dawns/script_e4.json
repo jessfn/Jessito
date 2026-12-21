@@ -1,0 +1,117 @@
+[
+ {
+  "id": "n0",
+  "who": "N",
+  "text": "Ustedes eligieron: ¡los cuatro van a la cita! Y la mujer de rojo no los citó por casualidad. Los conocía a todos.",
+  "pad": 0.5
+ },
+ {
+  "id": "m0",
+  "who": "M",
+  "text": "Esto no es una cafetería… es otro nivel.",
+  "pad": 0.3
+ },
+ {
+  "id": "x0",
+  "who": "X",
+  "text": "Nadie nos dijo que había que venir elegantes.",
+  "pad": 0.2
+ },
+ {
+  "id": "w0",
+  "who": "Y",
+  "text": "Quédense juntos. Algo no cuadra.",
+  "pad": 0.2
+ },
+ {
+  "id": "n1",
+  "who": "N",
+  "text": "Entonces, las puertas se abrieron.",
+  "pad": 0.3
+ },
+ {
+  "id": "h0",
+  "who": "HA",
+  "text": "Puntuales. Eso me gusta.",
+  "pad": 1.4
+ },
+ {
+  "id": "l0",
+  "who": "K",
+  "text": "¿Quién eres tú?",
+  "pad": 0.25
+ },
+ {
+  "id": "h1",
+  "who": "HA",
+  "text": "Me llamo Hanna. Y los he estado buscando desde hace mucho.",
+  "pad": 0.3
+ },
+ {
+  "id": "n2",
+  "who": "N",
+  "text": "Hanna no pidió dinero. No pidió favores. Pidió algo mucho más extraño.",
+  "pad": 0.35
+ },
+ {
+  "id": "h2",
+  "who": "HA",
+  "text": "Conozco la historia de cada uno. Will… todo lo que le hiciste a Lazy nació de algo ridículo, algo de niños.",
+  "pad": 0.3
+ },
+ {
+  "id": "w1",
+  "who": "Y",
+  "text": "Lo sé. Y me arrepiento.",
+  "pad": 0.3
+ },
+ {
+  "id": "h3",
+  "who": "HA",
+  "text": "Y aun así, Lazy, tú lograste lo que querías. Eso me llamó la atención.",
+  "pad": 0.3
+ },
+ {
+  "id": "l1",
+  "who": "K",
+  "text": "¿Nos investigaste a todos?",
+  "pad": 0.25
+ },
+ {
+  "id": "h4",
+  "who": "HA",
+  "text": "A todos. Y encontré algo que no me deja dormir. Los cuatro estuvieron en el mismo lugar equivocado, la misma noche en que algo cambió en el mundo.",
+  "pad": 0.3
+ },
+ {
+  "id": "m1",
+  "who": "M",
+  "text": "Eso fue… una coincidencia.",
+  "pad": 0.25
+ },
+ {
+  "id": "h5",
+  "who": "HA",
+  "text": "En mi mundo, las coincidencias no existen.",
+  "pad": 0.3
+ },
+ {
+  "id": "w2",
+  "who": "Y",
+  "text": "¿Y qué quieres de nosotros?",
+  "pad": 0.3
+ },
+ {
+  "id": "h6",
+  "who": "HA",
+  "text": "La verdad. Y quiero que me ayuden a encontrarla.",
+  "pad": 0.3
+ },
+ {
+  "id": "n3",
+  "who": "N",
+  "text": "Ahora decides tú. ¿Los cuatro aceptan ayudar a Hanna, o desconfían de ella? Comenta tu elección, comparte este video y sígueme para el Día 5.",
+  "pad": 0.45,
+  "tempo": 1.05
+ }
+]

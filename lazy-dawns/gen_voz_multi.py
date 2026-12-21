@@ -31,7 +31,8 @@ VOICES = {'L': 'cgSgspJ2msm6clMCkdW9', 'SIL': '',
           'U': 'piTKgcLEGmPE4e6mEKli', 'SU': '22VndfJPBU7AZORAZZTT', 'NO': 'AMBVcbDUrtlxvHXHb36e', 'HA': 'uJRya9QW0tEsF3aRjqJR'}  # Nuria: Nicole  # Kai (colorista): Will   # Greta (modista): Charlotte  # Isa (esteticista): Elli  # Mei (recepcion): Matilda (calida)   # Nina (maquilladora): Sarah
 _v=dict(stability=0.35, similarity_boost=0.8, style=0.45, use_speaker_boost=True)
 VS = {k: _v for k in ['NO','SU','L', 'SIL', 'E2','R2','DM','WN','NI','J2','PS','G2']}
-VS.update({'O': dict(stability=0.4, similarity_boost=0.75, style=0.35, use_speaker_boost=True),
+VS.update({'HA': dict(stability=0.55, similarity_boost=0.8, style=0.3, use_speaker_boost=True),
+      'O': dict(stability=0.4, similarity_boost=0.75, style=0.35, use_speaker_boost=True),
       'P': dict(stability=0.5, similarity_boost=0.75, style=0.2, use_speaker_boost=True),
       'A': dict(stability=0.5, similarity_boost=0.75, style=0.2, use_speaker_boost=True),
       'N': dict(stability=0.5, similarity_boost=0.75, style=0.0, use_speaker_boost=True),
