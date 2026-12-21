@@ -91,6 +91,16 @@ def put_char(base,k,f,x,sc,feet,refl=True):
         rf=im.transpose(Image.FLIP_TOP_BOTTOM); ar=np.array(rf); g=np.clip(np.linspace(0.30,0,ar.shape[0])*(np.arange(ar.shape[0])<int(380*sc)),0,1)[:,None]; ar[...,3]=(ar[...,3]*g).astype(np.uint8)
         base.alpha_composite(blur(Image.fromarray(ar),2),(ox,int(feet-8)))
     base.alpha_composite(im,(ox,oy)); return base
+def vip_extra():
+    L=lay(); d=ImageDraw.Draw(L)
+    for x in (200,540,880):
+        d.line([x,40,x,200],fill=(224,180,80,255),width=4); d.polygon([(x-60,260),(x+60,260),(x+30,200),(x-30,200)],fill=(224,180,80,255)); d.ellipse([x-26,246,x+26,290],fill=(255,236,190,255))
+    g=lay(); gd=ImageDraw.Draw(g)
+    for x in (200,540,880): gd.ellipse([x-150,200,x+150,420],fill=(255,210,130,70))
+    L.alpha_composite(blur(g,30))
+    d=ImageDraw.Draw(L); d.ellipse([60,1120,1020,1330],fill=(70,16,40,255),outline=(224,180,80,255),width=5); d.ellipse([160,1150,920,1300],outline=(224,180,80,160),width=3)
+    return L
+VEXTRA=vip_extra()
 def vip(t,f):
     sway=math.sin(t*0.8)*8; beat=0.5; ph=(t%beat)/beat; pulse=math.exp(-ph*3)
     im=Image.new('RGBA',(W,H),(0,0,0,255)); im.alpha_composite(aff(VBACK,sway*0.4))
@@ -98,7 +108,7 @@ def vip(t,f):
     op=ease((t-T_DOOR)/0.5) if t>=T_DOOR else 0
     if op>0:
         gl=lay(); ImageDraw.Draw(gl).rectangle([262,372,438,1180],fill=(255,236,190,int(230*op))); im.alpha_composite(aff(gl,sway*0.4)); g2=lay(); ImageDraw.Draw(g2).polygon([(262,1180),(438,1180),(700,1500),(0,1500)],fill=(255,226,160,int(60*op))); im.alpha_composite(blur(g2,24))
-    im.alpha_composite(aff(VMID,sway*0.7)); im.alpha_composite(aff(vcrowd(t,pulse),sway*0.9)); im.alpha_composite(aff(VFLOOR,sway*0.9))
+    im.alpha_composite(aff(VEXTRA,sway*0.5)); im.alpha_composite(aff(VMID,sway*0.7)); im.alpha_composite(aff(VFLOOR,sway*0.9))
     # haces de luz de colores
     sp=lay(); sd=ImageDraw.Draw(sp)
     for i,c in enumerate([(255,60,180),(70,220,255),(255,220,120)]):
