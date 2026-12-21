@@ -453,3 +453,6 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 - Cada vez que APAREZCA o se mencione con fuerza a Hanna: efectos fuertes tipo sitcom (iCarly) de público de fondo: grito de sorpresa colectivo, "oooh", exclamaciones, aplausos y golpe dramático (stinger).
 - Archivos listos: `sfx_hanna/aud_gasp.mp3`, `aud_scream.mp3`, `aud_stinger.mp3`. Mezclarlos al entrar ella (debajo de las voces, ~vol 1.0–1.3).
 - **Efecto elegido: `sfx_hanna/aud_scream.mp3` (gritos de sorpresa + aplausos) SIEMPRE que aparezca Hanna.** El stinger puede acompañar al inicio.
+
+## Mari — ojos (CANON desde el Día 5)
+- Ojos realistas oscuros y pequeños: **opción 2 (`R10`)**: café oscuro natural con delineado alado suave. Es el valor por defecto de `MARI_EYE` en `nova/head2.mjs`; los sprites de Mari de episodios nuevos ya lo usan. Siempre usar este diseño.

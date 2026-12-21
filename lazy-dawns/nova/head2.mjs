@@ -56,7 +56,7 @@ function faceMari({ t = 0, mouth = 0, mood = 'warm', look = 0, blink = 0, emo = 
 <path d="M-100,100 Q0,170 100,100 Q60,150 0,154 Q-60,150 -100,100Z" fill="${S.dark}" fill-opacity=".28"/><ellipse cx="-86" cy="54" rx="36" ry="24" fill="url(#bl_mari)"/><ellipse cx="86" cy="54" rx="36" ry="24" fill="url(#bl_mari)"/>
 ${brow(-1)}${brow(1)}${eye(-1)}${eye(1)}<path d="M-3,6 Q-9,30 -14,42 Q-4,52 8,46 Q14,52 22,44 Q12,38 8,30 Q4,16 3,6Z" fill="${S.lite}" fill-opacity=".55"/><path d="M-12,44 Q-4,52 4,44 M10,44 Q16,50 22,43" fill="none" stroke="#7a4a36" stroke-width="5" stroke-linecap="round"/><path d="M-4,12 Q-8,30 -12,40" fill="none" stroke="#7a4a36" stroke-width="3.5" stroke-linecap="round" stroke-opacity=".55"/><ellipse cx="-1" cy="40" rx="6" ry="3.5" fill="#fff" fill-opacity=".35"/>${mouthG}`; }
 
-export const MARI_EYE = { v: 'orig' };
+export const MARI_EYE = { v: 'R10' };
 const ID = { n: 0 };
 function marieye(v, s, look, ey) {
   const id = `me${v}${s > 0 ? 'r' : 'l'}`; const lx = look * 7 * s;
