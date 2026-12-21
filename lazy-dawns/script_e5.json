@@ -1,0 +1,121 @@
+[
+ {
+  "id": "n0",
+  "who": "N",
+  "text": "Ustedes eligieron: ¡ayudarla! Y Hanna cumplió. Esa noche les contó algo que nunca le había contado a nadie.",
+  "emo": "suspenso",
+  "pad": 0.5
+ },
+ {
+  "id": "h0",
+  "who": "HA",
+  "text": "Hace un año, la noche de aquella azotea… yo estaba en un edificio cercano. Trabajaba en un vestido que jamás podría romperse.",
+  "emo": "suspenso",
+  "pad": 0.6
+ },
+ {
+  "id": "h1",
+  "who": "HA",
+  "text": "Había conseguido un cristal. Nadie sabía de dónde venía. Yo tampoco.",
+  "emo": "calmo",
+  "pad": 0.3
+ },
+ {
+  "id": "n1",
+  "who": "N",
+  "text": "Y esa noche, el cristal despertó.",
+  "emo": "suspenso",
+  "pad": 0.3
+ },
+ {
+  "id": "h2",
+  "who": "HA",
+  "text": "¡Empezó a brillar! A vibrar… Intenté apartarme, pero ya era tarde.",
+  "emo": "miedo",
+  "pad": 0.25
+ },
+ {
+  "id": "n2",
+  "who": "N",
+  "text": "Explotó. Una silueta de luz se alzó sobre la ciudad… y cinco rayos salieron disparados en cinco direcciones distintas.",
+  "emo": "miedo",
+  "pad": 0.2
+ },
+ {
+  "id": "h3",
+  "who": "HA",
+  "text": "Los vi caer. Uno, justo sobre la azotea donde ustedes estaban.",
+  "emo": "triste",
+  "pad": 0.3
+ },
+ {
+  "id": "m0",
+  "who": "M",
+  "text": "¿Sobre… nosotros?",
+  "emo": "miedo",
+  "pad": 0.25
+ },
+ {
+  "id": "h4",
+  "who": "HA",
+  "text": "Sobre uno de ustedes. Y no sé sobre cuál.",
+  "emo": "suspenso",
+  "pad": 0.25
+ },
+ {
+  "id": "l0",
+  "who": "K",
+  "text": "¡Eso es imposible!",
+  "emo": "grito",
+  "pad": 0.2
+ },
+ {
+  "id": "w0",
+  "who": "Y",
+  "text": "¿Y los otros cuatro rayos?",
+  "emo": "suspenso",
+  "pad": 0.25
+ },
+ {
+  "id": "h5",
+  "who": "HA",
+  "text": "Siguen por ahí, sueltos. Y alguien más podría encontrarlos.",
+  "emo": "miedo",
+  "pad": 0.25
+ },
+ {
+  "id": "x0",
+  "who": "X",
+  "text": "¿Y qué hacemos ahora?",
+  "emo": "miedo",
+  "pad": 0.2
+ },
+ {
+  "id": "h6",
+  "who": "HA",
+  "text": "Una prueba. Con un fragmento del cristal. Uno por uno.",
+  "emo": "suspenso",
+  "pad": 0.25
+ },
+ {
+  "id": "n3",
+  "who": "N",
+  "text": "Hanna sacó una esfera. Los cuatro la tocaron… y la luz titiló. Pero la respuesta aún no llegaba.",
+  "emo": "suspenso",
+  "pad": 0.3
+ },
+ {
+  "id": "h7",
+  "who": "HA",
+  "text": "Mañana sabré quién fue. Mañana… se los diré todo.",
+  "emo": "susurro",
+  "pad": 0.3
+ },
+ {
+  "id": "n4",
+  "who": "N",
+  "text": "Ahora decides tú: ¿el rayo cayó en una de ellas… o en uno de ellos? Vota, comenta y comparte este video. Y sígueme para el Día 6.",
+  "emo": "feliz",
+  "pad": 0.4
+ }
+]
