@@ -452,3 +452,4 @@ Cada capítulo abre con la claqueta de cine (nova/slate_A.py), tamaño pequeño 
 ## Efectos de público para Hanna (REGLA PERMANENTE)
 - Cada vez que APAREZCA o se mencione con fuerza a Hanna: efectos fuertes tipo sitcom (iCarly) de público de fondo: grito de sorpresa colectivo, "oooh", exclamaciones, aplausos y golpe dramático (stinger).
 - Archivos listos: `sfx_hanna/aud_gasp.mp3`, `aud_scream.mp3`, `aud_stinger.mp3`. Mezclarlos al entrar ella (debajo de las voces, ~vol 1.0–1.3).
+- **Efecto elegido: `sfx_hanna/aud_scream.mp3` (gritos de sorpresa + aplausos) SIEMPRE que aparezca Hanna.** El stinger puede acompañar al inicio.
