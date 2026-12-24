@@ -47,4 +47,4 @@ const OPT = {
     upper: P('M-50,-1300 Q-84,-1272 -94,-1196 Q-90,-1140 -82,-1100 Q-72,-1040 -62,-1004 Q0,-990 62,-1004 Q72,-1040 82,-1100 Q90,-1140 94,-1196 Q84,-1272 50,-1300 Q0,-1236 -50,-1300Z', RD.m, 5.5) + `<path d="M-120,-1270 Q-130,-1190 -96,-1176 Q-60,-1190 -40,-1240 Q0,-1200 40,-1240 Q60,-1190 96,-1176 Q130,-1190 120,-1270 Q60,-1320 0,-1290 Q-60,-1320 -120,-1270Z" fill="#fbf7ff" stroke="${OL}" stroke-width="5.5" stroke-linejoin="round"/><path d="M-100,-1250 Q-100,-1200 -86,-1190 M100,-1250 Q100,-1200 86,-1190 M-40,-1262 Q-40,-1220 -30,-1216 M40,-1262 Q40,-1220 30,-1216" stroke="#cfc4e0" stroke-width="4" fill="none"/><path d="M-64,-1020 Q0,-1004 64,-1020 L64,-990 Q0,-974 -64,-990Z" fill="#0e0c12" stroke="${OL}" stroke-width="5"/>` },
 };
 export function hanna(opt, o = {}) { const c = OPT[opt]; return figure5('hanna', { ...o, custom: { lower: c.lower, upper: c.upper, sleeve: c.sleeve, sleeveD: c.sleeveD, shoes: c.shoes, hairB: () => bobBack(HAIRS[c.hair]), head: (a) => faceH(c.gl)(a) + bobFront(HAIRS[c.hair], c.style) } }); }
-export { DEFS };
+export { DEFS, faceH, bobBack, bobFront, HAIRS, pumps };
