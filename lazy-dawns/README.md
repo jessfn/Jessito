@@ -462,3 +462,9 @@ Cada línea de voz debe sonar con sentimiento real (gritos, felicidad, suspenso,
 
 ## REGLA PERMANENTE: movimiento humano (desde el Día 6, investigado)
 Todos los personajes se mueven siempre como personas, nunca quietos ni con vaivén mecánico: "moving hold" (respiración suave, cambio de peso cada 4-7 s, parpadeo irregular), ritmo propio por personaje (que no se muevan al unísono), gestos de brazos/manos con la energía del habla y con asimetría, mirada y cabeza hacia quien habla, asentir al escuchar, acción solapada (los brazos siguen un poco después del cuerpo), anticipación antes de gestos grandes. Implementado en `nova/human.py` (usar en todos los `eN_tracks.py`; el compositor aplica `body.json` = desplazamiento y respiración). Fuentes: 12 principios de animación (moving hold, anticipation, secondary action), Adobe Character Animator (Breathe, blink irregular, gaze lidera y la cabeza sigue), sistemas de idle procedural.
+
+## Especial navideño (Nochebuena)
+- Narrador: **Santa Claus** (voz 'SA' = Claus, `Gqe8GJJLg3haJkTwYj2L`); Lazy dice su mensaje con su voz 'K'; el "¡Feliz Navidad!" lo dicen todos juntos (líneas superpuestas con `from`/`off`).
+- Sin claqueta ni votación. Inicio: cielo con la silueta de Santa y sus renos; luego título animado (logo pequeño + ESPECIAL NAVIDEÑO). Cierre: comentar el momento favorito, compartir, "sígueme para el Día 7".
+- Pipeline: `nova/xmas_tracks.py` → `xmas_sprites.mjs` (por lotes de 500 para no agotar memoria) → `xmas_loops.py` (árbol) → `xmas_comp.py a b out.mp4` (4 tramos) → `build_audio_xmas.py`.
+- Vestuarios en `nova/xmas.mjs`; sala en `nova/xmas_room.py`; árbol en `nova/xmas_tree.py`.
