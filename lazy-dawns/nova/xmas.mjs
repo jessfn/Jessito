@@ -16,6 +16,7 @@ const hannaTiara = (T) => `<g><path d="M-112,${T + 52} Q0,${T + 20} 112,${T + 52
 const dropEarrings = [-1, 1].map((s) => `<path d="M${s * 114},40 l0,34" stroke="${GOLD}" stroke-width="5"/><circle cx="${s * 114}" cy="84" r="12" fill="${GOLD}" stroke="${OL}" stroke-width="4"/><circle cx="${s * 114}" cy="84" r="5" fill="#ff3b5c"/>`).join('');
 // ---- vestidos (se dibujan ANTES de los brazos) ----
 const VEL = '#b80f2a', VELD = '#6e0818', VELL = '#e8455e';
+const boots = [-1, 1].map((sd) => `<g transform="translate(${sd * 40},-40) scale(${sd},1)"><path d="M-30,-390 L32,-390 Q36,-330 32,-250 Q28,-140 30,-52 L-26,-52 Q-24,-140 -28,-250 Q-32,-330 -30,-390Z" fill="#15151c" stroke="${OL}" stroke-width="5.5" stroke-linejoin="round"/><path d="M-22,-380 Q-24,-250 -18,-60" fill="none" stroke="#5a5a70" stroke-width="6" stroke-opacity=".55" stroke-linecap="round"/><rect x="-34" y="-402" width="72" height="30" rx="15" fill="${FUR}" stroke="${OL}" stroke-width="5"/><path d="M-30,-30 Q-40,0 -30,14 L50,16 Q72,10 66,-4 Q52,-14 24,-18 L10,-50Z" fill="#15151c" stroke="${OL}" stroke-width="5.5" stroke-linejoin="round"/><path d="M-26,16 L-30,34 L-18,34 L-12,16Z" fill="#0a0a0e" stroke="${OL}" stroke-width="4"/></g>`).join('');
 const redDress = { lower: P('M-62,-1010 Q0,-1020 62,-1010 Q112,-950 122,-850 C150,-720 200,-620 250,-470 Q0,-410 -250,-470 C-200,-620 -150,-720 -122,-850 Q-112,-950 -62,-1010Z', VEL, 5.5)
   + `<path d="M-70,-960 C-120,-800 -190,-620 -226,-470 M-20,-985 C-30,-800 -40,-620 -44,-440 M30,-985 C50,-800 90,-620 120,-440 M66,-960 C110,-800 190,-620 232,-470" stroke="${VELD}" stroke-width="10" fill="none" stroke-opacity=".45"/><path d="M-60,-960 C-100,-800 -150,-640 -176,-500 M10,-980 C20,-800 40,-640 52,-480" stroke="${VELL}" stroke-width="8" fill="none" stroke-opacity=".3"/>`
   + `<path d="M-250,-470 Q0,-410 250,-470 L262,-424 Q0,-360 -262,-424Z" fill="${FUR}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>` + [-220, -160, -100, -40, 20, 80, 140, 200].map((x) => `<circle cx="${x}" cy="${-436 + Math.abs(x) * 0.02}" r="9" fill="${FURD}" fill-opacity=".6"/>`).join('')
@@ -45,7 +46,7 @@ const XM = {
     neck: `<path d="M-62,-1308 Q0,-1262 62,-1308 L76,-1272 Q0,-1216 -76,-1272Z" fill="${RED}" stroke="${OL}" stroke-width="6"/><path d="M-26,-1254 L-60,-1130 L-26,-1120 L-2,-1240Z" fill="${RED}" stroke="${OL}" stroke-width="6"/><path d="M-50,-1290 L-20,-1240 M12,-1276 L34,-1236 M-52,-1160 L-34,-1152" stroke="#fff" stroke-width="7"/>` },
 };
 const OUT = {
-  lazy: (o = {}) => figure5('lazy', { t: 1, mouth: 0.1, emo: 'happy', p: P0, ...o, custom: { ...redDress, shoes: pumps('#15151c'), hat: santaHat(-196) } }),
+  lazy: (o = {}) => figure5('lazy', { t: 1, mouth: 0.1, emo: 'happy', p: P0, ...o, custom: { ...redDress, shoes: boots, glove: true, hat: santaHat(-196) } }),
   mari: (o = {}) => figure5('mari', { t: 1, mouth: 0.1, emo: 'happy', p: P0, ...o, custom: { ...greenDress, hat: elfEarsL() + elfHat(-192) } }) + marioSocks(),
   sue: (o = {}) => figure5('sue', { t: 1, outfit: 'party1', hair: 'bobB', mouth: 0.1, emo: 'happy', p: P0, ...o, custom: { ...snowDress, hat: crownL(-212) } }),
   noni: (o = {}) => figure6('noni', { t: 1, shirt: 'e', mouth: 0.15, p: P0, ...o, xm: XM.noni }),
