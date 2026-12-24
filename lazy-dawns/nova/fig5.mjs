@@ -75,6 +75,6 @@ export function figure5(who, { t = 0, mouth = 0, mood = 'warm', look = 0, p = {}
   const hairB = custom?.hairB ? `<g transform="${HT}">${custom.hairB(t)}</g>` : `<g transform="${HT}">${isL ? lazyHairBack(t) : isS ? (hair ? sueHair2Back(hair, t) : sueHairBack(t)) : mariHairBack(t)}</g>`;
   const head = custom?.head ? `<g transform="${HT}">${custom.head({ t, mouth, blink: bl })}${custom.hat ?? ''}</g>` : `<g transform="${HT}">${(isS ? (hair ? (o) => faceSue2(o, hair.endsWith('B')) : faceSue) : (o) => face(who, o))({ t, mouth, mood, look, blink: bl, emo, wide }).replace(/<path d="M-[23]\d,1[23]\d L-3\d,2\d\d[^>]*\/>/, '')}${isL ? lazyHairFront(t) : isS ? (hair ? sueHair2Front(hair, t) : sueHairFront(t)) : mariHairFront(t)}${custom?.hat ?? ''}</g>`;
   const cast = `<ellipse cx="0" cy="12" rx="190" ry="20" fill="#000" fill-opacity=".32"/>`;
-  return cast + hairB + legs + torso + lower + neck + upper + arm(-1, K.aL1, K.aL2) + arm(1, K.aR1, K.aR2) + (custom?.shoes ? custom.shoes : gown ? heels() : (isS && outfit.startsWith('party')) ? heels('#15151c', '#050508') : sneaker(-40, -40, -1) + sneaker(40, -40, 1)) + head;
+  return cast + hairB + legs + torso + lower + neck + upper + arm(-1, K.aL1, K.aL2) + arm(1, K.aR1, K.aR2) + (custom?.over ?? '') + (custom?.shoes ? custom.shoes : gown ? heels() : (isS && outfit.startsWith('party')) ? heels('#15151c', '#050508') : sneaker(-40, -40, -1) + sneaker(40, -40, 1)) + head;
 }
 export { P, taper, hand, sneaker, seg, OL };
