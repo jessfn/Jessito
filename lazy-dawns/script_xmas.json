@@ -1,0 +1,302 @@
+[
+ {
+  "id": "s0",
+  "who": "SA",
+  "text": "¡Jo, jo, jo! Una noche al año, el mundo entero contiene el aliento… y cada luz del cielo se vuelve un deseo.",
+  "emo": "calmo",
+  "pad": 0.6
+ },
+ {
+  "id": "s1",
+  "who": "SA",
+  "text": "Hoy no hay misterios, ni rayos, ni secretos. Hoy es Nochebuena… y hay una casa donde la luz nunca se apaga.",
+  "emo": "feliz",
+  "pad": 0.3
+ },
+ {
+  "id": "h0",
+  "who": "HA",
+  "text": "¡Bienvenidos, mis queridos! Pasen, pasen. Mi casa es su casa… y esta noche, también es su hogar.",
+  "emo": "feliz",
+  "pad": 0.5
+ },
+ {
+  "id": "l0",
+  "who": "K",
+  "text": "¡Hanna, tu árbol es enorme! ¡Casi toca el techo!",
+  "emo": "feliz",
+  "pad": 0.25
+ },
+ {
+  "id": "h1",
+  "who": "HA",
+  "text": "Seis metros. Lo trajeron en dos camiones y un helicóptero.",
+  "emo": "calmo",
+  "pad": 0.25
+ },
+ {
+  "id": "m0",
+  "who": "M",
+  "text": "¿Y por qué estoy vestida de elfa? ¡Tengo las orejas puntiagudas!",
+  "emo": "feliz",
+  "pad": 0.25
+ },
+ {
+  "id": "su0",
+  "who": "SU",
+  "text": "Porque te ves increíble, Mari. Es un hecho.",
+  "emo": "feliz",
+  "pad": 0.2
+ },
+ {
+  "id": "no0",
+  "who": "NO",
+  "text": "Yo tengo astas y una nariz que brilla. No hago preguntas.",
+  "emo": "feliz",
+  "pad": 0.25
+ },
+ {
+  "id": "x0",
+  "who": "X",
+  "text": "¡Yo no soy una galleta! Soy un hombre de jengibre. Hay una diferencia.",
+  "emo": "enojo",
+  "pad": 0.25
+ },
+ {
+  "id": "w0",
+  "who": "Y",
+  "text": "Mis luces parpadean… y no sé cómo apagarlas.",
+  "emo": "miedo",
+  "pad": 0.3
+ },
+ {
+  "id": "s2",
+  "who": "SA",
+  "text": "Y así empezó la noche más ruidosa del año.",
+  "emo": "feliz",
+  "pad": 0.35
+ },
+ {
+  "id": "h2",
+  "who": "HA",
+  "text": "¡Concurso! Tres equipos. Quien ponga la estrella en la punta del árbol… ¡pide un deseo!",
+  "emo": "feliz",
+  "pad": 0.5
+ },
+ {
+  "id": "w1",
+  "who": "Y",
+  "text": "Yo la pongo. Soy el más alto.",
+  "emo": "feliz",
+  "pad": 0.25
+ },
+ {
+  "id": "x1",
+  "who": "X",
+  "text": "Tú te caes. Yo calculo.",
+  "emo": "calmo",
+  "pad": 0.2
+ },
+ {
+  "id": "m1",
+  "who": "M",
+  "text": "¡Uno, dos, tres… Lazy, arriba!",
+  "emo": "grito",
+  "pad": 0.35
+ },
+ {
+  "id": "l1",
+  "who": "K",
+  "text": "¡No, no, no! ¡Me da cosquillas!",
+  "emo": "grito",
+  "pad": 0.2
+ },
+ {
+  "id": "no1",
+  "who": "NO",
+  "text": "¡Sue, sostén la escalera!",
+  "emo": "grito",
+  "pad": 0.35
+ },
+ {
+  "id": "su1",
+  "who": "SU",
+  "text": "¡Yo no soy la escalera!",
+  "emo": "enojo",
+  "pad": 0.2
+ },
+ {
+  "id": "s3",
+  "who": "SA",
+  "text": "Ninguno lo logró… pero se rieron tanto, que el árbol tembló de felicidad.",
+  "emo": "feliz",
+  "pad": 0.6
+ },
+ {
+  "id": "h3",
+  "who": "HA",
+  "text": "Un momento… hay un regalo sin nombre bajo el árbol.",
+  "emo": "suspenso",
+  "pad": 0.6
+ },
+ {
+  "id": "no2",
+  "who": "NO",
+  "text": "¿Sin nombre? ¡Entonces es mío!",
+  "emo": "feliz",
+  "pad": 0.25
+ },
+ {
+  "id": "l2",
+  "who": "K",
+  "text": "Ábranlo todos juntos. Uno, dos… tres.",
+  "emo": "calmo",
+  "pad": 0.35
+ },
+ {
+  "id": "s4",
+  "who": "SA",
+  "text": "Dentro, solo había una fotografía. Siete personas, abrazadas… sonriendo.",
+  "emo": "calmo",
+  "pad": 0.8
+ },
+ {
+  "id": "l3",
+  "who": "K",
+  "text": "Nunca habíamos estado todos así… en paz.",
+  "emo": "triste",
+  "pad": 0.6
+ },
+ {
+  "id": "m2",
+  "who": "M",
+  "text": "Feliz Navidad, familia.",
+  "emo": "calmo",
+  "pad": 0.4
+ },
+ {
+  "id": "s5",
+  "who": "SA",
+  "text": "A veces, el mejor regalo… es quien está a tu lado.",
+  "emo": "calmo",
+  "pad": 0.4
+ },
+ {
+  "id": "s6",
+  "who": "SA",
+  "text": "Entonces, juntos, pusieron la estrella.",
+  "emo": "calmo",
+  "pad": 0.7
+ },
+ {
+  "id": "s7",
+  "who": "SA",
+  "text": "Y por un momento, el mundo se detuvo… pero esta vez, para bien.",
+  "emo": "susurro",
+  "pad": 0.5
+ },
+ {
+  "id": "l4",
+  "who": "K",
+  "text": "Deseo que esto no termine nunca.",
+  "emo": "susurro",
+  "pad": 0.9
+ },
+ {
+  "id": "h4",
+  "who": "HA",
+  "text": "Deseo… que nadie vuelva a estar solo.",
+  "emo": "susurro",
+  "pad": 0.4
+ },
+ {
+  "id": "c0",
+  "who": "K",
+  "text": "¡Feliz Navidad!",
+  "emo": "feliz",
+  "pad": 0.9
+ },
+ {
+  "id": "c1",
+  "who": "M",
+  "text": "¡Feliz Navidad!",
+  "emo": "feliz",
+  "from": "c0",
+  "off": 0.02
+ },
+ {
+  "id": "c2",
+  "who": "SU",
+  "text": "¡Feliz Navidad!",
+  "emo": "feliz",
+  "from": "c0",
+  "off": 0.04
+ },
+ {
+  "id": "c3",
+  "who": "NO",
+  "text": "¡Feliz Navidad!",
+  "emo": "feliz",
+  "from": "c0",
+  "off": 0.06
+ },
+ {
+  "id": "c4",
+  "who": "Y",
+  "text": "¡Feliz Navidad!",
+  "emo": "feliz",
+  "from": "c0",
+  "off": 0.08
+ },
+ {
+  "id": "c5",
+  "who": "X",
+  "text": "¡Feliz Navidad!",
+  "emo": "feliz",
+  "from": "c0",
+  "off": 0.1
+ },
+ {
+  "id": "c6",
+  "who": "HA",
+  "text": "¡Feliz Navidad!",
+  "emo": "feliz",
+  "from": "c0",
+  "off": 0.12
+ },
+ {
+  "id": "l5",
+  "who": "K",
+  "text": "Feliz Navidad… y gracias por estar aquí, desde que todo empezó.",
+  "emo": "triste",
+  "pad": 0.7
+ },
+ {
+  "id": "l6",
+  "who": "K",
+  "text": "Cada día que me acompañaron, cada comentario, cada vez que compartieron esto… fue como un regalo. Ustedes también son parte de esta familia.",
+  "emo": "triste",
+  "pad": 0.35
+ },
+ {
+  "id": "l7",
+  "who": "K",
+  "text": "Que esta noche se llene de luces, de abrazos y de gente que los quiera. Los queremos mucho.",
+  "emo": "feliz",
+  "pad": 0.35
+ },
+ {
+  "id": "s8",
+  "who": "SA",
+  "text": "Cuéntanos en los comentarios cuál fue tu momento favorito de este especial. Y comparte este video con alguien a quien quieras mucho.",
+  "emo": "feliz",
+  "pad": 1.0
+ },
+ {
+  "id": "s9",
+  "who": "SA",
+  "text": "Feliz Navidad… y sígueme para el Día 7. ¡Jo, jo, jo!",
+  "emo": "feliz",
+  "pad": 0.25
+ }
+]
