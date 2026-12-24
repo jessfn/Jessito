@@ -57,5 +57,5 @@ const OUT = {
 };
 function marioSocks() { return ''; }
 export const NAMES = ['lazy', 'mari', 'sue', 'noni', 'dustin', 'will', 'hanna'];
-if (process.argv[2] === 'sheet') for (const n of NAMES) writeFileSync(`../build/xmas/${n}.png`, new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -1800 600 1860" width="600" height="1860">${DEFS}${OUT[n]()}</svg>`, { fitTo: { mode: 'width', value: 600 } }).render().asPng());
+if (process.argv[1].endsWith('xmas.mjs') && process.argv[2] === 'sheet') for (const n of NAMES) writeFileSync(`../build/xmas/${n}.png`, new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -1800 600 1860" width="600" height="1860">${DEFS}${OUT[n]()}</svg>`, { fitTo: { mode: 'width', value: 600 } }).render().asPng());
 export { OUT };

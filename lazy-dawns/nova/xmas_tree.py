@@ -147,14 +147,14 @@ def lights(t):
         pts = swag_pts(k, int(14 + 22 * k / (NT - 1)))
         for i, (x, y, u) in enumerate(pts):
             ph = j * 1.7; j += 1
-            on = 0.55 + 0.45 * math.sin(t * 5.0 + ph) * (0.6 + 0.4 * math.sin(t * 1.3 + k))
+            on = 0.55 + 0.45 * math.sin(t * 4.18879 + ph) * (0.6 + 0.4 * math.sin(t * 2.0944 + k))
             c = cols[(i + k) % len(cols)]; a = int(255 * on)
             gd.ellipse([x - 22, y - 22, x + 22, y + 22], fill=c + (int(130 * on),))
             d.ellipse([x - 7, y - 7 + 5, x + 7, y + 7 + 5], fill=tuple(min(255, ch + 70) for ch in c) + (a,))
     G = G.filter(ImageFilter.GaussianBlur(14))
     L.alpha_composite(G); L.alpha_composite(G.filter(ImageFilter.GaussianBlur(10)))
     for i, (x, y, r) in enumerate(ORN):                       # destellos que brillan en las esferas
-        v = max(0, math.sin(t * 1.9 + i * 2.1)) ** 24
+        v = max(0, math.sin(t * 2.0944 + i * 2.1)) ** 24
         if v > 0.05:
             gx, gy = x - r * 0.35, y - r * 0.55; ln = r * (0.5 + 0.8 * v); a = int(255 * v)
             d.line([(gx - ln, gy), (gx + ln, gy)], fill=(255, 255, 255, a), width=3); d.line([(gx, gy - ln), (gx, gy + ln)], fill=(255, 255, 255, a), width=3)
@@ -163,11 +163,11 @@ def lights(t):
 
 def star_topper(t):
     S2 = Image.new('RGBA', (500, 500), (0, 0, 0, 0)); d = ImageDraw.Draw(S2); c = 250
-    pulse = 0.85 + 0.15 * math.sin(t * 3)
+    pulse = 0.85 + 0.15 * math.sin(t * 4.18879)
     g = Image.new('RGBA', (500, 500), (0, 0, 0, 0)); gd = ImageDraw.Draw(g); gd.ellipse([c - 170 * pulse, c - 170 * pulse, c + 170 * pulse, c + 170 * pulse], fill=(255, 226, 120, 150))
     S2.alpha_composite(g.filter(ImageFilter.GaussianBlur(50)))
     for i in range(8):                                        # rayos
-        a = i * math.pi / 4 + t * 0.3; ln = (230 if i % 2 == 0 else 150) * pulse
+        a = i * math.pi / 4; ln = (230 if i % 2 == 0 else 150) * pulse
         d.polygon([(c + math.cos(a) * 12, c + math.sin(a) * 12), (c + math.cos(a + 0.07) * ln, c + math.sin(a + 0.07) * ln), (c + math.cos(a - 0.07) * ln, c + math.sin(a - 0.07) * ln)], fill=(255, 244, 190, 55))
     pts = []
     for i in range(10):
