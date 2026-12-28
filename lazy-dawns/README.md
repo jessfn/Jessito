@@ -478,3 +478,8 @@ Todas las escenas nuevas se hacen con estas 6 técnicas (prototipo y código bas
 5. **Luz volumétrica** (haces, rayos radiales, polvo y niebla).
 6. **Corrección de color** (tonemap, sombras frías/luces cálidas, curva S, saturación, viñeta, grano).
 Siguen vigentes todas las demás reglas (voces, subtítulos, ritmo, portada, votación, etc.).
+
+## La Máscara (personaje nuevo, Día 7) — CANON
+- Mujer misteriosa: pelo blanco largo y lacio que se mueve, abrigo negro largo (cuello alto, botones plateados), guantes negros, máscara blanca de porcelana lisa SIN boca (solo se ven los ojos azul hielo, juntos; línea fina en una mejilla). Código: `nova/mascara.mjs` (`mascara({t,...})`), vista: `nova/Mujer_Mascara_opciones.png`.
+- **Voz OFICIAL (siempre): Kate – Velvet Midnight Narrator (ElevenLabs `AqTsqzKuY71B3KFBr39g`), clave 'MA' en `gen_voz_multi.py`** (stability 0.45, similarity 0.8, style 0.5). Nunca cambiarla.
+- Como no tiene boca, al hablar no se mueve la cara: la emoción la dan los ojos, el pelo y el cuerpo.
