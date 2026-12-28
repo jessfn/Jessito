@@ -10,7 +10,8 @@ DATA=json.load(open('../audio_e7/lines.json')); BY={l['id']:l for l in DATA['lin
 TOT=DATA['total']-0.3; TR=json.load(open('../build/e7/tracks.json')); PL=json.load(open('../build/e7/place.json')); BODY=json.load(open('../build/e7/body.json'))
 def ease(u): u=max(0,min(1,u)); return u*u*(3-2*u)
 def sm(a,b,x): return ease((x-a)/(b-a))
-T_SL=2.1; T_CH=21.0; CARD0=ST('n3')-0.25; T_ENT=ST('m0')-0.9
+import e7_time as TM
+T_SL=2.1; T_CH=TM.remap(21.0); CARD0=ST('n3')-0.25; T_ENT=ST('m0')-0.9
 T_BRK=[w for w in BY['n2']['words'] if w[0].startswith('rompi')][0][1]; T_TOUCH=ST('n1')+0.9; T_BLAZE=[w for w in BY['n1']['words'] if w[0].startswith('encend')][0][1]
 T_VIS0=ST('l2')-0.4; T_VIS1=EN('h4')+0.3
 SETS={}
@@ -172,6 +173,7 @@ def final(t,f):
         g=np.clip(g+0.55*math.sin(u*math.pi)*np.array([0.8,0.7,1.0]),0,1)
     return g
 CAMK=[(0,1.0,540,960),(2.1,1.0,540,960),(4.5,1.15,600,930),(6.0,1.28,640,860),(7.4,1.45,330,800),(9.9,1.45,730,800),(17.5,1.32,560,860),(20.6,1.1,540,900),(21.0,1.0,540,960),(22.3,1.3,540,940),(27.6,1.5,730,800),(34.3,1.25,540,950),(38.0,1.5,540,880),(40.0,1.75,520,850),(42.5,1.5,520,860),(43.6,1.35,330,800),(49.0,1.35,730,800),(54.5,1.1,540,950),(58.0,1.25,640,980),(60.5,1.1,640,950),(61.6,1.5,880,800),(65.1,1.5,660,800),(66.2,1.5,880,800),(71.2,1.6,320,800),(72.5,1.5,660,800),(75.9,1.05,540,960),(80,1.0,540,960)]
+CAMK=[(TM.remap(k[0]) if k[0]>2.1 else k[0],)+k[1:] for k in CAMK]
 def cam(t):
     ks=CAMK
     for i in range(len(ks)-1):

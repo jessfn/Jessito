@@ -20,10 +20,11 @@ for L in d['lines']:
 import human
 HU=human.Human(mouth,N,'lak',dict(l=330,a=730,k=960),dict(l=0.7,a=1.5,k=3.1))
 # ---- escena / posiciones ----
-T_SL=2.1; T_CH=21.0; T_ENT=S('m0')-0.9; T_REL=S('n2')+0.2
+import e7_time as TM
+T_SL=2.1; T_CH=TM.remap(21.0); T_ENT=S('m0')-0.9; T_REL=S('n2')+0.2
 sc=dict(l=0.62,a=0.60,k=0.64); FEET=1520
 def ease(u): u=max(0,min(1,u)); return u*u*(3-2*u)
-gl_t=[w for w in by['n0']['words'] if w[0].startswith('quit')][0][1]+0.25   # se quita los lentes
+gl_t=9999.0   # Hanna SIEMPRE con sus lentes negros
 ORB=(540,935)
 UP=0.921
 def ik(side,sx,sy,tx,ty,L1=230,L2=205):
@@ -67,7 +68,7 @@ for f in range(N):
     lz=dict(t=tq,mouth=q(ml,.2),wide=q(wl,.25),emo=emo(L_emo,t),bag=True,p=pl)
     # Hanna
     pa=P('a',dict(aL1=10,aL2=-30,aR1=10,aR2=4,tilt=1))
-    G=ease((t-(gl_t-1.2))/0.7)*(1-ease((t-(gl_t+0.9))/0.6))
+    G=0
     if G>0:
         a1,a2=reach(1,xa,sc['a'],xa+34,671+30); pa['aR1']=q(pa['aR1']*(1-G)+a1*G,4); pa['aR2']=q(pa['aR2']*(1-G)+a2*G,4)
     PT=ease((t-(S('h3')+1.1))/0.7)*(1-ease((t-(S('n1')+0.4))/0.7))
