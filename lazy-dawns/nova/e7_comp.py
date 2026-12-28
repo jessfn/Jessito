@@ -2,7 +2,7 @@ import sys, json, math, subprocess, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ARGV=sys.argv[:]; sys.argv=['x']
-import slate3d, vote_layout6 as VL, fx7, fx3d as F, fx_char
+import slate3d, vote_layout6 as VL, fx7, fx3d as F, fx_char, fx_sim
 from fx7 import fl, lay
 sys.argv=ARGV
 W,H,FPS=1080,1920,60; FONT='/home/user/Jessito/assets/fonts/Anton-Regular.ttf'; HOR=F.HOR; FLOOR=F.FLOOR
@@ -29,6 +29,11 @@ def put_patch(img,rgb,a,x0,y0):
     h,w=a.shape; xa,ya=max(0,x0),max(0,y0); xb,yb=min(W,x0+w),min(H,y0+h)
     if xb<=xa or yb<=ya: return
     sa=a[ya-y0:yb-y0,xa-x0:xb-x0,None]; img[ya:yb,xa:xb]=img[ya:yb,xa:xb]*(1-sa)+rgb[ya-y0:yb-y0,xa-x0:xb-x0]*sa
+SIM=True
+def cloth_char(lit,al,k,t,seed):
+    if not SIM or k not in 'ak': return lit,al
+    h=al.shape[0]; w=al.shape[1]; rgba=np.dstack([np.clip(lit,0,1),al]); im=Image.fromarray((rgba*255).astype(np.uint8),'RGBA')
+    im=fx_sim.warp_cloth(im,(int(w*0.16),int(h*0.50),int(w*0.84),int(h*0.93)),t,seed,amp=1.0,sway=0.4); a=np.asarray(im,dtype=np.float32)/255; return a[...,:3],a[...,3]
 PRO=True
 def char_layer(S,key,x,sc,feet,orbI,lightx,amb,rimc,fall):
     if PRO: return char_layer_pro(S,key,x,sc,feet,orbI,amb)
@@ -51,7 +56,7 @@ def draw_chars(img,S,t,f,orbI,lightx,amb,rimc,mode):
     order=sorted([k for k in 'lak' if tr.get(k)],key=lambda k:pl[k][0]); refl=np.zeros((H,W,4),np.float32)
     for k in order:
         x,sc,feet=pl[k]; dxb,brb=bd[k]; x=x+dxb*0.0; sc=sc*brb
-        lit,al,x0,y0,ff=char_layer(S,tr[k],x,sc,feet,orbI,lightx,amb,rimc,1.0)
+        lit,al,x0,y0,ff=char_layer(S,tr[k],x,sc,feet,orbI,lightx,amb,rimc,1.0); lit,al=cloth_char(lit,al,k,t,ord(k))
         if PRO:
             lp=(770,430) if S['kind']=='sala' else (540,935)
             fx_char.cast_soft_shadow(img,al,x0,y0,feet,lp[0],lp[1],HOR)
@@ -62,6 +67,9 @@ def draw_chars(img,S,t,f,orbI,lightx,amb,rimc,mode):
         # reflejo planar (sobre la linea de apoyo)
         rows=min(ff,int(560*sc)+60); seg=lit[ff-rows:ff][::-1]; sa=al[ff-rows:ff][::-1]; fade=np.clip(1-np.arange(rows)/(rows*0.95),0,1)[:,None]**1.6
         rr=np.zeros((rows,lit.shape[1],4),np.float32); rr[...,:3]=seg*sa[...,None]; rr[...,3]=sa*fade*0.62
+        if SIM:
+            yv=np.arange(rows,dtype=np.float32)[:,None]+feet; xv=np.arange(rr.shape[1],dtype=np.float32)[None,:]+x0; hh,gx,gy=fx_sim.gerstner(xv,yv*2.2,t,1.0); sh_=(gx*55*np.linspace(0.2,1,rows)[:,None]).astype(np.int32)
+            idx=np.clip(np.arange(rr.shape[1])[None,:]+sh_,0,rr.shape[1]-1); rr=np.take_along_axis(rr,idx[...,None].repeat(4,2),axis=1); rr[...,:3]*=(1+0.25*hh/1.2)[...,None]
         rim=Image.fromarray((np.clip(rr,0,1)*255).astype(np.uint8),'RGBA').filter(ImageFilter.GaussianBlur(3)); rr=fl(rim)
         xa,ya=x0,feet; xb=xa+rr.shape[1]
         ca,cb=max(0,xa),min(W,xb)
@@ -71,7 +79,7 @@ def draw_chars(img,S,t,f,orbI,lightx,amb,rimc,mode):
     img+=refl[...,:3]*np.clip(refl[...,3:4]*R[...,None],0,1.2)*1.0
     for k in order:
         x,sc,feet=pl[k]; sc=sc*bd[k][1]
-        lit,al,x0,y0,ff=char_layer(S,tr[k],x,sc,feet,orbI,lightx,amb,rimc,1.0); put_patch(img,lit,al,x0,y0)
+        lit,al,x0,y0,ff=char_layer(S,tr[k],x,sc,feet,orbI,lightx,amb,rimc,1.0); lit,al=cloth_char(lit,al,k,t,ord(k)); put_patch(img,lit,al,x0,y0)
 def orb(S,t,I,col_w):
     cx,cy,R=540,935,92; Yg,Xg=np.mgrid[-R:R,-R:R].astype(np.float32); r=np.sqrt(Xg**2+Yg**2)/R; m=r<1; z=np.sqrt(np.clip(1-r**2,0,1))
     sw=np.sin(Xg*0.05+t*2+np.sin(Yg*0.04+t*1.3)*2)*0.5+0.5; core=np.exp(-r**2*3); pulse=0.85+0.15*math.sin(t*3)
@@ -166,6 +174,11 @@ def world(kind,t,f):
         draw_chars(img,S,t,f,I,lightx,amb,rimc,'cam')
         # cristales cercanos (desenfocados)
         nl=fl(S['near']); a=nl[...,3:4]; img=img*(1-a)+nl[...,:3]*a; E+=S['near_E']*(0.4+0.8*I)
+        if SIM:
+            ys=np.arange(FLOOR,H,4,dtype=np.float32)[:,None]; xs=np.arange(0,W,4,dtype=np.float32)[None,:]; hh,gx,gy=fx_sim.gerstner(xs,ys*2.6,t,1.0)
+            Lx,Ly=(cx-xs)/400.0,(cy-ys)/800.0; ndl=np.clip((-gx*Lx-gy*Ly)*2.2,0,None)**2; spec=fl(Image.fromarray((np.clip(ndl*0.6,0,1)*255).astype(np.uint8)).resize((W,H-FLOOR),Image.BILINEAR))
+            fe=np.clip((np.arange(H-FLOOR)/160.0),0,1)[:,None]*np.clip(1-np.arange(H-FLOOR)/(H-FLOOR),0,1)[:,None]**0.3; sp3=(spec*fe*(0.5+I))[...,None]*np.array([0.7,0.5,1.0],np.float32); img[FLOOR:]+=sp3*0.8; E[FLOOR:]+=sp3*0.6
+            PL_=fl(fx_sim.particles(t,(cx,cy),I,seed=3)); pa=PL_[...,3:4]; img+=PL_[...,:3]*pa*1.2; E+=PL_[...,:3]*pa*1.6
         holo(img,E,t,(min(t-T_VIS0,2.0)) if T_VIS0<t<T_VIS1 else 0)
         shards(img,E,t)
         bm=beams(t,(60,-80),(34,13,0.15,1.05,1.35,0.65)); beam=np.array([0.75,0.85,1.0],np.float32)*bm[...,None]*0.42
