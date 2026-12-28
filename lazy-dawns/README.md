@@ -468,3 +468,13 @@ Todos los personajes se mueven siempre como personas, nunca quietos ni con vaiv�
 - Sin claqueta ni votación. Inicio: cielo con la silueta de Santa y sus renos; luego título animado (logo pequeño + ESPECIAL NAVIDEÑO). Cierre: comentar el momento favorito, compartir, "sígueme para el Día 7".
 - Pipeline: `nova/xmas_tracks.py` → `xmas_sprites.mjs` (por lotes de 500 para no agotar memoria) → `xmas_loops.py` (árbol) → `xmas_comp.py a b out.mp4` (4 tramos) → `build_audio_xmas.py`.
 - Vestuarios en `nova/xmas.mjs`; sala en `nova/xmas_room.py`; árbol en `nova/xmas_tree.py`.
+
+## REGLA PERMANENTE: render "pro" (desde el Día 7, siempre)
+Todas las escenas nuevas se hacen con estas 6 técnicas (prototipo y código base: `nova/fx3d.py`, vista previa `nova/Preview_Render_Pro_Dia7.png`):
+1. **Instanciado procedural** (cristales, partículas, utilería repetida generada con variación de tamaño/ángulo/color).
+2. **Texturas PBR** (albedo, normal, rugosidad, metal procedurales; luz de la escena sobre muros y pisos).
+3. **Reflejos planares** (piso que refleja personajes y objetos, borroso y desvanecido con la distancia).
+4. **Bloom emisivo** (esferas, luces y cristales brillan y el resplandor se expande).
+5. **Luz volumétrica** (haces, rayos radiales, polvo y niebla).
+6. **Corrección de color** (tonemap, sombras frías/luces cálidas, curva S, saturación, viñeta, grano).
+Siguen vigentes todas las demás reglas (voces, subtítulos, ritmo, portada, votación, etc.).
