@@ -21,8 +21,7 @@ const face = ({ t = 0, mouth = 0, blink = 0 }) => {
 <path d="M-4,-10 Q-6,30 -12,52 Q0,66 14,52" fill="none" stroke="${SIL}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M-98,-96 Q-58,-122 -22,-96 M98,-96 Q58,-122 22,-96" fill="none" stroke="#9a96ac" stroke-width="5" stroke-linecap="round"/>
 <path d="M70,-4 Q74,26 66,52" fill="none" stroke="#6d6a82" stroke-width="3.5" stroke-linecap="round"/><circle cx="66" cy="56" r="4" fill="#9a96ac"/>
-<path d="M-70,70 Q-56,96 -34,108 M70,70 Q56,96 34,108" fill="none" stroke="${SIL}" stroke-width="3.5" stroke-opacity=".7"/>
-<path d="M0,86 L0,128" stroke="#b6b2c6" stroke-width="3" stroke-opacity=".7"/>${mo > 0.1 ? `<path d="M-24,104 Q0,${104 + 38 * mo} 24,104 Q0,110 -24,104Z" fill="#14121c" stroke="#7d7992" stroke-width="3"/>` : ''}
+
 ${eye(-1, blink, lk)}${eye(1, blink, lk)}`;
 };
 const front = (t) => { const s = (y, k) => sway(t, y, k) * 0.5; return `<path d="M-150,-52 Q-134,-176 0,-182 Q134,-176 150,-52 Q100,-110 0,-100 Q-100,-110 -150,-52Z" fill="${HW[0]}" stroke="${OL}" stroke-width="8" stroke-linejoin="round"/><path d="M0,-176 Q-20,-120 -62,-90 M0,-176 Q24,-118 70,-88" fill="none" stroke="${HW[1]}" stroke-width="5" stroke-opacity=".7"/>
