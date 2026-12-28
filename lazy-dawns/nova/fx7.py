@@ -3,6 +3,7 @@ import numpy as np, math, json, random
 from PIL import Image, ImageDraw, ImageFilter
 import fx3d as F
 from fx3d import sm, fbm, noise, normals, pbr, W, H, HOR, FLOOR
+DOF=True
 def lay(): return Image.new('RGBA',(W,H),(0,0,0,0))
 def fl(a): return np.asarray(a,dtype=np.float32)/255.0
 # ---------------- sala (muro con ventana, libreros, mesa con velas, piso de madera) ----------------
@@ -86,4 +87,9 @@ def build(kind):
         Ln,En=F.crystal_layer(near,lp); S['near']=Ln.filter(ImageFilter.GaussianBlur(7)); S['near_E']=(fl(En.filter(ImageFilter.GaussianBlur(7)))[...,:3]*fl(En.filter(ImageFilter.GaussianBlur(7)))[...,3:4]).astype(np.float32)
     refl=reflect_static(img,rough); R=np.zeros((H,W),np.float32); R[HOR:]=0.9+0.5*(1-rough)
     img=img+refl*R[...,None]*(1.0)
+    if DOF:  # profundidad de campo: foco en los personajes (linea del piso), pared y fondo desenfocados
+        pil=Image.fromarray((np.clip(img/2.5,0,1)*255).astype(np.uint8)); b1=fl(pil.filter(ImageFilter.GaussianBlur(3.2)))*2.5; b2=fl(pil.filter(ImageFilter.GaussianBlur(6)))*2.5; sh=fl(pil)*2.5
+        Yv=np.arange(H,dtype=np.float32)[:,None,None]; wallk=F.sm(HOR+40,HOR-500,Yv); farfl=F.sm(FLOOR-60,HOR,Yv); fk=np.maximum(wallk*0.0,farfl)
+        img=sh*(1-wallk*0.0)
+        img=np.where(Yv<HOR+40,b1*0.85+b2*0.15,img); img=np.where((Yv>=HOR+40)&(Yv<FLOOR),sh*(1-farfl)+b1*farfl,img); img=img.astype(np.float32)
     S.update(base=img.astype(np.float32),emi=E,lp=lp,rough=rough,kind=kind,lights=lights); return S

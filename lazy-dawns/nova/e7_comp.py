@@ -2,7 +2,7 @@ import sys, json, math, subprocess, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ARGV=sys.argv[:]; sys.argv=['x']
-import slate3d, vote_layout6 as VL, fx7, fx3d as F
+import slate3d, vote_layout6 as VL, fx7, fx3d as F, fx_char
 from fx7 import fl, lay
 sys.argv=ARGV
 W,H,FPS=1080,1920,60; FONT='/home/user/Jessito/assets/fonts/Anton-Regular.ttf'; HOR=F.HOR; FLOOR=F.FLOOR
@@ -29,7 +29,16 @@ def put_patch(img,rgb,a,x0,y0):
     h,w=a.shape; xa,ya=max(0,x0),max(0,y0); xb,yb=min(W,x0+w),min(H,y0+h)
     if xb<=xa or yb<=ya: return
     sa=a[ya-y0:yb-y0,xa-x0:xb-x0,None]; img[ya:yb,xa:xb]=img[ya:yb,xa:xb]*(1-sa)+rgb[ya-y0:yb-y0,xa-x0:xb-x0]*sa
+PRO=True
 def char_layer(S,key,x,sc,feet,orbI,lightx,amb,rimc,fall):
+    if PRO: return char_layer_pro(S,key,x,sc,feet,orbI,amb)
+    return char_layer_old(S,key,x,sc,feet,orbI,lightx,amb,rimc,fall)
+def char_layer_pro(S,key,x,sc,feet,orbI,amb):
+    im=spr(key); im=im.resize((int(im.width*sc),int(im.height*sc)),Image.BILINEAR); x0=int(x-im.width/2); y0=int(feet-im.height*FEETFR)
+    if S['kind']=='sala': lights=[(770,430,(0.45,0.6,1.0),2.4),(880,1040,(1.0,0.62,0.3),1.2),(540,100,(0.8,0.85,1.0),0.5)]
+    else: lights=[(540,935,(0.62,0.4,1.0),1.2+1.8*orbI),(120,40,(0.35,0.8,1.0),0.9),(980,60,(1.0,0.55,0.8),0.6)]
+    lit,al=fx_char.shade(key+'_%d'%int(sc*1000),im,x0,y0,lights,tuple(v*1.08 for v in amb)); return lit,al,x0,y0,int(im.height*FEETFR)
+def char_layer_old(S,key,x,sc,feet,orbI,lightx,amb,rimc,fall):
     im=spr(key); im=im.resize((int(im.width*sc),int(im.height*sc)),Image.BILINEAR); a=np.asarray(im,dtype=np.float32)/255; al=a[...,3]; rgb=a[...,:3]
     sh=1 if lightx>x else -1; k=3+int(2*sc)
     r1=np.clip(al-np.roll(al,-sh*k,axis=1),0,1); r1=fl(Image.fromarray((r1*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6)))
@@ -43,6 +52,9 @@ def draw_chars(img,S,t,f,orbI,lightx,amb,rimc,mode):
     for k in order:
         x,sc,feet=pl[k]; dxb,brb=bd[k]; x=x+dxb*0.0; sc=sc*brb
         lit,al,x0,y0,ff=char_layer(S,tr[k],x,sc,feet,orbI,lightx,amb,rimc,1.0)
+        if PRO:
+            lp=(770,430) if S['kind']=='sala' else (540,935)
+            fx_char.cast_soft_shadow(img,al,x0,y0,feet,lp[0],lp[1],HOR)
         # sombra de contacto
         sw=int(210*sc); sy0=int(feet-18); gh=np.exp(-(((np.arange(60)-30)/16.0)**2))[:,None]*np.exp(-(((np.arange(sw*2)-sw)/(sw*0.8))**2))[None,:]
         xs=int(x-sw); reg=img[sy0:sy0+60,max(0,xs):xs+sw*2]; g2=gh[:,max(0,-xs):max(0,-xs)+reg.shape[1]]
@@ -120,7 +132,7 @@ def dust(t,seed,n=70):
         x=(r.rand()*W+t*8*(1+i%3))%W; y=(r.rand()*H+t*(-6-i%5))%H; R=r.uniform(1.2,3.2); a=int(60+120*(0.5+0.5*math.sin(t*2+i))); dd.ellipse((x-R,y-R,x+R,y+R),fill=(220,235,255,a))
     L=L.filter(ImageFilter.GaussianBlur(0.8)); a=fl(L); return a[...,:3]*a[...,3:4]*1.3
 def grade(x,sh,hi,sat=1.18):
-    x=1-np.exp(-np.clip(x,0,None)*1.25); lum=x.mean(2,keepdims=True); x=x+np.array(sh)*(1-lum)**2*1.6+np.array(hi)*lum**2*1.4
+    x=np.clip(x,0,None)*0.8; x=np.clip((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0,1) if PRO else 1-np.exp(-x*1.4); lum=x.mean(2,keepdims=True); x=x+np.array(sh)*(1-lum)**2*1.6+np.array(hi)*lum**2*1.4
     x=np.clip(x,0,1)**0.92; x=x+(x-0.5)*0.16*(1-np.abs(x-0.5)*2); g=x.mean(2,keepdims=True); x=g+(x-g)*sat
     Y,X=np.mgrid[0:H,0:W].astype(np.float32); v=1-0.5*(((X-540)/760)**2+((Y-980)/1300)**2); x*=np.clip(v,0.3,1)[...,None]; return np.clip(x,0,1)
 def world(kind,t,f):
