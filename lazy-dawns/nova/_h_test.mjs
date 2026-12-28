@@ -1,0 +1,2 @@
+import { Resvg } from '@resvg/resvg-js'; import { writeFileSync } from 'node:fs'; import { hanna, DEFS } from './hanna.mjs';
+for (const g of ['round', 'none']) writeFileSync(`../build/h_${g}.png`, new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-380 -1700 760 1760" width="760" height="1760">${DEFS}${hanna('C', { t: 1, mouth: 0.2, gl: g })}</svg>`, { fitTo: { mode: 'width', value: 700 } }).render().asPng());

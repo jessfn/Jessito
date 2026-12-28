@@ -22,11 +22,11 @@ def optcard(w,h,letter,txt,col,icon,t):
     y0=20+h*0.5-(len(ls)-1)*(F.size+8)/2
     for i,x in enumerate(ls): d.text((20+w/2,y0+i*(F.size+8)),x,font=F,fill=o_ if col[0]>200 and col[1]>200 else (255,255,255),anchor='mm',stroke_width=0)
     return L
-TON=None
+TON=None; DAYN=6
 def vote2(t,layout,Q,A,B,ctas,t0=0.0):
     im=card_bg(t); u=t-t0; rects=[]
     items=[]  # (layer,t_on,tag,gap_before)
-    bd=lay(760,70); d=ImageDraw.Draw(bd); d.rounded_rectangle((0,0,759,69),35,fill=(255,70,190),outline=o_,width=6); d.text((380,36),'TEMPORADA 2 · EUPHORIA · DÍA 6',font=fitfont(d,'TEMPORADA 2 · EUPHORIA · DÍA 6',700,38),fill=(255,255,255),anchor='mm'); items.append((bd,0.0,'insignia',0))
+    bd=lay(760,70); d=ImageDraw.Draw(bd); d.rounded_rectangle((0,0,759,69),35,fill=(255,70,190),outline=o_,width=6); d.text((380,36),'TEMPORADA 2 · EUPHORIA · DÍA %d'%DAYN,font=fitfont(d,'TEMPORADA 2 · EUPHORIA · DÍA %d'%DAYN,700,38),fill=(255,255,255),anchor='mm'); items.append((bd,0.0,'insignia',0))
     sz=88 if layout==1 else 80
     for i,(txt,col) in enumerate(Q):
         L=lay(1000,sz+50); d=ImageDraw.Draw(L); F=fitfont(d,txt,900,sz); d.text((500,(sz+50)//2),txt,font=F,fill=col,anchor='mm',stroke_width=12,stroke_fill=o_); items.append((L,(TON['q'][i] if TON else 0.15+0.2*i),'q%d'%i,70 if i==0 else -6))

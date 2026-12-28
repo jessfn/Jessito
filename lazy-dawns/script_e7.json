@@ -1,0 +1,121 @@
+[
+ {
+  "id": "n0",
+  "who": "N",
+  "emo": "suspenso",
+  "text": "Ustedes eligieron: ¡Lazy se queda con Hanna! Y en cuanto los demás salieron… Hanna se quitó los lentes.",
+  "pad": 0.5
+ },
+ {
+  "id": "l0",
+  "who": "K",
+  "emo": "miedo",
+  "text": "¿Tus ojos…? ¿Qué te pasó?",
+  "pad": 0.3
+ },
+ {
+  "id": "h0",
+  "who": "HA",
+  "emo": "susurro",
+  "text": "Hace siete años, el cristal explotó frente a mí. Desde esa noche, solo veo una cosa: la luz de los rayos.",
+  "pad": 0.35
+ },
+ {
+  "id": "h1",
+  "who": "HA",
+  "emo": "suspenso",
+  "text": "Y la tuya es la que más brilla en toda la ciudad.",
+  "pad": 0.3
+ },
+ {
+  "id": "l1",
+  "who": "K",
+  "emo": "enojo",
+  "text": "Siete años… Si el rayo cayó hace siete años, ¿por qué esperaste hasta ahora para buscarme?",
+  "pad": 0.3
+ },
+ {
+  "id": "h2",
+  "who": "HA",
+  "emo": "triste",
+  "text": "No te esperé. Te perdí. Cuando por fin te vi, ya eras otra persona. Una que no me creería.",
+  "pad": 0.35
+ },
+ {
+  "id": "h3",
+  "who": "HA",
+  "emo": "calmo",
+  "text": "Pero la esfera sí te va a creer. Tócala. Y esta vez, no la sueltes.",
+  "pad": 0.3
+ },
+ {
+  "id": "n1",
+  "who": "N",
+  "emo": "susurro",
+  "text": "Lazy la tocó… y la cámara entera se encendió.",
+  "pad": 0.4
+ },
+ {
+  "id": "l2",
+  "who": "K",
+  "emo": "grito",
+  "text": "¡Veo luces! ¡Cuatro puntos en un mapa! ¡Y uno se está moviendo… hacia aquí!",
+  "pad": 0.3
+ },
+ {
+  "id": "h4",
+  "who": "HA",
+  "emo": "miedo",
+  "text": "Uno de los otros rayos. Alguien lo tiene. Alguien que no quiere que lo encontremos.",
+  "pad": 0.3
+ },
+ {
+  "id": "n2",
+  "who": "N",
+  "emo": "suspenso",
+  "text": "Entonces, un cristal se rompió. Y la sombra de la ventana entró por la puerta… con el rostro cubierto.",
+  "pad": 0.4
+ },
+ {
+  "id": "m0",
+  "who": "MA",
+  "emo": "suspenso",
+  "text": "Siete años, Hanna. Qué bien te escondiste.",
+  "pad": 0.4
+ },
+ {
+  "id": "h5",
+  "who": "HA",
+  "emo": "miedo",
+  "text": "Tú…",
+  "pad": 0.3
+ },
+ {
+  "id": "m1",
+  "who": "MA",
+  "emo": "enojo",
+  "text": "Lazy, ¿no te contó que el cristal no explotó solo? Ella lo rompió.",
+  "pad": 0.3
+ },
+ {
+  "id": "l3",
+  "who": "K",
+  "emo": "miedo",
+  "text": "¿Hanna…?",
+  "pad": 0.3
+ },
+ {
+  "id": "h6",
+  "who": "HA",
+  "emo": "susurro",
+  "text": "No es toda la verdad. Pero tampoco es mentira.",
+  "pad": 0.4
+ },
+ {
+  "id": "n3",
+  "who": "N",
+  "emo": "feliz",
+  "text": "Ahora decides tú: ¿Lazy le cree a Hanna… o a la mujer de la máscara? Vota, comenta y comparte este video. Y sígueme para el Día 8.",
+  "pad": 0.5
+ }
+]

@@ -2,7 +2,9 @@ import { figure5, DEFS, P, OL, seg, taper } from './fig5.mjs'; import { SKIN } f
 SKIN.hanna = { base: '#f1d2b8', dark: '#cfa285', lite: '#fbe6d4' };
 const SK = SKIN.hanna;
 const HAIRS = { black: ['#0e0c12', '#4a4658'], silver: ['#cfd3dc', '#f4f6fa'], auburn: ['#7a2a1a', '#c0603a'], plat: ['#e9e4d6', '#fffdf4'] };
+const eyesNone = (blink) => [-1, 1].map((sx) => `<g transform="scale(${sx},1)"><path d="M14,-14 Q58,-48 106,-20 Q62,14 18,4Z" fill="#f6f2fb" stroke="#1a1020" stroke-width="5" stroke-linejoin="round"/>` + (blink > 0.6 ? '' : `<circle cx="60" cy="-14" r="21" fill="#cfc9ea" opacity=".55"/><circle cx="60" cy="-14" r="15" fill="#e6e2f6" stroke="#9a94c8" stroke-width="2"/><circle cx="60" cy="-14" r="7" fill="#8f89bb"/><circle cx="55" cy="-20" r="4" fill="#fff"/>`) + `<path d="M12,-12 Q58,-52 108,-22" fill="none" stroke="#1a1020" stroke-width="7" stroke-linecap="round"/><path d="M-4,-44 Q56,-66 110,-40" fill="none" stroke="#3a2418" stroke-width="6" stroke-linecap="round"/></g>`).join('');
 const glassesSvg = (kind) => {
+  if (kind === 'none') return '';
   const lens = { square: `M-120,-46 Q-122,-52 -112,-52 L-16,-50 Q-4,-48 -6,-30 Q-8,34 -34,40 Q-70,46 -98,36 Q-122,26 -120,-46Z M120,-46 Q122,-52 112,-52 L16,-50 Q4,-48 6,-30 Q8,34 34,40 Q70,46 98,36 Q122,26 120,-46Z`,
     round: `M-112,-6 a52,52 0 1,0 104,0 a52,52 0 1,0 -104,0Z M8,-6 a52,52 0 1,0 104,0 a52,52 0 1,0 -104,0Z`,
     cat: `M-122,-58 Q-60,-70 -8,-34 Q-8,30 -44,38 Q-92,42 -112,10 Q-124,-14 -122,-58Z M122,-58 Q60,-70 8,-34 Q8,30 44,38 Q92,42 112,10 Q124,-14 122,-58Z`,
@@ -17,7 +19,7 @@ const faceH = (gl, lip = '#c8102e') => ({ t = 0, mouth = 0, blink = 0 }) => {
 <path d="M-92,100 Q0,172 92,100 Q50,156 0,162 Q-50,156 -92,100Z" fill="${SK.dark}" fill-opacity=".28"/>
 <ellipse cx="-80" cy="52" rx="30" ry="16" fill="#e88a7a" fill-opacity=".25"/><ellipse cx="80" cy="52" rx="30" ry="16" fill="#e88a7a" fill-opacity=".25"/>
 <path d="M-4,0 Q-10,36 -16,56 Q-4,70 10,62 Q22,66 28,54" fill="${SK.lite}" fill-opacity=".5" stroke="#9a6a52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M-70,64 Q-84,92 -66,114 M70,64 Q84,92 66,114" fill="none" stroke="#b07a62" stroke-width="3.5" stroke-opacity=".6" stroke-linecap="round"/>${m}${glassesSvg(gl)}`;
+<path d="M-70,64 Q-84,92 -66,114 M70,64 Q84,92 66,114" fill="none" stroke="#b07a62" stroke-width="3.5" stroke-opacity=".6" stroke-linecap="round"/>${m}${gl === 'none' ? eyesNone(blink) : glassesSvg(gl)}`;
 };
 const bobBack = (h) => `<path d="M-168,40 Q-190,-110 -90,-176 Q0,-214 90,-176 Q190,-110 168,40 L150,176 Q0,192 -150,176Z" fill="${h[0]}" stroke="${OL}" stroke-width="8" stroke-linejoin="round"/>`;
 const bobFront = (h, style) => {
@@ -46,5 +48,5 @@ const OPT = {
     lower: P('M-60,-1010 C-90,-900 -240,-640 -250,-480 Q0,-440 250,-480 C240,-640 90,-900 60,-1010Z', RD.m, 5.5) + `<path d="M-52,-990 C-100,-820 -180,-640 -214,-480 M4,-990 C8,-800 4,-620 8,-452 M58,-990 C110,-840 190,-650 226,-470" stroke="${RD.e}" stroke-width="9" fill="none" stroke-opacity=".45"/><path d="M-250,-480 Q0,-440 250,-480" fill="none" stroke="${GOLD}" stroke-width="7"/>`,
     upper: P('M-50,-1300 Q-84,-1272 -94,-1196 Q-90,-1140 -82,-1100 Q-72,-1040 -62,-1004 Q0,-990 62,-1004 Q72,-1040 82,-1100 Q90,-1140 94,-1196 Q84,-1272 50,-1300 Q0,-1236 -50,-1300Z', RD.m, 5.5) + `<path d="M-120,-1270 Q-130,-1190 -96,-1176 Q-60,-1190 -40,-1240 Q0,-1200 40,-1240 Q60,-1190 96,-1176 Q130,-1190 120,-1270 Q60,-1320 0,-1290 Q-60,-1320 -120,-1270Z" fill="#fbf7ff" stroke="${OL}" stroke-width="5.5" stroke-linejoin="round"/><path d="M-100,-1250 Q-100,-1200 -86,-1190 M100,-1250 Q100,-1200 86,-1190 M-40,-1262 Q-40,-1220 -30,-1216 M40,-1262 Q40,-1220 30,-1216" stroke="#cfc4e0" stroke-width="4" fill="none"/><path d="M-64,-1020 Q0,-1004 64,-1020 L64,-990 Q0,-974 -64,-990Z" fill="#0e0c12" stroke="${OL}" stroke-width="5"/>` },
 };
-export function hanna(opt, o = {}) { const c = OPT[opt]; return figure5('hanna', { ...o, custom: { lower: c.lower, upper: c.upper, sleeve: c.sleeve, sleeveD: c.sleeveD, shoes: c.shoes, hairB: () => bobBack(HAIRS[c.hair]), head: (a) => faceH(c.gl)(a) + bobFront(HAIRS[c.hair], c.style) } }); }
+export function hanna(opt, o = {}) { const c = OPT[opt]; return figure5('hanna', { ...o, custom: { lower: c.lower, upper: c.upper, sleeve: c.sleeve, sleeveD: c.sleeveD, shoes: c.shoes, hairB: () => bobBack(HAIRS[c.hair]), head: (a) => faceH(o.gl ?? c.gl)(a) + bobFront(HAIRS[c.hair], c.style) } }); }
 export { DEFS, faceH, bobBack, bobFront, HAIRS, pumps };
