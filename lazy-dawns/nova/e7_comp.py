@@ -29,9 +29,10 @@ def put_patch(img,rgb,a,x0,y0):
     h,w=a.shape; xa,ya=max(0,x0),max(0,y0); xb,yb=min(W,x0+w),min(H,y0+h)
     if xb<=xa or yb<=ya: return
     sa=a[ya-y0:yb-y0,xa-x0:xb-x0,None]; img[ya:yb,xa:xb]=img[ya:yb,xa:xb]*(1-sa)+rgb[ya-y0:yb-y0,xa-x0:xb-x0]*sa
-SIM=True
+SIM=True   # OJO: desde el Día 8 la tela NO se simula (SIM_CLOTH=False)
+SIM_CLOTH=False
 def cloth_char(lit,al,k,t,seed):
-    if not SIM or k not in 'ak': return lit,al
+    if not SIM or not SIM_CLOTH or k not in "ak": return lit,al
     h=al.shape[0]; w=al.shape[1]; rgba=np.dstack([np.clip(lit,0,1),al]); im=Image.fromarray((rgba*255).astype(np.uint8),'RGBA')
     im=fx_sim.warp_cloth(im,(int(w*0.16),int(h*0.50),int(w*0.84),int(h*0.93)),t,seed,amp=1.0,sway=0.4); a=np.asarray(im,dtype=np.float32)/255; return a[...,:3],a[...,3]
 PRO=True
