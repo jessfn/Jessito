@@ -10,7 +10,7 @@ _G={}
 def geometry(key,im):
     """im: PIL RGBA ya escalado. Devuelve materiales/normales (cache por sprite)."""
     if key in _G: return _G[key]
-    if len(_G)>150: _G.clear()
+    if len(_G)>12: _G.clear()
     a=np.asarray(im,dtype=np.float32)/255; al=a[...,3]; rgb=a[...,:3]; h,w=al.shape
     # relieve inflado desde la silueta (mapa de alturas) -> mapa de normales
     ht=(bl(al,3)*0.4+bl(al,9)*0.35+bl(al,26)*0.25)*al
