@@ -42,6 +42,8 @@ def char_layer(S,key,x,sc,feet,orbI,lightx,amb,rimc,fall):
 def char_layer_pro(S,key,x,sc,feet,orbI,amb):
     im=spr(key); im=im.resize((int(im.width*sc),int(im.height*sc)),Image.BILINEAR); x0=int(x-im.width/2); y0=int(feet-im.height*FEETFR)
     if S['kind']=='sala': lights=[(770,430,(0.45,0.6,1.0),2.4),(880,1040,(1.0,0.62,0.3),1.2),(540,100,(0.8,0.85,1.0),0.5)]
+    elif S['kind']=='azotea': lights=[(760,330,(0.55,0.65,1.0),2.2),(200,1000,(1.0,0.6,0.35),0.8),(540,100,(0.8,0.85,1.0),0.4)]
+    elif S['kind']=='calle': lights=[(150,500,(1.0,0.3,0.7),1.8),(900,350,(0.3,0.9,1.0),1.6),(540,900,(1.0,0.85,0.3),1.0)]
     else: lights=[(540,935,(0.62,0.4,1.0),1.2+1.8*orbI),(120,40,(0.35,0.8,1.0),0.9),(980,60,(1.0,0.55,0.8),0.6)]
     lit,al=fx_char.shade(key+'_%d'%int(sc*1000),im,x0,y0,lights,tuple(v*1.08 for v in amb)); return lit,al,x0,y0,int(im.height*FEETFR)
 def char_layer_old(S,key,x,sc,feet,orbI,lightx,amb,rimc,fall):
@@ -59,7 +61,7 @@ def draw_chars(img,S,t,f,orbI,lightx,amb,rimc,mode):
         x,sc,feet=pl[k]; dxb,brb=bd[k]; x=x+dxb*0.0; sc=sc*brb
         lit,al,x0,y0,ff=char_layer(S,tr[k],x,sc,feet,orbI,lightx,amb,rimc,1.0); lit,al=cloth_char(lit,al,k,t,ord(k))
         if PRO:
-            lp=(770,430) if S['kind']=='sala' else (540,935)
+            lp=(S['lights'][0][0],S['lights'][0][1])
             fx_char.cast_soft_shadow(img,al,x0,y0,feet,lp[0],lp[1],HOR)
         # sombra de contacto
         sw=int(210*sc); sy0=int(feet-18); gh=np.exp(-(((np.arange(60)-30)/16.0)**2))[:,None]*np.exp(-(((np.arange(sw*2)-sw)/(sw*0.8))**2))[None,:]
@@ -179,7 +181,27 @@ def glass(img,E,t):
         d.polygon(pts,fill=(r.choice([190,120,230,255]),r.choice([140,220,120,230]),255,al),outline=(255,255,255,al))
     g=fl(L.filter(ImageFilter.GaussianBlur(8))); la=fl(L); img+=g[...,:3]*g[...,3:4]*1.1+la[...,:3]*la[...,3:4]; E+=la[...,:3]*la[...,3:4]*1.1+g[...,:3]*g[...,3:4]*0.8
     if u<0.5: E+=np.float32(2.4*(1-u/0.5))*np.array([0.8,0.8,1.0],np.float32)
+T_C0=ST('m1')-0.3; T_C1=EN('m2')+0.45; T_AZ=ST('l3')-0.12
+def scene_at(t): return 'calle' if T_C0<=t<T_C1 else ('azotea' if t>=T_AZ else 'cam')
+def rain(img,t):
+    r=np.random.RandomState(8); L=lay(); d=ImageDraw.Draw(L)
+    for i in range(190):
+        x=r.uniform(0,W+60); y0=r.uniform(0,H); sp=r.uniform(1300,1900); y=(y0+t*sp)%(H+80)-40; d.line((x,y,x-16,y+70),fill=(170,210,255,int(r.uniform(60,140))),width=2)
+    img+=fl(L)[...,:3]*fl(L)[...,3:4]*0.55
+def world_city(kind,t,f):
+    S=getset(kind); img=S['base'].copy(); E=S['emi'].copy()
+    amb,rimc,center=((0.6,0.7,1.0),(0.5,0.7,1.0),(760,330)) if kind=='azotea' else ((0.85,0.6,0.85),(1.0,0.45,0.8),(540,560))
+    draw_chars(img,S,t,f,0.4,540,amb,rimc,kind)
+    if kind=='calle':
+        yy,xx=np.mgrid[0:H,0:W].astype(np.float32); pul=0.85+0.15*math.sin(t*5); au=np.exp(-(((xx-540)/300.0)**2+((yy-620)/420.0)**2))*pul; img+=au[...,None]*np.array([1.0,0.8,0.2],np.float32)*0.06; E+=au[...,None]*np.array([1.0,0.75,0.15],np.float32)*0.10
+        rain(img,t)
+    else:
+        pass
+    haze=F.sm(HOR+500,HOR-150,np.arange(H,dtype=np.float32)[:,None,None])*(np.array([0.10,0.14,0.26]) if kind=='azotea' else np.array([0.22,0.10,0.24]))*0.12
+    dst=dust(t,13); bl,rays=bloom_rays(img,E,center,0.5); out=img+bl*1.0+rays*np.array([0.8,0.7,1.0],np.float32)+haze+dst
+    return out,(0.0,0.045,0.10),(0.07,0.03,-0.03)
 def world(kind,t,f):
+    if kind!='cam': return world_city(kind,t,f)
     S=getset('cam'); img=S['base'].copy(); E=S['emi'].copy(); pl=PL[min(f,len(PL)-1)]
     I=0.55+0.05*math.sin(t*2.0)+0.08*sum(t>=x for x in (T_PUR,T_YEL,T_GRN,T_BLU,T_RED))
     if T_BLK-0.1<=t<T_BLK+0.6: I+=1.0*max(0,1-abs(t-T_BLK-0.1)/0.5)
@@ -207,8 +229,15 @@ def world(kind,t,f):
     out=img+bl*1.0+rays*np.array([0.8,0.6,1.0],np.float32)+beam+haze+dst
     return out,sh,hi
 def final(t,f):
-    out,sh,hi=world('cam',t,f); return grade(out,sh,hi)
-CK=[(0,1.0,540,960),(2.1,1.0,540,960),(ST('l0')-.2,1.25,300,900),(ST('h0')-.2,1.3,650,880),(ST('m0')-.2,1.3,700,880),(ST('n1')-.2,1.05,540,900),(ST('l1')-.2,1.3,300,900),(ST('h1')-.2,1.3,650,880),(ST('m1')-.2,1.45,760,870),(ST('m2')-.2,1.55,760,850),(ST('l2')-.2,1.4,300,900),(ST('m3')-.2,1.2,560,950),(ST('h2')-.2,1.3,780,900),(ST('n2')-.2,1.1,600,940),(T_GLS-.1,1.0,540,960),(ST('l3')-.2,1.3,300,900),(ST('h3')-.2,1.3,650,880),(ST('n3')-.2,1.0,540,960),(CARD0,1.0,540,960)]
+    sc=scene_at(t); g=None
+    for b in (T_C0,T_C1,T_AZ):
+        if abs(t-b)<0.22:
+            u=ease((t-(b-0.22))/0.44); a=world(scene_at(b-0.3),t,f); n=world(scene_at(b+0.3),t,f)
+            g=grade(a[0],a[1],a[2])*(1-u)+grade(n[0],n[1],n[2])*u; g=np.clip(g+0.5*math.sin(u*math.pi)*np.array([0.9,0.8,1.0]),0,1); break
+    if g is None:
+        out,sh,hi=world(sc,t,f); g=grade(out,sh,hi)
+    return g
+CK=[(0,1.0,540,960),(2.1,1.0,540,960),(ST('l0')-.2,1.25,300,900),(ST('h0')-.2,1.3,650,880),(ST('m0')-.2,1.7,700,740),(ST('n1')-.2,2.0,540,880),(ST('l1')-.2,1.6,300,760),(ST('h1')-.2,1.6,800,760),(ST('m1')-.35,1.45,540,700),(ST('m2')-.2,2.2,540,470),(T_C1-.1,2.0,300,740),(ST('l2')+.5,1.4,300,800),(ST('m3')-.2,1.2,560,950),(ST('h2')-.2,1.9,840,740),(ST('n2')-.2,1.1,600,940),(T_GLS-.1,1.0,540,960),(T_AZ-.1,1.55,340,740),(ST('h3')-.2,1.55,770,740),(ST('n3')-.2,1.0,540,960),(CARD0,1.0,540,960)]
 CAMK=CK
 def cam(t):
     ks=CAMK
@@ -258,6 +287,7 @@ def _wt(*ks):
     return 0.5
 VL.TON=dict(q=[0.15,0.6,1.2],A=_wt('esconden'),B=_wt('preparan'),c=[_wt('comenta','vota'),_wt('comparte'),_wt('sígueme')])
 SHK=[(T_GRAB,0.3,5),(T_BLK,0.6,10),(T_VAN,1.0,16),(T_GLS,1.2,14)]
+ROLLK=[(0,0),(ST('m1')-.4,0),(ST('m1'),-4),(EN('m2'),-5),(EN('m2')+.4,0),(ST('m3')-.1,0),(ST('m3')+.3,5),(T_VAN,5),(T_VAN+.4,0),(999,0)]
 def shake(t):
     dx=dy=0
     for a,d,amp in SHK:
@@ -272,6 +302,9 @@ def frame(f):
         g=final(t,f); base=Image.fromarray((g*255).astype(np.uint8)).convert('RGBA'); z,cx,cy=cam(t)
         if t>=CARD0-0.01: z,cx,cy=1,540,960
         sx,sy=shake(t); cx+=sx; cy+=sy
+        rl=float(np.interp(t,[x for x,_ in ROLLK],[y for _,y in ROLLK]))
+        if abs(rl)>0.05: cx=min(max(cx,540/z+70),W-540/z-70); cy=min(max(cy,960/z+70),H-960/z-70)
+        if abs(rl)>0.05: base=base.rotate(rl,resample=Image.BICUBIC,center=(540,960))
     cy=max(cy,960/z); cx=min(max(cx,540/z),W-540/z); cy=min(cy,H-960/z)
     if z!=1.0 or cx!=540 or cy!=960: base=base.convert('RGB').transform((W,H),Image.AFFINE,(1/z,0,cx-540/z,0,1/z,cy-960/z),Image.BICUBIC).convert('RGBA')
     if T_SL<=t<CARD0:

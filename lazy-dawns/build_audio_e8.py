@@ -3,9 +3,9 @@ d=json.load(open('audio_e8/lines.json')); D=d['total']-0.3; S='build/e8/sfx/'; M
 BY={l['id']:l for l in d['lines']}; ST=lambda i:BY[i]['start']; EN=lambda i:BY[i]['end']
 def WT(i,pre): return [w for w in BY[i]['words'] if w[0].strip(',.¿?…!¡').lower().startswith(pre)][0][1]
 CD=ST('n3')-0.25; T_PUR=WT('h0','morado'); T_YEL=WT('m0','amarill'); T_GRN=WT('n1','verde'); T_BLU=WT('n1','azul'); T_RED=WT('n1','roja')
-T_BLK=WT('n2','estall'); T_VAN=WT('n2','desapare'); T_GLS=WT('n2','reventa'); T_GRAB=ST('m3')+1.2
+T_BLK=WT('n2','estall'); T_VAN=WT('n2','desapare'); T_GLS=WT('n2','reventa'); T_GRAB=ST('m3')+1.2; T_C0=ST('m1')-0.3; T_C1=EN('m2')+0.45; T_AZ=ST('l3')-0.12
 MUS=[('m6_a',0.0,T_GRN-0.2,0.3,1.2,0.75,0),('m6_b',T_GRN-1.0,T_GRAB-(T_GRN-1.0)+0.3,1.2,1.0,0.85,0),('m5_present',T_GRAB-0.6,T_GLS+0.8-(T_GRAB-0.6),0.8,1.0,0.8,0),('m6_a',T_GLS+0.4,CD-(T_GLS+0.4)+0.2,0.8,0.8,0.75,40),('m_end',CD-0.2,D-CD+0.2,0.8,0.8,0.9,0)]
-EV=[('aud_stinger',2.2,1.1,3.0),('aud_scream',2.3,1.2,4.0),('ray_chime',T_PUR-0.05,0.6,2.0),('ray_chime',T_YEL-0.05,0.6,2.0),('ray_chime',T_GRN-0.05,0.6,2.0),('ray_chime',T_BLU-0.05,0.6,2.0),('ray_chime',T_RED-0.05,0.6,2.0),
+EV=[('wind',T_C0-0.25,1.0,6.0),('wind',T_C1-0.25,0.9,5.0),('wind',T_AZ-0.25,1.2,6.0),('wind',T_C0+0.2,max(0.5,T_C1-T_C0-0.4),1.2),('aud_stinger',2.2,1.1,3.0),('aud_scream',2.3,1.2,4.0),('ray_chime',T_PUR-0.05,0.6,2.0),('ray_chime',T_YEL-0.05,0.6,2.0),('ray_chime',T_GRN-0.05,0.6,2.0),('ray_chime',T_BLU-0.05,0.6,2.0),('ray_chime',T_RED-0.05,0.6,2.0),
  ('heartbeat',ST('m1'),0.9,4.0),('whisper',ST('m2'),0.5,1.4),('hit',T_GRAB,0.9,1.4),('riser',T_BLK-1.5,0.9,2.0),('dark_crystal',T_BLK-0.1,1.5,3.0),('boom',T_BLK,1.2,2.0),('vanish',T_VAN-0.05,1.2,2.5),('glass_shatter',T_GLS-0.1,1.6,3.5),('impact',T_GLS,1.4,3.0),('heartbeat',ST('l3')-0.4,1.0,3.0),('riser',CD-1.0,0.9,2.2),('hit',CD,1.8,2)]
 inp=['-i','audio_e8/voces.wav','-i','build/slate2/a4.wav']; fc=[]; ml=[]
 for k,(f,st,du,fi,fo,v,ss) in enumerate(MUS):

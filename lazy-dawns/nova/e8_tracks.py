@@ -47,6 +47,7 @@ jobs={}; tr=[]; place=[]; BODY=[]
 def reg(k,s):
     key=hashlib.md5(json.dumps([k,s],sort_keys=True).encode()).hexdigest()[:12]; jobs[key]=dict(k=k,s=s); return key
 CRY=(740,880)   # cristal negro de Hanna
+T_C0=S('m1')-0.3; T_C1=En('m2')+0.45; T_AZ=S('l3')-0.12
 for f in range(N):
     t=f/FPS; tq=q(t,0.25); tm=q(t,0.1)
     ml,ma,mk=(mouth[k][f] for k in 'lak'); wl,wa=wide['l'][f],wide['a'][f]
@@ -56,6 +57,8 @@ for f in range(N):
     xk=700+(620-700)*ease((t-S('m3'))/1.1)
     if t>=T_VAN-0.02: xk=620
     xk=int(xk)
+    SC='calle' if T_C0<=t<T_C1 else ('azotea' if t>=T_AZ else 'cam')
+    if SC=='azotea': xl,xa=340,770
     # Lazy
     pl=P('l',dict(aL1=12,aL2=4,aR1=12,aR2=4,tilt=2))
     PX=(485,1010)
@@ -74,7 +77,9 @@ for f in range(N):
         a1,a2=reach(-1,xk,sc['k'],PX[0],PX[1]); pk['aL1']=q(pk['aL1']*(1-GR)+a1*GR,4); pk['aL2']=q(pk['aL2']*(1-GR)+a2*GR,4)
     vis_k=t<T_VAN
     mk_=dict(t=tm,p=pk) if vis_k else None
-    tr.append(dict(l=reg('l',lz),a=reg('a',hn),k=reg('k',mk_) if vis_k else None))
-    place.append(dict(l=[xl,sc['l'],FEET],a=[xa,sc['a'],FEET],k=[xk,sc['k'],FEET]))
+    if SC=='calle': tr.append(dict(l=None,a=None,k=reg('k',mk_) if vis_k else None)); place.append(dict(l=[xl,sc['l'],FEET],a=[xa,sc['a'],FEET],k=[540,0.80,FEET]))
+    elif SC=='azotea': tr.append(dict(l=reg('l',lz),a=reg('a',hn),k=None)); place.append(dict(l=[xl,sc['l']*1.05,FEET],a=[xa,sc['a']*1.05,FEET],k=[xk,sc['k'],FEET]))
+    else:
+        tr.append(dict(l=reg('l',lz),a=reg('a',hn),k=reg('k',mk_) if vis_k else None)); place.append(dict(l=[xl,sc['l'],FEET],a=[xa,sc['a'],FEET],k=[xk,sc['k'],FEET]))
     BODY.append({k:HU.body(k,f) for k in 'lak'})
 json.dump(tr,open('../build/e8/tracks.json','w')); json.dump(jobs,open('../build/e8/jobs.json','w')); json.dump(BODY,open('../build/e8/body.json','w')); json.dump(place,open('../build/e8/place.json','w')); print(N,'frames',len(jobs),'unique sprites')
