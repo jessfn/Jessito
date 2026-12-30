@@ -501,3 +501,7 @@ Se aplica EN CONJUNTO con las listas anteriores, a todo el video y a todos los c
 - Voto D8: "¿QUÉ HACEN LAZY Y HANNA?" → SE ESCONDEN / SE PREPARAN. Día 9 sigue ese voto.
 - Pipeline e8: `script_e8.json` → `gen_voz_multi.py` → `deepen_e8.py` → `nova/e8_tracks.py` → `build/e8/run_spr.sh` → `nova/e8_comp.py` (render en 6 chunks, 3 procesos a la vez para no quedarse sin memoria) → `build_audio_e8.py` → mux. Portada: `nova/cover_e8.py`.
 - Tela simulada APAGADA (los vestidos no ondean).
+
+## Regla de voces de película (permanente)
+- Todas las voces llevan emoción intensa, como de película (campo `emo` en cada línea; ajustes más extremos entre calma y grito).
+- La voz de Revenge ('MA') siempre suena malvada: grave, con rencor y eco oscuro (`deepen_e8.py`, pitch 0.76, saturación, graves, ×1.5), y nunca queda tapada por la música.
