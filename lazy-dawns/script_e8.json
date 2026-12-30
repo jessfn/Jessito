@@ -1,0 +1,114 @@
+[
+ {
+  "id": "n0",
+  "who": "N",
+  "emo": "suspenso",
+  "text": "Ustedes eligieron: ¡Lazy le cree a Hanna! Y la mujer de la máscara dejó de esconderse.",
+  "pad": 0.5
+ },
+ {
+  "id": "l0",
+  "who": "K",
+  "emo": "enojo",
+  "text": "Te creo, Hanna. Pero ya basta de secretos. ¿Cuántos rayos eran?",
+  "pad": 0.3
+ },
+ {
+  "id": "h0",
+  "who": "HA",
+  "emo": "susurro",
+  "text": "Cinco. Cada uno de un color. El tuyo es morado, Lazy.",
+  "pad": 0.3
+ },
+ {
+  "id": "m0",
+  "who": "MA",
+  "emo": "suspenso",
+  "text": "Y el mío, amarillo. Pueden llamarme… Revenge.",
+  "pad": 0.35
+ },
+ {
+  "id": "n1",
+  "who": "N",
+  "emo": "suspenso",
+  "text": "En la esfera aparecieron tres luces más: verde, azul y roja… con dueños que nadie conocía.",
+  "pad": 0.4
+ },
+ {
+  "id": "l1",
+  "who": "K",
+  "emo": "miedo",
+  "text": "¿Quiénes tienen esos tres?",
+  "pad": 0.3
+ },
+ {
+  "id": "h1",
+  "who": "HA",
+  "emo": "miedo",
+  "text": "No lo sé. Solo veo sus luces, no sus rostros.",
+  "pad": 0.3
+ },
+ {
+  "id": "m1",
+  "who": "MA",
+  "emo": "enojo",
+  "text": "Yo tampoco. Pero ahora que sé la verdad, los voy a encontrar a todos… y me voy a quedar con cada uno.",
+  "pad": 0.35
+ },
+ {
+  "id": "m2",
+  "who": "MA",
+  "emo": "enojo",
+  "text": "Con los cinco rayos, nadie volverá a decirme que no. Cualquier deseo… mío.",
+  "pad": 0.3
+ },
+ {
+  "id": "l2",
+  "who": "K",
+  "emo": "grito",
+  "text": "¡Eso es robarles su poder!",
+  "pad": 0.25
+ },
+ {
+  "id": "m3",
+  "who": "MA",
+  "emo": "enojo",
+  "text": "Empiezo contigo, Lazy. Ven conmigo.",
+  "pad": 0.3
+ },
+ {
+  "id": "h2",
+  "who": "HA",
+  "emo": "grito",
+  "text": "¡Suéltala!",
+  "pad": 0.2
+ },
+ {
+  "id": "n2",
+  "who": "N",
+  "emo": "suspenso",
+  "text": "El cristal negro estalló en luz… y Revenge desapareció. Y todos los vidrios del lugar reventaron al mismo tiempo.",
+  "pad": 0.35
+ },
+ {
+  "id": "l3",
+  "who": "K",
+  "emo": "miedo",
+  "text": "¿Adónde se la llevó?",
+  "pad": 0.3
+ },
+ {
+  "id": "h3",
+  "who": "HA",
+  "emo": "triste",
+  "text": "Lejos. Pero volverá. Y cuando vuelva, ya sabrá quiénes son los otros tres.",
+  "pad": 0.3
+ },
+ {
+  "id": "n3",
+  "who": "N",
+  "emo": "feliz",
+  "text": "Ahora decides tú: ¿Lazy y Hanna se esconden… o se preparan para pelear? Vota, comenta y comparte este video. Y sígueme para el Día 9.",
+  "pad": 0.5
+ }
+]

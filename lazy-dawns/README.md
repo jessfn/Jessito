@@ -493,3 +493,11 @@ Amplía la regla de las 6 técnicas. Código: `nova/fx_char.py` (personajes), `n
 Se aplica EN CONJUNTO con las listas anteriores, a todo el video y a todos los capítulos futuros. Código: `nova/fx_sim.py` (tela, Gerstner, partículas), `nova/fx_char.py`, `nova/e7_comp.py` (flag `SIM`). Vista previa: `nova/Preview_12_Reglas_Simulacion.png` y `nova/Preview_12_Reglas_Malla_Esqueleto.png`.
 1. Malla esculpida (relieve/normales inflados desde la silueta) · 2. Esqueleto (rig de huesos con IK de 2 segmentos, `human.py`) · 3. Simulación de tela (masa-resorte Verlet en faldas, abrigos y vestidos: `fx_sim.warp_cloth`) · 4. Olas de Gerstner (piso reflectante: distorsión de reflejos y brillos: `fx_sim.gerstner`) · 5. Ruido procedural · 6. Sombras suaves · 7. Sistema de partículas (chispas del orbe, polvo, esquirlas: `fx_sim.particles`) · 8. Dispersión interna (subsuperficial en piel) · 9. Reflejos · 10. Niebla volumétrica · 11. Resplandor · 12. Mapeo tonal.
 - **CAMBIO (creador, tras el Día 7): la ropa/vestidos NO deben ondular ni moverse como ondas. Desde el Día 8, simulación de tela APAGADA (`SIM_CLOTH=False`); la ropa se mantiene firme.** Se conservan las demás reglas (olas de Gerstner solo en reflejos del piso, partículas, etc.).
+
+## Día 8 — "Revenge" (canon, el público eligió "LE CREE A HANNA")
+- La Máscara se llama **REVENGE** (no se quita la máscara). Voz Kate 'MA' + procesado más grave/cruel (`deepen_e8.py`, regla permanente para Revenge: voz gruesa y con rencor, siempre).
+- **Los 5 rayos** (de colores distintos): Lazy morado, Revenge amarillo, y verde/azul/rojo con dueños aún desconocidos (serán personajes NUEVOS de diseño distinto).
+- Revenge quiere todos los rayos para controlarlos y cumplir cualquier deseo; intenta llevarse a Lazy; Hanna la salva con un **cristal negro brillante** que la teletransporta; al desaparecer estallan los vidrios.
+- Voto D8: "¿QUÉ HACEN LAZY Y HANNA?" → SE ESCONDEN / SE PREPARAN. Día 9 sigue ese voto.
+- Pipeline e8: `script_e8.json` → `gen_voz_multi.py` → `deepen_e8.py` → `nova/e8_tracks.py` → `build/e8/run_spr.sh` → `nova/e8_comp.py` (render en 6 chunks, 3 procesos a la vez para no quedarse sin memoria) → `build_audio_e8.py` → mux. Portada: `nova/cover_e8.py`.
+- Tela simulada APAGADA (los vestidos no ondean).
