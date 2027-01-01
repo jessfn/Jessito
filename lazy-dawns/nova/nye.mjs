@@ -31,13 +31,27 @@ function lazyGala() {
   const over = `<path d="M-100,-1300 Q-180,-1280 -210,-1180 Q-230,-1060 -200,-880 Q-150,-900 -140,-1000 Q-130,-1130 -90,-1230Z" fill="${E}" fill-opacity=".38" stroke="${OL}" stroke-width="3" stroke-opacity=".4"/>`;
   return { lower, upper, sleeve: E, sleeveD: ED };
 }
+
+// Lazy: vestido largo rojo de baile, capas de volantes tipo pétalo, corset con bordado dorado
+function lazyRed() {
+  const R = '#b3102a', RD = '#5e0616', RL = '#ff5a70', GLD = GOLD;
+  const Lp = 'M-62,-1010 Q0,-1020 62,-1010 Q112,-950 122,-850 C150,-700 230,-520 340,-80 Q0,-20 -340,-80 C-230,-520 -150,-700 -122,-850 Q-112,-950 -62,-1010Z';
+  const tier = (y, w, h, k, shade) => { let d = `M${-w},${y} `; const n = k, step = (2 * w) / n; for (let i = 0; i < n; i++) d += `Q${(-w + step * (i + 0.5)).toFixed(0)},${y + h} ${(-w + step * (i + 1)).toFixed(0)},${y} `; d += `L${w},${y - 70} L${-w},${y - 70}Z`; return `<path d="${d}" fill="${shade}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` + `<path d="M${-w + 10},${y + 6} ` + Array.from({ length: n }, (_, i) => `Q${(-w + step * (i + 0.5)).toFixed(0)},${y + h + 3} ${(-w + step * (i + 1)).toFixed(0)},${y + 6}`).join(' ') + `" fill="none" stroke="${GLD}" stroke-width="3.5" stroke-opacity=".85"/>`; };
+  const folds = (() => { let o = ''; for (let i = -8; i <= 8; i++) { const a = i / 8; o += `<path d="M${(a * 90).toFixed(0)},-990 C${(a * 150).toFixed(0)},-700 ${(a * 250).toFixed(0)},-400 ${(a * 330).toFixed(0)},-90" stroke="${i % 2 ? RD : RL}" stroke-width="${i % 2 ? 10 : 6}" stroke-opacity="${i % 2 ? 0.4 : 0.22}" fill="none"/>`; } return o; })();
+  const lower = `<defs><clipPath id="nyeR"><path d="${Lp}"/></clipPath><linearGradient id="nyeRG" x1="0" x2="1"><stop offset="0" stop-color="${RD}"/><stop offset=".4" stop-color="${R}"/><stop offset=".6" stop-color="#d8213f"/><stop offset="1" stop-color="${RD}"/></linearGradient></defs>` + P(Lp, 'url(#nyeRG)', 5.5) + `<g clip-path="url(#nyeR)">${folds}${tier(-640, 210, 52, 7, '#c4152f')}${tier(-480, 268, 58, 9, '#b3102a')}${tier(-310, 322, 64, 11, '#a00d26')}${tier(-140, 360, 70, 13, '#8e0b22')}<g opacity=".8">${folds}</g>${sparkle(91, -320, 320, -900, -100, 80, '#ffd0d8')}</g>` + `<path d="M-64,-1008 Q0,-992 64,-1008" fill="none" stroke="${GLD}" stroke-width="10" stroke-linecap="round"/>`;
+  const Up = 'M-98,-1226 Q-60,-1262 -30,-1232 Q-14,-1212 0,-1202 Q14,-1212 30,-1232 Q60,-1262 98,-1226 Q98,-1160 90,-1100 Q76,-1050 64,-1010 Q0,-994 -64,-1010 Q-76,-1050 -90,-1100 Q-98,-1160 -98,-1226Z';
+  const bone = [-64, -38, -12, 12, 38, 64].map((x) => `<path d="M${x},-1190 Q${x * 0.9},-1100 ${x * 0.78},-1020" stroke="${RD}" stroke-width="5" fill="none" stroke-opacity=".5"/>`).join('');
+  const lace = Array.from({ length: 7 }, (_, r) => Array.from({ length: 6 }, (_, c) => `<path d="M${-60 + c * 24 + (r % 2) * 12},${-1190 + r * 24} q8,-12 16,0 q-8,12 -16,0z" fill="none" stroke="${GLD}" stroke-width="2.4" stroke-opacity=".9"/>`).join('')).join('');
+  const upper = `<defs><clipPath id="nyeRU"><path d="${Up}"/></clipPath></defs>` + P(Up, R, 5.5) + `<g clip-path="url(#nyeRU)">${bone}${lace}</g><path d="M-98,-1226 Q-60,-1262 -30,-1232 Q-14,-1212 0,-1202 Q14,-1212 30,-1232 Q60,-1262 98,-1226" fill="none" stroke="${GLD}" stroke-width="8"/><path d="M-82,-1100 Q0,-1072 82,-1100" fill="none" stroke="${GLD}" stroke-width="9"/>` + `<g transform="translate(0,-1198)"><path d="M0,0 L-36,-22 L-36,22Z M0,0 L36,-22 L36,22Z" fill="${RL}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><circle r="12" fill="${GLD}" stroke="${OL}" stroke-width="4"/></g>`;
+  return { lower, upper, sleeve: R, sleeveD: RD };
+}
 const GL = { lazy: gown({ c: '#4b1d8f', cd: '#2a0e5a', cl: '#9b6cff', acc: GOLD, skirt: 'A', neck: 'heart', seed: 11, sleeveC: '#4b1d8f' }),
   mari: gown({ c: '#0d3c8a', cd: '#061f4c', cl: '#4fa3ff', acc: SIL, skirt: 'S', neck: 'halter', sp: '#dff1ff', seed: 21 }),
   sue: gown({ c: '#e8eaf2', cd: '#9aa3ba', cl: '#ffffff', acc: GOLD, skirt: 'M', neck: 'strap', sp: '#fff3b0', seed: 31 }),
   hanna: gown({ c: '#14141a', cd: '#000', cl: '#4a4a60', acc: GOLD, skirt: 'S', neck: 'halter', sp: '#f0c040', seed: 41 }) };
 const wrap = (g, o) => ({ ...g, ...o });
 const CU = {
-  lazy: wrap(lazyGala(), { shoes: pumps('#f0c040'), hat: tiara(-196, GOLD, '#3fd6a0') + earr(GOLD, '#3fd6a0'), glove: true }),
+  lazy: wrap(lazyRed(), { shoes: pumps('#f0c040'), hat: tiara(-196, GOLD, '#ff3b5c') + earr(GOLD, '#ff3b5c'), glove: true }),
   mari: wrap(GL.mari, { shoes: pumps('#c8d4ea'), hat: headband(-192, SIL) + earr(SIL, '#4fa3ff') }),
   sue: wrap(GL.sue, { shoes: pumps('#d8b860'), hat: tiara(-212, SIL, '#9fd8ff') + earr(SIL, '#9fd8ff') }),
   hanna: wrap(GL.hanna, { shoes: pumps('#2a2008'), hairB: () => bobBack(HAIRS.auburn), head: (a) => faceH('round')(a) + bobFront(HAIRS.auburn, 'sleek'), hat: earr(GOLD, '#ff3b5c') + `<path d="M-100,-20 l200,0" stroke="none"/>` }),
