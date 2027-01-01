@@ -59,8 +59,8 @@ VS.update({'MA': dict(stability=0.45, similarity_boost=0.8, style=0.5, use_speak
       'W': dict(stability=0.45, similarity_boost=0.8, style=0.2, use_speaker_boost=True)})
 lines = json.load(open(script)); os.makedirs(out + '/lines', exist_ok=True)
 EMO = {  # emociones: ajustes de voz (el tono se escucha en cada linea)
- 'grito':   dict(stability=0.2, style=0.9),
- 'feliz':   dict(stability=0.3, style=0.75),
+ 'grito':   dict(stability=0.15, style=1.0),
+ 'feliz':   dict(stability=0.25, style=0.85),
  'suspenso':dict(stability=0.4, style=0.6),
  'triste':  dict(stability=0.3, style=0.8),
  'enojo':   dict(stability=0.2, style=0.85),
@@ -115,6 +115,11 @@ for L in lines:
 t = 0.0
 byid = {}
 for L in lines:
+    if 'with' in L:
+        ts = byid[L['with']]['start'] + L.get('off', 0)
+        L['start'] = round(ts, 3); L['end'] = round(ts + L['dur'], 3); byid[L['id']] = L
+        L['words'] = [[w, round(L['start'] + s_, 3), round(L['start'] + e_, 3)] for w, s_, e_ in L['words']]
+        continue
     if 'from' in L:
         ts = byid[L['from']]['end'] + L['off']
         L['start'] = round(ts, 3); L['end'] = round(ts + L['dur'], 3); byid[L['id']] = L

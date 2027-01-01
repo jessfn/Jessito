@@ -509,3 +509,7 @@ Se aplica EN CONJUNTO con las listas anteriores, a todo el video y a todos los c
 ## Especial de Año Nuevo 2027 (en preparación)
 - Feliz, sin votación. Terraza de un rascacielos; todos con ropa de gala (Lazy: vestido rojo largo con guantes negros), Revenge sola en otra azotea viendo la misma cuenta regresiva. Todos cuentan a la vez; final: abrazo, palabras de Lazy y "FELIZ AÑO 2027" formado por fuegos artificiales.
 - Render pro obligatorio: texturas PBR, reflejos, luces con brillo (bloom), luz volumétrica y corrección de color. Diseños en `nova/nye.mjs`.
+
+## Regla de detalles de ambiente (permanente)
+- En todo escenario agregar SIEMPRE hasta el mínimo detalle de ambiente y utilería: mesas, copas, vino/bebidas, platos, globos, serpentinas, luces, flores, sillas, relojes, etc. Nada queda vacío; todo con el render pro.
+- Los FONDOS y decorados también siempre llevan: texturas PBR (normales/rugosidad), reflejos planares, luces con brillo (bloom), luz volumétrica y corrección de color (igual que los personajes).

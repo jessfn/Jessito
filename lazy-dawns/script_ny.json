@@ -1,0 +1,743 @@
+[
+ {
+  "id": "n0",
+  "who": "N",
+  "emo": "feliz",
+  "text": "Es la última noche del año. En lo más alto de la ciudad, nadie quiere perderse la medianoche.",
+  "pad": 0.5
+ },
+ {
+  "id": "m0",
+  "who": "M",
+  "emo": "feliz",
+  "text": "¡Miren mi vestido azul! ¡Hoy todos brillamos!",
+  "pad": 0.3
+ },
+ {
+  "id": "su0",
+  "who": "SU",
+  "emo": "feliz",
+  "text": "¡Y yo traigo el brindis! ¡Copas para todos!",
+  "pad": 0.3
+ },
+ {
+  "id": "y0",
+  "who": "Y",
+  "emo": "feliz",
+  "text": "¡Y yo gano el reto de las serpentinas!",
+  "pad": 0.3
+ },
+ {
+  "id": "no0",
+  "who": "NO",
+  "emo": "feliz",
+  "text": "¡Ni lo sueñes! Mi esmoquin tiene un bolsillo secreto lleno de confeti.",
+  "pad": 0.3
+ },
+ {
+  "id": "x0",
+  "who": "X",
+  "emo": "feliz",
+  "text": "Dicen que quien lanza más confeti tendrá un año increíble.",
+  "pad": 0.3
+ },
+ {
+  "id": "ha0",
+  "who": "HA",
+  "emo": "calmo",
+  "text": "Aunque no vea la luz de los fuegos, siento la emoción de todos ustedes.",
+  "pad": 0.3
+ },
+ {
+  "id": "k0",
+  "who": "K",
+  "emo": "feliz",
+  "text": "Hanna, hoy sí puedes sentirla. Vamos, falta muy poco.",
+  "pad": 0.3
+ },
+ {
+  "id": "n1",
+  "who": "N",
+  "emo": "suspenso",
+  "text": "Muy lejos de ahí, en otra azotea, alguien también miraba el mismo reloj.",
+  "pad": 0.4
+ },
+ {
+  "id": "ma0",
+  "who": "MA",
+  "emo": "calmo",
+  "text": "Otro año que termina… y aquí sigo.",
+  "pad": 0.35
+ },
+ {
+  "id": "n2",
+  "who": "N",
+  "emo": "feliz",
+  "text": "Entonces, comenzó la cuenta regresiva.",
+  "pad": 0.4
+ },
+ {
+  "id": "c0_k",
+  "who": "K",
+  "emo": "grito",
+  "text": "¡Diez!",
+  "pad": 0.35
+ },
+ {
+  "id": "c0_m",
+  "who": "M",
+  "emo": "grito",
+  "text": "¡Diez!",
+  "with": "c0_k",
+  "off": 0.02
+ },
+ {
+  "id": "c0_su",
+  "who": "SU",
+  "emo": "grito",
+  "text": "¡Diez!",
+  "with": "c0_k",
+  "off": 0.04
+ },
+ {
+  "id": "c0_y",
+  "who": "Y",
+  "emo": "grito",
+  "text": "¡Diez!",
+  "with": "c0_k",
+  "off": 0.06
+ },
+ {
+  "id": "c0_no",
+  "who": "NO",
+  "emo": "grito",
+  "text": "¡Diez!",
+  "with": "c0_k",
+  "off": 0.08
+ },
+ {
+  "id": "c0_x",
+  "who": "X",
+  "emo": "grito",
+  "text": "¡Diez!",
+  "with": "c0_k",
+  "off": 0.1
+ },
+ {
+  "id": "c0_ha",
+  "who": "HA",
+  "emo": "feliz",
+  "text": "¡Diez!",
+  "with": "c0_k",
+  "off": 0.12
+ },
+ {
+  "id": "c1_k",
+  "who": "K",
+  "emo": "grito",
+  "text": "¡Nueve!",
+  "pad": 0.3
+ },
+ {
+  "id": "c1_m",
+  "who": "M",
+  "emo": "grito",
+  "text": "¡Nueve!",
+  "with": "c1_k",
+  "off": 0.02
+ },
+ {
+  "id": "c1_su",
+  "who": "SU",
+  "emo": "grito",
+  "text": "¡Nueve!",
+  "with": "c1_k",
+  "off": 0.04
+ },
+ {
+  "id": "c1_y",
+  "who": "Y",
+  "emo": "grito",
+  "text": "¡Nueve!",
+  "with": "c1_k",
+  "off": 0.06
+ },
+ {
+  "id": "c1_no",
+  "who": "NO",
+  "emo": "grito",
+  "text": "¡Nueve!",
+  "with": "c1_k",
+  "off": 0.08
+ },
+ {
+  "id": "c1_x",
+  "who": "X",
+  "emo": "grito",
+  "text": "¡Nueve!",
+  "with": "c1_k",
+  "off": 0.1
+ },
+ {
+  "id": "c1_ha",
+  "who": "HA",
+  "emo": "feliz",
+  "text": "¡Nueve!",
+  "with": "c1_k",
+  "off": 0.12
+ },
+ {
+  "id": "c2_k",
+  "who": "K",
+  "emo": "grito",
+  "text": "¡Ocho!",
+  "pad": 0.3
+ },
+ {
+  "id": "c2_m",
+  "who": "M",
+  "emo": "grito",
+  "text": "¡Ocho!",
+  "with": "c2_k",
+  "off": 0.02
+ },
+ {
+  "id": "c2_su",
+  "who": "SU",
+  "emo": "grito",
+  "text": "¡Ocho!",
+  "with": "c2_k",
+  "off": 0.04
+ },
+ {
+  "id": "c2_y",
+  "who": "Y",
+  "emo": "grito",
+  "text": "¡Ocho!",
+  "with": "c2_k",
+  "off": 0.06
+ },
+ {
+  "id": "c2_no",
+  "who": "NO",
+  "emo": "grito",
+  "text": "¡Ocho!",
+  "with": "c2_k",
+  "off": 0.08
+ },
+ {
+  "id": "c2_x",
+  "who": "X",
+  "emo": "grito",
+  "text": "¡Ocho!",
+  "with": "c2_k",
+  "off": 0.1
+ },
+ {
+  "id": "c2_ha",
+  "who": "HA",
+  "emo": "feliz",
+  "text": "¡Ocho!",
+  "with": "c2_k",
+  "off": 0.12
+ },
+ {
+  "id": "c3_k",
+  "who": "K",
+  "emo": "grito",
+  "text": "¡Siete!",
+  "pad": 0.3
+ },
+ {
+  "id": "c3_m",
+  "who": "M",
+  "emo": "grito",
+  "text": "¡Siete!",
+  "with": "c3_k",
+  "off": 0.02
+ },
+ {
+  "id": "c3_su",
+  "who": "SU",
+  "emo": "grito",
+  "text": "¡Siete!",
+  "with": "c3_k",
+  "off": 0.04
+ },
+ {
+  "id": "c3_y",
+  "who": "Y",
+  "emo": "grito",
+  "text": "¡Siete!",
+  "with": "c3_k",
+  "off": 0.06
+ },
+ {
+  "id": "c3_no",
+  "who": "NO",
+  "emo": "grito",
+  "text": "¡Siete!",
+  "with": "c3_k",
+  "off": 0.08
+ },
+ {
+  "id": "c3_x",
+  "who": "X",
+  "emo": "grito",
+  "text": "¡Siete!",
+  "with": "c3_k",
+  "off": 0.1
+ },
+ {
+  "id": "c3_ha",
+  "who": "HA",
+  "emo": "feliz",
+  "text": "¡Siete!",
+  "with": "c3_k",
+  "off": 0.12
+ },
+ {
+  "id": "c4_k",
+  "who": "K",
+  "emo": "grito",
+  "text": "¡Seis!",
+  "pad": 0.3
+ },
+ {
+  "id": "c4_m",
+  "who": "M",
+  "emo": "grito",
+  "text": "¡Seis!",
+  "with": "c4_k",
+  "off": 0.02
+ },
+ {
+  "id": "c4_su",
+  "who": "SU",
+  "emo": "grito",
+  "text": "¡Seis!",
+  "with": "c4_k",
+  "off": 0.04
+ },
+ {
+  "id": "c4_y",
+  "who": "Y",
+  "emo": "grito",
+  "text": "¡Seis!",
+  "with": "c4_k",
+  "off": 0.06
+ },
+ {
+  "id": "c4_no",
+  "who": "NO",
+  "emo": "grito",
+  "text": "¡Seis!",
+  "with": "c4_k",
+  "off": 0.08
+ },
+ {
+  "id": "c4_x",
+  "who": "X",
+  "emo": "grito",
+  "text": "¡Seis!",
+  "with": "c4_k",
+  "off": 0.1
+ },
+ {
+  "id": "c4_ha",
+  "who": "HA",
+  "emo": "feliz",
+  "text": "¡Seis!",
+  "with": "c4_k",
+  "off": 0.12
+ },
+ {
+  "id": "c5_k",
+  "who": "K",
+  "emo": "grito",
+  "text": "¡Cinco!",
+  "pad": 0.3
+ },
+ {
+  "id": "c5_m",
+  "who": "M",
+  "emo": "grito",
+  "text": "¡Cinco!",
+  "with": "c5_k",
+  "off": 0.02
+ },
+ {
+  "id": "c5_su",
+  "who": "SU",
+  "emo": "grito",
+  "text": "¡Cinco!",
+  "with": "c5_k",
+  "off": 0.04
+ },
+ {
+  "id": "c5_y",
+  "who": "Y",
+  "emo": "grito",
+  "text": "¡Cinco!",
+  "with": "c5_k",
+  "off": 0.06
+ },
+ {
+  "id": "c5_no",
+  "who": "NO",
+  "emo": "grito",
+  "text": "¡Cinco!",
+  "with": "c5_k",
+  "off": 0.08
+ },
+ {
+  "id": "c5_x",
+  "who": "X",
+  "emo": "grito",
+  "text": "¡Cinco!",
+  "with": "c5_k",
+  "off": 0.1
+ },
+ {
+  "id": "c5_ha",
+  "who": "HA",
+  "emo": "feliz",
+  "text": "¡Cinco!",
+  "with": "c5_k",
+  "off": 0.12
+ },
+ {
+  "id": "c6_k",
+  "who": "K",
+  "emo": "grito",
+  "text": "¡Cuatro!",
+  "pad": 0.3
+ },
+ {
+  "id": "c6_m",
+  "who": "M",
+  "emo": "grito",
+  "text": "¡Cuatro!",
+  "with": "c6_k",
+  "off": 0.02
+ },
+ {
+  "id": "c6_su",
+  "who": "SU",
+  "emo": "grito",
+  "text": "¡Cuatro!",
+  "with": "c6_k",
+  "off": 0.04
+ },
+ {
+  "id": "c6_y",
+  "who": "Y",
+  "emo": "grito",
+  "text": "¡Cuatro!",
+  "with": "c6_k",
+  "off": 0.06
+ },
+ {
+  "id": "c6_no",
+  "who": "NO",
+  "emo": "grito",
+  "text": "¡Cuatro!",
+  "with": "c6_k",
+  "off": 0.08
+ },
+ {
+  "id": "c6_x",
+  "who": "X",
+  "emo": "grito",
+  "text": "¡Cuatro!",
+  "with": "c6_k",
+  "off": 0.1
+ },
+ {
+  "id": "c6_ha",
+  "who": "HA",
+  "emo": "feliz",
+  "text": "¡Cuatro!",
+  "with": "c6_k",
+  "off": 0.12
+ },
+ {
+  "id": "c7_k",
+  "who": "K",
+  "emo": "grito",
+  "text": "¡Tres!",
+  "pad": 0.3
+ },
+ {
+  "id": "c7_m",
+  "who": "M",
+  "emo": "grito",
+  "text": "¡Tres!",
+  "with": "c7_k",
+  "off": 0.02
+ },
+ {
+  "id": "c7_su",
+  "who": "SU",
+  "emo": "grito",
+  "text": "¡Tres!",
+  "with": "c7_k",
+  "off": 0.04
+ },
+ {
+  "id": "c7_y",
+  "who": "Y",
+  "emo": "grito",
+  "text": "¡Tres!",
+  "with": "c7_k",
+  "off": 0.06
+ },
+ {
+  "id": "c7_no",
+  "who": "NO",
+  "emo": "grito",
+  "text": "¡Tres!",
+  "with": "c7_k",
+  "off": 0.08
+ },
+ {
+  "id": "c7_x",
+  "who": "X",
+  "emo": "grito",
+  "text": "¡Tres!",
+  "with": "c7_k",
+  "off": 0.1
+ },
+ {
+  "id": "c7_ha",
+  "who": "HA",
+  "emo": "feliz",
+  "text": "¡Tres!",
+  "with": "c7_k",
+  "off": 0.12
+ },
+ {
+  "id": "c7_ma",
+  "who": "MA",
+  "emo": "susurro",
+  "text": "…tres…",
+  "with": "c7_k",
+  "off": 0.1
+ },
+ {
+  "id": "c8_k",
+  "who": "K",
+  "emo": "grito",
+  "text": "¡Dos!",
+  "pad": 0.3
+ },
+ {
+  "id": "c8_m",
+  "who": "M",
+  "emo": "grito",
+  "text": "¡Dos!",
+  "with": "c8_k",
+  "off": 0.02
+ },
+ {
+  "id": "c8_su",
+  "who": "SU",
+  "emo": "grito",
+  "text": "¡Dos!",
+  "with": "c8_k",
+  "off": 0.04
+ },
+ {
+  "id": "c8_y",
+  "who": "Y",
+  "emo": "grito",
+  "text": "¡Dos!",
+  "with": "c8_k",
+  "off": 0.06
+ },
+ {
+  "id": "c8_no",
+  "who": "NO",
+  "emo": "grito",
+  "text": "¡Dos!",
+  "with": "c8_k",
+  "off": 0.08
+ },
+ {
+  "id": "c8_x",
+  "who": "X",
+  "emo": "grito",
+  "text": "¡Dos!",
+  "with": "c8_k",
+  "off": 0.1
+ },
+ {
+  "id": "c8_ha",
+  "who": "HA",
+  "emo": "feliz",
+  "text": "¡Dos!",
+  "with": "c8_k",
+  "off": 0.12
+ },
+ {
+  "id": "c8_ma",
+  "who": "MA",
+  "emo": "susurro",
+  "text": "…dos…",
+  "with": "c8_k",
+  "off": 0.1
+ },
+ {
+  "id": "c9_k",
+  "who": "K",
+  "emo": "grito",
+  "text": "¡Uno!",
+  "pad": 0.3
+ },
+ {
+  "id": "c9_m",
+  "who": "M",
+  "emo": "grito",
+  "text": "¡Uno!",
+  "with": "c9_k",
+  "off": 0.02
+ },
+ {
+  "id": "c9_su",
+  "who": "SU",
+  "emo": "grito",
+  "text": "¡Uno!",
+  "with": "c9_k",
+  "off": 0.04
+ },
+ {
+  "id": "c9_y",
+  "who": "Y",
+  "emo": "grito",
+  "text": "¡Uno!",
+  "with": "c9_k",
+  "off": 0.06
+ },
+ {
+  "id": "c9_no",
+  "who": "NO",
+  "emo": "grito",
+  "text": "¡Uno!",
+  "with": "c9_k",
+  "off": 0.08
+ },
+ {
+  "id": "c9_x",
+  "who": "X",
+  "emo": "grito",
+  "text": "¡Uno!",
+  "with": "c9_k",
+  "off": 0.1
+ },
+ {
+  "id": "c9_ha",
+  "who": "HA",
+  "emo": "feliz",
+  "text": "¡Uno!",
+  "with": "c9_k",
+  "off": 0.12
+ },
+ {
+  "id": "c9_ma",
+  "who": "MA",
+  "emo": "susurro",
+  "text": "…uno…",
+  "with": "c9_k",
+  "off": 0.1
+ },
+ {
+  "id": "f_k",
+  "who": "K",
+  "emo": "grito",
+  "text": "¡Feliz Año Nuevo!",
+  "pad": 0.35
+ },
+ {
+  "id": "f_m",
+  "who": "M",
+  "emo": "grito",
+  "text": "¡Feliz Año Nuevo!",
+  "with": "f_k",
+  "off": 0.02
+ },
+ {
+  "id": "f_su",
+  "who": "SU",
+  "emo": "grito",
+  "text": "¡Feliz Año Nuevo!",
+  "with": "f_k",
+  "off": 0.04
+ },
+ {
+  "id": "f_y",
+  "who": "Y",
+  "emo": "grito",
+  "text": "¡Feliz Año Nuevo!",
+  "with": "f_k",
+  "off": 0.06
+ },
+ {
+  "id": "f_no",
+  "who": "NO",
+  "emo": "grito",
+  "text": "¡Feliz Año Nuevo!",
+  "with": "f_k",
+  "off": 0.08
+ },
+ {
+  "id": "f_x",
+  "who": "X",
+  "emo": "grito",
+  "text": "¡Feliz Año Nuevo!",
+  "with": "f_k",
+  "off": 0.1
+ },
+ {
+  "id": "f_ha",
+  "who": "HA",
+  "emo": "grito",
+  "text": "¡Feliz Año Nuevo!",
+  "with": "f_k",
+  "off": 0.12
+ },
+ {
+  "id": "k1",
+  "who": "K",
+  "emo": "feliz",
+  "text": "Gracias por estar conmigo este año. Por cada risa, cada susto y cada abrazo.",
+  "pad": 0.9
+ },
+ {
+  "id": "k2",
+  "who": "K",
+  "emo": "feliz",
+  "text": "Ojalá el año que viene nadie tenga que estar solo. Los quiero mucho.",
+  "pad": 0.3
+ },
+ {
+  "id": "k3",
+  "who": "K",
+  "emo": "susurro",
+  "text": "Y feliz año también a ti, Revenge… donde sea que estés.",
+  "pad": 0.5
+ },
+ {
+  "id": "ma1",
+  "who": "MA",
+  "emo": "susurro",
+  "text": "…Feliz año.",
+  "pad": 0.5
+ },
+ {
+  "id": "n3",
+  "who": "N",
+  "emo": "feliz",
+  "text": "Y así, entre fuegos artificiales, empezó el 2027. Feliz Año Nuevo a quien nos mira. Comenta tu deseo para este año, comparte este video con alguien que quieras y sígueme para el Día 9.",
+  "pad": 0.6
+ }
+]
