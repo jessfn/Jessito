@@ -51,7 +51,7 @@ const GL = { lazy: gown({ c: '#4b1d8f', cd: '#2a0e5a', cl: '#9b6cff', acc: GOLD,
   hanna: gown({ c: '#14141a', cd: '#000', cl: '#4a4a60', acc: GOLD, skirt: 'S', neck: 'halter', sp: '#f0c040', seed: 41 }) };
 const wrap = (g, o) => ({ ...g, ...o });
 const CU = {
-  lazy: wrap(lazyRed(), { shoes: pumps('#f0c040'), hat: tiara(-196, GOLD, '#ff3b5c') + earr(GOLD, '#ff3b5c'), glove: true }),
+  lazy: wrap(lazyRed(), { shoes: pumps('#f0c040'), hat: tiara(-196, GOLD, '#ff3b5c') + earr(GOLD, '#ff3b5c'), glove: true, gloveC: '#15151c', gloveM: '#1c1c26', gloveD: '#3a3a4c', gloveL: '#4a4a5c' }),
   mari: wrap(GL.mari, { shoes: pumps('#c8d4ea'), hat: headband(-192, SIL) + earr(SIL, '#4fa3ff') }),
   sue: wrap(GL.sue, { shoes: pumps('#d8b860'), hat: tiara(-212, SIL, '#9fd8ff') + earr(SIL, '#9fd8ff') }),
   hanna: wrap(GL.hanna, { shoes: pumps('#2a2008'), hairB: () => bobBack(HAIRS.auburn), head: (a) => faceH('round')(a) + bobFront(HAIRS.auburn, 'sleek'), hat: earr(GOLD, '#ff3b5c') + `<path d="M-100,-20 l200,0" stroke="none"/>` }),
