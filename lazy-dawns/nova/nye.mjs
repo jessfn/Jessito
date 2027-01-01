@@ -18,13 +18,26 @@ function gown({ c, cd, cl, acc, skirt = 'A', neck = 'heart', sp = '#fff3b0', see
   const upper = P(top, c, 5.5) + `<path d="M-84,-1100 Q0,-1076 84,-1100" fill="none" stroke="${acc}" stroke-width="8"/>` + sparkle(seed + 3, -70, 70, -1220, -1020, 16, sp) + (neck === 'halter' ? `<path d="M-34,-1330 Q0,-1180 34,-1330" fill="none" stroke="${acc}" stroke-width="8"/>` : neck === 'heart' ? `<path d="M-100,-1236 Q-60,-1262 -30,-1236 Q-14,-1214 0,-1204 Q14,-1214 30,-1236 Q60,-1262 100,-1236" fill="none" stroke="${acc}" stroke-width="7"/>` : `<path d="M-104,-1226 Q0,-1262 104,-1226" fill="none" stroke="${acc}" stroke-width="7"/>`) + `<g transform="translate(0,-1104)">${star(0, 0, 16, acc)}</g>`;
   return { lower, upper, sleeve: sleeveC ?? c, sleeveD: cd };
 }
+
+// Lazy: vestido largo esmeralda, corte sirena, escamas de lentejuela + plisado + tul + bordado dorado
+function lazyGala() {
+  const E = '#0e6b4f', ED = '#053a2b', EL = '#3fd6a0', GLD = GOLD;
+  const Lp = 'M-62,-1010 Q0,-1020 62,-1010 Q108,-950 116,-850 C122,-740 118,-640 104,-520 C96,-440 104,-380 128,-300 C170,-200 250,-140 330,-80 Q0,-30 -330,-80 C-250,-140 -170,-200 -128,-300 C-104,-380 -96,-440 -104,-520 C-118,-640 -122,-740 -116,-850 Q-108,-950 -62,-1010Z';
+  const scales = (x0, x1, y0, y1, sz) => { let o = ''; let row = 0; for (let y = y0; y < y1; y += sz * 0.62, row++) for (let x = x0 + (row % 2) * sz / 2; x < x1; x += sz) o += `<path d="M${x.toFixed(0)},${y.toFixed(0)} a${sz / 2},${sz * 0.62} 0 0 0 ${sz},0" fill="${EL}" fill-opacity=".18" stroke="${GLD}" stroke-width="2.2" stroke-opacity=".75"/>`; return o; };
+  const pleats = (() => { let o = ''; for (let i = -9; i <= 9; i++) { const a = i / 9; o += `<path d="M${(a * 96).toFixed(0)},-470 C${(a * 130).toFixed(0)},-330 ${(a * 230).toFixed(0)},-200 ${(a * 330).toFixed(0)},-70" stroke="${i % 2 ? ED : EL}" stroke-width="${i % 2 ? 9 : 5}" stroke-opacity="${i % 2 ? 0.5 : 0.28}" fill="none"/>`; } return o; })();
+  const lower = `<defs><clipPath id="nyeL"><path d="${Lp}"/></clipPath><linearGradient id="nyeG" x1="0" x2="1"><stop offset="0" stop-color="${ED}"/><stop offset=".35" stop-color="${E}"/><stop offset=".55" stop-color="#1c9a72"/><stop offset="1" stop-color="${ED}"/></linearGradient></defs>` + P(Lp, 'url(#nyeG)', 5.5) + `<g clip-path="url(#nyeL)">${scales(-130, 130, -1000, -430, 34)}${pleats}<path d="M-330,-150 Q0,-90 330,-150 L330,-60 L-330,-60Z" fill="#7df0c8" fill-opacity=".22"/><path d="M-330,-110 Q0,-50 330,-110" fill="none" stroke="${GLD}" stroke-width="6"/>${sparkle(71, -300, 300, -420, -90, 70, '#eafff6')}<path d="M-62,-1008 C-90,-800 -110,-640 -100,-470" stroke="#8ff5d0" stroke-width="7" fill="none" stroke-opacity=".35"/></g>` + `<path d="M-64,-1008 Q0,-992 64,-1008" fill="none" stroke="${GLD}" stroke-width="10" stroke-linecap="round"/><path d="M-104,-520 Q0,-490 104,-520" fill="none" stroke="${GLD}" stroke-width="7" stroke-opacity=".8"/>`;
+  const Up = 'M-104,-1232 Q-60,-1268 -30,-1238 Q-14,-1216 0,-1206 Q14,-1216 30,-1238 Q60,-1268 104,-1232 Q100,-1160 92,-1100 Q78,-1050 64,-1010 Q0,-994 -64,-1010 Q-78,-1050 -92,-1100 Q-100,-1160 -104,-1232Z';
+  const upper = `<defs><clipPath id="nyeU"><path d="${Up}"/></clipPath></defs>` + P(Up, E, 5.5) + `<g clip-path="url(#nyeU)">${scales(-110, 110, -1240, -1000, 26)}</g><path d="M-104,-1232 Q-60,-1268 -30,-1238 Q-14,-1216 0,-1206 Q14,-1216 30,-1238 Q60,-1268 104,-1232" fill="none" stroke="${GLD}" stroke-width="8"/>` + [-78, -52, -26, 0, 26, 52, 78].map((x, i) => `<circle cx="${x}" cy="${-1222 + 30 * Math.abs(Math.sin(x / 40)) * 0.5 + Math.abs(x) * 0.1}" r="${i == 3 ? 8 : 5.5}" fill="#fff8e0" stroke="${GLD}" stroke-width="2.5"/>`).join('') + `<path d="M-80,-1100 Q0,-1070 80,-1100" fill="none" stroke="${GLD}" stroke-width="9"/>` + `<g transform="translate(0,-1104)">${star(0, 0, 17, GLD)}</g>`;
+  const over = `<path d="M-100,-1300 Q-180,-1280 -210,-1180 Q-230,-1060 -200,-880 Q-150,-900 -140,-1000 Q-130,-1130 -90,-1230Z" fill="${E}" fill-opacity=".38" stroke="${OL}" stroke-width="3" stroke-opacity=".4"/>`;
+  return { lower, upper, sleeve: E, sleeveD: ED };
+}
 const GL = { lazy: gown({ c: '#4b1d8f', cd: '#2a0e5a', cl: '#9b6cff', acc: GOLD, skirt: 'A', neck: 'heart', seed: 11, sleeveC: '#4b1d8f' }),
   mari: gown({ c: '#0d3c8a', cd: '#061f4c', cl: '#4fa3ff', acc: SIL, skirt: 'S', neck: 'halter', sp: '#dff1ff', seed: 21 }),
   sue: gown({ c: '#e8eaf2', cd: '#9aa3ba', cl: '#ffffff', acc: GOLD, skirt: 'M', neck: 'strap', sp: '#fff3b0', seed: 31 }),
   hanna: gown({ c: '#14141a', cd: '#000', cl: '#4a4a60', acc: GOLD, skirt: 'S', neck: 'halter', sp: '#f0c040', seed: 41 }) };
 const wrap = (g, o) => ({ ...g, ...o });
 const CU = {
-  lazy: wrap(GL.lazy, { shoes: pumps('#f0c040'), hat: tiara(-196, GOLD, '#b37bff') + earr(GOLD, '#b37bff'), glove: true }),
+  lazy: wrap(lazyGala(), { shoes: pumps('#f0c040'), hat: tiara(-196, GOLD, '#3fd6a0') + earr(GOLD, '#3fd6a0'), glove: true }),
   mari: wrap(GL.mari, { shoes: pumps('#c8d4ea'), hat: headband(-192, SIL) + earr(SIL, '#4fa3ff') }),
   sue: wrap(GL.sue, { shoes: pumps('#d8b860'), hat: tiara(-212, SIL, '#9fd8ff') + earr(SIL, '#9fd8ff') }),
   hanna: wrap(GL.hanna, { shoes: pumps('#2a2008'), hairB: () => bobBack(HAIRS.auburn), head: (a) => faceH('round')(a) + bobFront(HAIRS.auburn, 'sleek'), hat: earr(GOLD, '#ff3b5c') + `<path d="M-100,-20 l200,0" stroke="none"/>` }),

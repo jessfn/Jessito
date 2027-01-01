@@ -1,0 +1,3 @@
+import { Resvg } from '@resvg/resvg-js'; import { writeFileSync } from 'node:fs'; import { DEFS } from './fig5.mjs'; import { OUT } from './nye.mjs';
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1720" viewBox="-380 -1640 760 1720"><defs><linearGradient id="bgq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0c2c"/><stop offset="1" stop-color="#2a1c52"/></linearGradient></defs><rect x="-380" y="-1640" width="760" height="1720" fill="url(#bgq)"/>${DEFS}<ellipse cx="0" cy="0" rx="260" ry="26" fill="#000" fill-opacity=".4"/>${OUT.lazy()}</svg>`;
+writeFileSync('Lazy_Gala_AnoNuevo.png', new Resvg(svg).render().asPng());
