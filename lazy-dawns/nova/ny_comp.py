@@ -158,11 +158,18 @@ def shade_char(k,key,x,feet,sc,lights,amb):
     bb=im.split()[3].getbbox()
     if bb is None: return None
     px=6; bx0,by0,bx1,by1=max(0,bb[0]-px),max(0,bb[1]-px),min(im.width,bb[2]+px),min(im.height,bb[3]+px); im=im.crop((bx0,by0,bx1,by1)); x0+=bx0; y0+=by0; fh-=by0
-    lit,al=fx_char.shade(key+'_%d'%int(sc*1000),im,x0,y0,lights,amb); return lit,al,x0,y0,fh
+    a_=np.asarray(im,dtype=np.float32)/255.0; lit=a_[...,:3]; al=a_[...,3]; return lit,al,x0,y0,fh   # personajes limpios: colores originales, sin sombreado 'pro'
 def char_lights(act,z,warm=True):
     L=[(200,420,(1.0,0.82,0.55),1.5),(880,420,(0.6,0.7,1.0),1.3),(540,1500,(1.0,0.78,0.5),0.9)]
     for (sx,sy,c,fd) in act[:2]: L.append((sx,sy,tuple(v/255 for v in c),2.4*fd))
     return L
+_POST=[]
+def post_layers(g,sh,hi):
+    for it in _POST:
+        if it[0]=='c': put_patch(g,it[1],it[2],it[3],it[4])
+        else:
+            tb=it[1]; tg=grade(tb[...,:3],sh,hi); a=tb[...,3:4]; g[...]=g*(1-a)+tg*a
+    _POST.clear(); return g
 def draw_party_chars(img,E,t,f,z,cx,cy,act,mode):
     tr=TR[min(f,len(TR)-1)]; pl=PL[min(f,len(PL)-1)]; bd=BODY[min(f,len(BODY)-1)]; S=party()
     lights=char_lights(act,z); amb=(0.6,0.6,0.8)
@@ -186,10 +193,10 @@ def draw_party_chars(img,E,t,f,z,cx,cy,act,mode):
             lit,al,x0,y0,ff=r
             # sombra de contacto y sombra suave
             fx_char.cast_soft_shadow(img,al,x0,y0,int(feet),int(540-(cx-540)*0.0),int(300),int(ny_set.HORW-cy)*int(z)+960 if False else 1300,floor_op=0.4,wall_op=0.0)
-            put_patch(img,lit,al,x0,y0)
+            _POST.append(('c',lit,al,x0,y0))
     drawl(back)
     # mesa (plano intermedio)
-    tb=warp(S['table'],z,cx,cy); a=tb[...,3:4]; img[...]=img*(1-a)+tb[...,:3]*a; E+=warp(S['table_E'],z,cx,cy)*a*0.0+warp(S['table_E'],z,cx,cy)
+    tb=warp(S['table'],z,cx,cy); a=tb[...,3:4]; _POST.append(('t',tb)); E+=warp(S['table_E'],z,cx,cy)*a*0.0+warp(S['table_E'],z,cx,cy)
     drawl(front)
 def draw_rev(img,E,t,f):
     tr=TR[min(f,len(TR)-1)]; bd=BODY[min(f,len(BODY)-1)]; S=rev_set(); x,sc,feet=540,0.85*bd['k'][1],1520
@@ -201,7 +208,7 @@ def draw_rev(img,E,t,f):
     rr=np.zeros((rows,lit.shape[1],4),np.float32); rr[...,:3]=seg*sa[...,None]; rr[...,3]=sa*fade*0.55; rr=cv2.GaussianBlur(rr,(0,0),3); ya=feet; rb=min(rows,H-ya)
     ca,cb=max(0,x0),min(W,x0+rr.shape[1])
     if cb>ca and rb>0: sl=img[ya:ya+rb,ca:cb]; img[ya:ya+rb,ca:cb]=sl+rr[:rb,ca-x0:cb-x0,:3]*rr[:rb,ca-x0:cb-x0,3:4]*1.2
-    put_patch(img,lit,al,x0,y0)
+    _POST.append(('c',lit,al,x0,y0))
 # ---------------- post ----------------
 def downs(a,k): h,w=a.shape[:2]; return a[:h//k*k,:w//k*k].reshape(h//k,k,w//k,k,-1).mean((1,3))
 def bloom_rays(img,E,center,rayg):
@@ -255,12 +262,13 @@ def world_rev(t,f):
     bl,rays=bloom_rays(img,E,(760,330),0.4)
     haze=F.sm(HOR+500,HOR-150,np.arange(H,dtype=np.float32)[:,None,None])*np.array([0.10,0.14,0.26])*0.12
     out=img+bl+rays*np.array([0.8,0.7,1.0],np.float32)+haze
-    g=grade(out,(0.0,0.045,0.10),(0.06,0.03,-0.03))
+    g=grade(out,(0.0,0.045,0.10),(0.06,0.03,-0.03)); g=post_layers(g,(0,0,0),(0,0,0))
     return g,(z,cx,cy)
 def world(t,f):
+    _POST.clear()
     if rev_at(t):
         g,c=world_rev(t,f); return g,c
-    out,sh,hi=world_party(t,f); return grade(out,sh,hi),(1,540,960)
+    _POST.clear(); out,sh,hi=world_party(t,f); return post_layers(grade(out,sh,hi),sh,hi),(1,540,960)
 # ---------------- subtítulos y tarjetas ----------------
 def lay2(w=W,h=H): return Image.new('RGBA',(w,h),(0,0,0,0))
 def blur(im,r): return im.filter(ImageFilter.GaussianBlur(r))
