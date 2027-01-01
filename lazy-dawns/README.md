@@ -505,3 +505,7 @@ Se aplica EN CONJUNTO con las listas anteriores, a todo el video y a todos los c
 ## Regla de voces de película (permanente)
 - Todas las voces llevan emoción intensa, como de película (campo `emo` en cada línea; ajustes más extremos entre calma y grito).
 - La voz de Revenge ('MA') siempre suena malvada: grave, con rencor y eco oscuro (`deepen_e8.py`, pitch 0.76, saturación, graves, ×1.5), y nunca queda tapada por la música.
+
+## Especial de Año Nuevo 2027 (en preparación)
+- Feliz, sin votación. Terraza de un rascacielos; todos con ropa de gala (Lazy: vestido rojo largo con guantes negros), Revenge sola en otra azotea viendo la misma cuenta regresiva. Todos cuentan a la vez; final: abrazo, palabras de Lazy y "FELIZ AÑO 2027" formado por fuegos artificiales.
+- Render pro obligatorio: texturas PBR, reflejos, luces con brillo (bloom), luz volumétrica y corrección de color. Diseños en `nova/nye.mjs`.
