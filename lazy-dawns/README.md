@@ -513,3 +513,5 @@ Se aplica EN CONJUNTO con las listas anteriores, a todo el video y a todos los c
 ## Regla de detalles de ambiente (permanente)
 - En todo escenario agregar SIEMPRE hasta el mínimo detalle de ambiente y utilería: mesas, copas, vino/bebidas, platos, globos, serpentinas, luces, flores, sillas, relojes, etc. Nada queda vacío; todo con el render pro.
 - Los FONDOS y decorados también siempre llevan: texturas PBR (normales/rugosidad), reflejos planares, luces con brillo (bloom), luz volumétrica y corrección de color (igual que los personajes).
+
+- **Personajes limpios (desde el Especial de Año Nuevo):** los personajes NO llevan texturas PBR/reflejos/brillo/luz volumétrica/corrección de color; se dibujan con sus colores originales. Esas técnicas van solo en fondos, decorados y mesas.
